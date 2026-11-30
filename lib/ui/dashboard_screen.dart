@@ -937,6 +937,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Text(
                 "Financial Overview",
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   fontSize: width.fontSizeW(0.028),
                   color: const Color(0xFF64748B),
                   fontWeight: FontWeight.normal,
@@ -946,6 +947,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Text(
                 "Net Profit",
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   fontSize: width.fontSizeW(0.036),
                   fontWeight: FontWeight.normal,
                   color: colorsList.primaryText,
@@ -1165,7 +1167,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             : colorsList.secondaryText,
                         fontSize: width.fontSizeW(0.030),
                         fontWeight: isSelected
-                            ? FontWeight.w600
+                            ? FontWeight.w500
                             : FontWeight.normal,
                       ),
                     ),
@@ -1216,12 +1218,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       child: Text(
                         tabs[index],
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           color: isSelected
                               ? Colors.white
                               : colorsList.secondaryText,
                           fontSize: 13,
                           fontWeight: isSelected
-                              ? FontWeight.w600
+                              ? FontWeight.w500
                               : FontWeight.normal,
                         ),
                       ),
@@ -1243,6 +1246,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             const Text(
               "Synced 2m ago",
               style: TextStyle(
+                fontFamily: 'Roboto',
                 color: Color(0xFF64748B),
                 fontSize: 12,
               ),
@@ -1911,6 +1915,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             Text(
               "RECENT TRANSACTIONS",
               style: TextStyle(
+                fontFamily: 'Roboto',
                 color: colorsList.secondaryText,
                 fontSize: rs.isPhone ? width.fontSizeW(0.027) : 12,
                 fontWeight: FontWeight.normal,
@@ -1929,6 +1934,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   Text(
                     "See all",
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       color: colorsList.secondaryTextColor,
                       fontSize: rs.isPhone ? width.fontSizeW(0.023) : 12,
                       fontWeight: FontWeight.normal,
@@ -2140,9 +2146,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               color: colorsList.primaryText,
                               fontSize: rs.isPhone ? width.fontSizeW(0.032) : 14,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                           SizedBox(height: rs.isPhone ? height * 0.004 : 4),
@@ -2151,6 +2158,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               Text(
                                 _formatTransactionType(transaction.type),
                                 style: TextStyle(
+                                  fontFamily: 'Roboto',
                                   color: transactionColor,
                                   fontSize: rs.isPhone ? width.fontSizeW(0.024) : 12,
                                   fontWeight: FontWeight.w500,
@@ -2163,6 +2171,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 child: Text(
                                   "•",
                                   style: TextStyle(
+                                    fontFamily: 'Roboto',
                                     color: colorsList.secondaryText,
                                     fontSize: rs.isPhone ? width.fontSizeW(0.022) : 11,
                                   ),
@@ -2173,6 +2182,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   _formatTransactionDate(transaction.date),
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
+                                    fontFamily: 'Roboto',
                                     color: colorsList.secondaryText,
                                     fontSize: rs.isPhone ? width.fontSizeW(0.024) : 12,
                                   ),
@@ -2190,9 +2200,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         Text(
                           "${isIncome ? '+' : '-'} ${_formatAmount(transaction.amount)}",
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             color: transactionColor,
                             fontSize: rs.isPhone ? width.fontSizeW(0.032) : 14,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                         const SizedBox(height: 3),
@@ -2249,7 +2260,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                         'STATUS',
                                         style: TextStyle(
                                           fontSize: 11,
-                                          fontWeight: FontWeight.w600,
+                                          fontWeight: FontWeight.w500,
                                           color: Color(0xFF94A3B8),
                                           letterSpacing: 0.5,
                                         ),
@@ -2266,7 +2277,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                           displayStatus,
                                           style: TextStyle(
                                             fontSize: 11,
-                                            fontWeight: FontWeight.bold,
+                                            fontWeight: FontWeight.w500,
                                             color: statusText,
                                           ),
                                         ),
@@ -2328,10 +2339,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
         Text(
           label,
           style: const TextStyle(
+            fontFamily: 'Roboto',
             fontSize: 11,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w500,
             color: Color(0xFF94A3B8),
-            letterSpacing: 0.5,
+            letterSpacing: 0.2,
           ),
         ),
         const SizedBox(height: 3),
@@ -2340,8 +2352,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(
+            fontFamily: 'Roboto',
             fontSize: 13,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w500,
             color: Color(0xFF0A2342),
           ),
         ),
