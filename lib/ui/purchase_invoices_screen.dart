@@ -103,9 +103,10 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                         'Purchases',
                         textAlign: widget.isEmbedded ? TextAlign.start : TextAlign.center,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           color: const Color(0xFF0A2342),
                           fontSize: rs.sp(20),
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -149,13 +150,14 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                             child: Text(
                               'Purchase Invoices',
                               style: TextStyle(
+                                fontFamily: 'Roboto',
                                 color: _mainTab == 0
                                     ? Colors.white
                                     : const Color(0xFF64748B),
                                 fontSize: rs.sp(13),
                                 fontWeight: _mainTab == 0
-                                    ? FontWeight.bold
-                                    : FontWeight.w500,
+                                    ? FontWeight.w500
+                                    : FontWeight.normal,
                               ),
                             ),
                           ),
@@ -181,13 +183,14 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                             child: Text(
                               'Suppliers',
                               style: TextStyle(
+                                fontFamily: 'Roboto',
                                 color: _mainTab == 1
                                     ? Colors.white
                                     : const Color(0xFF64748B),
                                 fontSize: rs.sp(13),
                                 fontWeight: _mainTab == 1
-                                    ? FontWeight.bold
-                                    : FontWeight.w500,
+                                    ? FontWeight.w500
+                                    : FontWeight.normal,
                               ),
                             ),
                           ),
@@ -234,8 +237,9 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
         label: Text(
           _mainTab == 0 ? 'Add Invoice' : 'Add Supplier',
           style: TextStyle(
+            fontFamily: 'Roboto',
             fontSize: rs.sp(15),
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w500,
             color: colorsList.colorWhite,
           ),
         ),
@@ -293,12 +297,13 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                           child: Text(
                             tabLabel,
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               color: isSelected
                                   ? Colors.white
                                   : const Color(0xFF64748B),
                               fontSize: rs.sp(12),
                               fontWeight: isSelected
-                                  ? FontWeight.w600
+                                  ? FontWeight.w500
                                   : FontWeight.normal,
                             ),
                           ),
@@ -323,17 +328,20 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
               Text(
                 'Purchase Invoices',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   color: const Color(0xFF0A2342),
                   fontSize: rs.sp(20),
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
               SizedBox(height: rs.s(2)),
               Text(
                 'Upload supplier invoices, receipts and credit notes review the draft, then post it to the ledger.',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   color: const Color(0xFF64748B),
                   fontSize: rs.sp(12),
+                  fontWeight: FontWeight.normal,
                 ),
               ),
             ],
@@ -372,14 +380,18 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                   child: TextField(
                     onChanged: incomingInvoicesController.searchIncomingInvoices,
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       color: const Color(0xFF0A2342),
                       fontSize: rs.sp(13),
+                      fontWeight: FontWeight.normal,
                     ),
                     decoration: const InputDecoration(
                       hintText: 'Search here',
                       hintStyle: TextStyle(
+                        fontFamily: 'Roboto',
                         color: Color(0xFF94A3B8),
                         fontSize: 13,
+                        fontWeight: FontWeight.normal,
                       ),
                       border: InputBorder.none,
                       isDense: true,
@@ -425,8 +437,10 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                       child: Text(
                         'No purchase invoices found.',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           color: colorsList.textHintColor,
                           fontSize: rs.sp(15),
+                          fontWeight: FontWeight.normal,
                         ),
                       ),
                     ),
@@ -513,17 +527,20 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
               Text(
                 'Suppliers',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   color: const Color(0xFF0A2342),
                   fontSize: rs.sp(20),
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
               SizedBox(height: rs.s(2)),
               Text(
                 'Who you buy from, what you have purchased and what is still open.',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   color: const Color(0xFF64748B),
                   fontSize: rs.sp(12),
+                  fontWeight: FontWeight.normal,
                 ),
               ),
             ],
@@ -562,14 +579,18 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                   child: TextField(
                     onChanged: supplierController.onSearchChanged,
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       color: const Color(0xFF0A2342),
                       fontSize: rs.sp(13),
+                      fontWeight: FontWeight.normal,
                     ),
                     decoration: const InputDecoration(
                       hintText: 'Search here',
                       hintStyle: TextStyle(
+                        fontFamily: 'Roboto',
                         color: Color(0xFF94A3B8),
                         fontSize: 13,
+                        fontWeight: FontWeight.normal,
                       ),
                       border: InputBorder.none,
                       isDense: true,
@@ -722,8 +743,9 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                       const Text(
                         'Add Purchase Document',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                           color: Color(0xFF0A2342),
                         ),
                       ),
@@ -748,14 +770,15 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                   title: const Text(
                     'Enter manually',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 15,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w500,
                       color: Color(0xFF0A2342),
                     ),
                   ),
                   subtitle: const Text(
                     'Enter purchase invoice, receipt, or credit note details manually.',
-                    style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                    style: TextStyle(fontFamily: 'Roboto', fontSize: 12, fontWeight: FontWeight.normal, color: Color(0xFF64748B)),
                   ),
                   onTap: () async {
                     Navigator.pop(ctx);
@@ -783,14 +806,19 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                   title: const Text(
                     'Upload documents',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 15,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w500,
                       color: Color(0xFF0A2342),
                     ),
                   ),
                   subtitle: const Text(
                     'Upload supplier invoices or receipts for AI OCR processing.',
-                    style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                    style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 12,
+                        fontWeight: FontWeight.normal,
+                        color: Color(0xFF64748B)),
                   ),
                   onTap: () async {
                     Navigator.pop(ctx);
@@ -855,7 +883,13 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
               children: [
                 ListTile(
                   leading: const Icon(Icons.visibility_outlined, color: Color(0xFF2563EB)),
-                  title: const Text('View Purchase Invoice Details'),
+                  title: const Text(
+                    'View Purchase Invoice Details',
+                    style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500),
+                  ),
                   onTap: () {
                     Navigator.pop(ctx);
                     Get.toNamed('/IncomingInvoicesDetailsScreen', arguments: invoice);
@@ -943,9 +977,10 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     color: const Color(0xFF0A2342),
                     fontSize: isTab ? 14 : rs.sp(16),
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
@@ -974,9 +1009,10 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                     Text(
                       displayStatus,
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         color: pillText,
                         fontSize: isTab ? 10.5 : rs.sp(11),
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ],
@@ -1045,8 +1081,9 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                   Text(
                     'PAID',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: isTab ? 10 : rs.sp(10),
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                       color: const Color(0xFF94A3B8),
                       letterSpacing: 0.5,
                     ),
@@ -1055,8 +1092,9 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                   Text(
                     '${incomingInvoicesController.getCurrencySymbol(invoice.currency)}0.00',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: isTab ? 12 : rs.sp(13),
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                       color: const Color(0xFF0A2342),
                     ),
                   ),
@@ -1069,8 +1107,9 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                   Text(
                     'TOTAL',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: isTab ? 10 : rs.sp(10),
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                       color: const Color(0xFF94A3B8),
                       letterSpacing: 0.5,
                     ),
@@ -1079,8 +1118,9 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                   Text(
                     formattedTotal,
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: isTab ? 15 : rs.sp(16),
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w500,
                       color: const Color(0xFF0A2342),
                     ),
                   ),
@@ -1100,8 +1140,9 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
         Text(
           label,
           style: TextStyle(
+            fontFamily: 'Roboto',
             fontSize: isTab ? 9.5 : 10,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w500,
             color: const Color(0xFF94A3B8),
             letterSpacing: 0.5,
           ),
@@ -1112,8 +1153,9 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
+            fontFamily: 'Roboto',
             fontSize: 13,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w500,
             fontStyle: isItalic ? FontStyle.italic : FontStyle.normal,
             color: const Color(0xFF0A2342),
           ),
@@ -1156,7 +1198,13 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
               children: [
                 ListTile(
                   leading: const Icon(Icons.visibility_outlined, color: Color(0xFF2563EB)),
-                  title: const Text('View Supplier Details'),
+                  title: const Text(
+                    'View Supplier Details',
+                    style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500),
+                  ),
                   onTap: () {
                     Navigator.pop(ctx);
                     Get.toNamed('/SupplierDetailsScreen', arguments: supplier);
@@ -1221,9 +1269,10 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                       child: Text(
                         initials,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           color: Colors.white,
                           fontSize: isTab ? 13 : rs.sp(13),
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ),
@@ -1234,8 +1283,9 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: isTab ? 14.5 : rs.sp(16),
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                           color: const Color(0xFF0A2342),
                         ),
                       ),
@@ -1267,8 +1317,9 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                           Text(
                             supplier.isActive ? 'Active' : 'Inactive',
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: isTab ? 10.5 : rs.sp(11),
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               color: supplier.isActive ? const Color(0xFF059669) : const Color(0xFF64748B),
                             ),
                           ),
@@ -1346,8 +1397,9 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
         Text(
           label,
           style: TextStyle(
+            fontFamily: 'Roboto',
             fontSize: isTab ? 9.5 : rs.sp(10),
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w500,
             color: const Color(0xFF94A3B8),
             letterSpacing: 0.5,
           ),
@@ -1358,8 +1410,9 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
           maxLines: maxLines,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
+            fontFamily: 'Roboto',
             fontSize: isTab ? 11.5 : rs.sp(13),
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w500,
             color: const Color(0xFF0A2342),
             height: 1.25,
           ),
@@ -1413,6 +1466,7 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
               supplierController.errorMessage.value,
               textAlign: TextAlign.center,
               style: const TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: 14,
                 color: Color(0xFF616161),
                 fontWeight: FontWeight.normal,
@@ -1422,7 +1476,13 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
             OutlinedButton.icon(
               onPressed: () => supplierController.fetchSuppliers(refresh: true),
               icon: const Icon(Icons.refresh),
-              label: const Text('Try Again'),
+              label: const Text(
+                'Try Again',
+                style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500),
+              ),
             ),
           ],
         ),
@@ -1448,6 +1508,7 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
             Text(
               isSearching ? 'No suppliers found' : 'No suppliers available',
               style: const TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: 16,
                 color: Color(0xFF424242),
                 fontWeight: FontWeight.normal,
@@ -1460,6 +1521,7 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                   : 'Pull down to refresh the supplier list.',
               textAlign: TextAlign.center,
               style: const TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: 13,
                 color: Color(0xFF757575),
                 fontWeight: FontWeight.normal,

@@ -48,8 +48,9 @@ class _CreatePurchaseInvoiceManualScreenState
                       const Text(
                         'Select Supplier',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: Color(0xFF0A2342),
                         ),
                       ),
@@ -66,9 +67,20 @@ class _CreatePurchaseInvoiceManualScreenState
                     controller: searchInputController,
                     autofocus: true,
                     onChanged: (val) => controller.supplierSearchQuery.value = val,
+                    style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 13,
+                      fontWeight: FontWeight.normal,
+                      color: Color(0xFF0A2342),
+                    ),
                     decoration: InputDecoration(
                       hintText: 'Search supplier name, email, phone...',
-                      hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                      hintStyle: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        fontWeight: FontWeight.normal,
+                        color: Color(0xFF94A3B8),
+                      ),
                       prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF94A3B8)),
                       suffixIcon: ValueListenableBuilder<TextEditingValue>(
                         valueListenable: searchInputController,
@@ -106,7 +118,12 @@ class _CreatePurchaseInvoiceManualScreenState
                       return const Center(
                         child: Text(
                           'No suppliers found.',
-                          style: TextStyle(color: Color(0xFF94A3B8), fontSize: 14),
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            color: Color(0xFF94A3B8),
+                            fontSize: 14,
+                            fontWeight: FontWeight.normal,
+                          ),
                         ),
                       );
                     }
@@ -114,7 +131,7 @@ class _CreatePurchaseInvoiceManualScreenState
                     return ListView.separated(
                       padding: EdgeInsets.fromLTRB(16, 8, 16, 16 + bottomInset),
                       itemCount: list.length,
-                      separatorBuilder: (_, __) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                      separatorBuilder: (context, index) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
                       itemBuilder: (context, index) {
                         final supplier = list[index];
                         final isSelected = controller.selectedSupplier.value?.id == supplier.id;
@@ -128,13 +145,22 @@ class _CreatePurchaseInvoiceManualScreenState
                           title: Text(
                             supplier.name,
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: 15,
-                              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                              fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
                               color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
                             ),
                           ),
                           subtitle: subtitleStr.isNotEmpty
-                              ? Text(subtitleStr, style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)))
+                              ? Text(
+                                  subtitleStr,
+                                  style: const TextStyle(
+                                    fontFamily: 'Roboto',
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.normal,
+                                    color: Color(0xFF64748B),
+                                  ),
+                                )
                               : null,
                           trailing: isSelected
                               ? const Icon(Icons.check_rounded, color: Color(0xFF2563EB), size: 20)
@@ -186,8 +212,9 @@ class _CreatePurchaseInvoiceManualScreenState
                       const Text(
                         'Select Currency',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                           color: Color(0xFF0A2342),
                         ),
                       ),
@@ -204,9 +231,20 @@ class _CreatePurchaseInvoiceManualScreenState
                     controller: searchInputController,
                     autofocus: true,
                     onChanged: (val) => controller.currencySearchQuery.value = val,
+                    style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 13,
+                      fontWeight: FontWeight.normal,
+                      color: Color(0xFF0A2342),
+                    ),
                     decoration: InputDecoration(
                       hintText: 'Search currency code...',
-                      hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                      hintStyle: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        fontWeight: FontWeight.normal,
+                        color: Color(0xFF94A3B8),
+                      ),
                       prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF94A3B8)),
                       suffixIcon: ValueListenableBuilder<TextEditingValue>(
                         valueListenable: searchInputController,
@@ -240,7 +278,7 @@ class _CreatePurchaseInvoiceManualScreenState
                     return ListView.separated(
                       padding: EdgeInsets.fromLTRB(16, 8, 16, 16 + bottomInset),
                       itemCount: list.length,
-                      separatorBuilder: (_, __) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                      separatorBuilder: (context, index) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
                       itemBuilder: (context, index) {
                         final currency = list[index];
                         final isSelected = selected == currency;
@@ -250,8 +288,9 @@ class _CreatePurchaseInvoiceManualScreenState
                           title: Text(
                             currency,
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: 15,
-                              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                              fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
                               color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
                             ),
                           ),
@@ -305,8 +344,9 @@ class _CreatePurchaseInvoiceManualScreenState
                       const Text(
                         'Corrects invoice',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                           color: Color(0xFF0A2342),
                         ),
                       ),
@@ -323,9 +363,20 @@ class _CreatePurchaseInvoiceManualScreenState
                     controller: searchInputController,
                     autofocus: true,
                     onChanged: (val) => controller.correctsInvoiceSearchQuery.value = val,
+                    style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 13,
+                      fontWeight: FontWeight.normal,
+                      color: Color(0xFF0A2342),
+                    ),
                     decoration: InputDecoration(
                       hintText: 'Search purchase or invoice number...',
-                      hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                      hintStyle: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        fontWeight: FontWeight.normal,
+                        color: Color(0xFF94A3B8),
+                      ),
                       prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF94A3B8)),
                       suffixIcon: ValueListenableBuilder<TextEditingValue>(
                         valueListenable: searchInputController,
@@ -363,7 +414,12 @@ class _CreatePurchaseInvoiceManualScreenState
                       return const Center(
                         child: Text(
                           'No invoices found for this supplier.',
-                          style: TextStyle(color: Color(0xFF94A3B8), fontSize: 14),
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            color: Color(0xFF94A3B8),
+                            fontSize: 14,
+                            fontWeight: FontWeight.normal,
+                          ),
                         ),
                       );
                     }
@@ -371,7 +427,7 @@ class _CreatePurchaseInvoiceManualScreenState
                     return ListView.separated(
                       padding: EdgeInsets.fromLTRB(16, 8, 16, 16 + bottomInset),
                       itemCount: list.length,
-                      separatorBuilder: (_, __) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                      separatorBuilder: (context, index) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
                       itemBuilder: (context, index) {
                         final invoiceItem = list[index];
                         final isSelected = controller.selectedCorrectsInvoice.value?.id == invoiceItem.id;
@@ -381,14 +437,20 @@ class _CreatePurchaseInvoiceManualScreenState
                           title: Text(
                             invoiceItem.displayText,
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: 14,
-                              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                              fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
                               color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
                             ),
                           ),
                           subtitle: Text(
                             'Date: ${invoiceItem.purchaseDate} · Status: ${invoiceItem.status}',
-                            style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 11,
+                              fontWeight: FontWeight.normal,
+                              color: Color(0xFF64748B),
+                            ),
                           ),
                           trailing: isSelected
                               ? const Icon(Icons.check_rounded, color: Color(0xFF2563EB), size: 20)
@@ -440,8 +502,9 @@ class _CreatePurchaseInvoiceManualScreenState
                       const Text(
                         'Select Catalog Item',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                           color: Color(0xFF0A2342),
                         ),
                       ),
@@ -458,9 +521,20 @@ class _CreatePurchaseInvoiceManualScreenState
                     controller: searchInputController,
                     autofocus: true,
                     onChanged: (val) => controller.catalogSearchQuery.value = val,
+                    style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 13,
+                      fontWeight: FontWeight.normal,
+                      color: Color(0xFF0A2342),
+                    ),
                     decoration: InputDecoration(
                       hintText: 'Search catalog item name, code...',
-                      hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                      hintStyle: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        fontWeight: FontWeight.normal,
+                        color: Color(0xFF94A3B8),
+                      ),
                       prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF94A3B8)),
                       suffixIcon: ValueListenableBuilder<TextEditingValue>(
                         valueListenable: searchInputController,
@@ -498,7 +572,12 @@ class _CreatePurchaseInvoiceManualScreenState
                       return const Center(
                         child: Text(
                           'No catalog items found.',
-                          style: TextStyle(color: Color(0xFF94A3B8), fontSize: 14),
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            color: Color(0xFF94A3B8),
+                            fontSize: 14,
+                            fontWeight: FontWeight.normal,
+                          ),
                         ),
                       );
                     }
@@ -506,7 +585,7 @@ class _CreatePurchaseInvoiceManualScreenState
                     return ListView.separated(
                       padding: EdgeInsets.fromLTRB(16, 8, 16, 16 + bottomInset),
                       itemCount: list.length,
-                      separatorBuilder: (_, __) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                      separatorBuilder: (context, index) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
                       itemBuilder: (context, index) {
                         final catalog = list[index];
                         final titleStr = catalog.articleName ?? 'Unnamed Item';
@@ -517,6 +596,7 @@ class _CreatePurchaseInvoiceManualScreenState
                           title: Text(
                             titleStr,
                             style: const TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: 15,
                               fontWeight: FontWeight.w500,
                               color: Color(0xFF0A2342),
@@ -524,7 +604,12 @@ class _CreatePurchaseInvoiceManualScreenState
                           ),
                           subtitle: Text(
                             'Code: ${catalog.articleNumber ?? '—'} · Price: $priceStr',
-                            style: const TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 12,
+                              fontWeight: FontWeight.normal,
+                              color: Color(0xFF64748B),
+                            ),
                           ),
                           onTap: () {
                             controller.selectCatalogItemForLine(lineIndex, catalog);
@@ -551,6 +636,7 @@ class _CreatePurchaseInvoiceManualScreenState
       backgroundColor: colorsList.backgroundColor,
       body: SafeArea(
         child: ResponsivePage(
+          maxWidth: rs.isPhone ? null : double.infinity,
           padding: EdgeInsets.zero,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -584,9 +670,10 @@ class _CreatePurchaseInvoiceManualScreenState
                         'Enter Manually',
                         textAlign: TextAlign.center,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           color: const Color(0xFF0A2342),
                           fontSize: rs.sp(18),
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -638,12 +725,13 @@ class _CreatePurchaseInvoiceManualScreenState
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
+                                    fontFamily: 'Roboto',
                                     color: isSelected
                                         ? Colors.white
                                         : const Color(0xFF64748B),
                                     fontSize: rs.sp(13),
                                     fontWeight: isSelected
-                                        ? FontWeight.w600
+                                        ? FontWeight.w500
                                         : FontWeight.normal,
                                   ),
                                 ),
@@ -727,9 +815,10 @@ class _CreatePurchaseInvoiceManualScreenState
                               : Text(
                                   '${index + 1}',
                                   style: TextStyle(
+                                    fontFamily: 'Roboto',
                                     color: isCurrent ? Colors.white : const Color(0xFF64748B),
                                     fontSize: rs.sp(11),
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w500,
                                   ),
                                 ),
                         ),
@@ -737,9 +826,10 @@ class _CreatePurchaseInvoiceManualScreenState
                         Text(
                           label,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             color: isCurrent ? const Color(0xFF0A2342) : const Color(0xFF64748B),
                             fontSize: rs.sp(12),
-                            fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
+                            fontWeight: isCurrent ? FontWeight.w500 : FontWeight.normal,
                           ),
                         ),
                         if (index < CreatePurchaseInvoiceManualController.invoiceSteps.length - 1)
@@ -841,6 +931,7 @@ class _CreatePurchaseInvoiceManualScreenState
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
+                                    fontFamily: 'Roboto',
                                     fontSize: 13,
                                     color: selected != null ? const Color(0xFF0A2342) : const Color(0xFF94A3B8),
                                     fontWeight: selected != null ? FontWeight.w500 : FontWeight.normal,
@@ -893,10 +984,16 @@ class _CreatePurchaseInvoiceManualScreenState
                             Expanded(
                               child: Text(
                                 controller.supplierInvoiceDateController.text,
-                                style: const TextStyle(fontSize: 13, color: Color(0xFF0A2342)),
+                                style: const TextStyle(
+                                  fontFamily: 'Roboto',
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.normal,
+                                  color: Color(0xFF0A2342),
+                                ),
                               ),
                             ),
-                            const Icon(Icons.calendar_month_outlined, size: 16, color: Color(0xFF94A3B8)),
+                            const Icon(Icons.calendar_month_outlined, size: 16,
+                                color: Color(0xFF94A3B8)),
                           ],
                         ),
                       ),
@@ -926,14 +1023,16 @@ class _CreatePurchaseInvoiceManualScreenState
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.person_outline_rounded, size: 16, color: Color(0xFF059669)),
+                      const Icon(Icons.person_outline_rounded, size: 16,
+                          color: Color(0xFF059669)),
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
                           selected.name,
                           style: const TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: 14,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w500,
                             color: Color(0xFF065F46),
                           ),
                         ),
@@ -948,7 +1047,12 @@ class _CreatePurchaseInvoiceManualScreenState
                           ),
                           child: Text(
                             '${selected.paymentTermsDays} days payment terms',
-                            style: const TextStyle(fontSize: 11, color: Color(0xFF047857), fontWeight: FontWeight.w600),
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 11,
+                              color: Color(0xFF047857),
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ),
                     ],
@@ -957,21 +1061,36 @@ class _CreatePurchaseInvoiceManualScreenState
                     const SizedBox(height: 6),
                     Text(
                       [selected.email, selected.phone].where((e) => (e ?? '').trim().isNotEmpty).join(' · '),
-                      style: const TextStyle(fontSize: 12, color: Color(0xFF047857)),
+                      style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 12,
+                        fontWeight: FontWeight.normal,
+                        color: Color(0xFF047857),
+                      ),
                     ),
                   ],
                   if ((selected.city ?? '').isNotEmpty || (selected.country ?? '').isNotEmpty) ...[
                     const SizedBox(height: 3),
                     Text(
                       [selected.addressLine1, selected.city, selected.country].where((e) => (e ?? '').trim().isNotEmpty).join(', '),
-                      style: const TextStyle(fontSize: 12, color: Color(0xFF047857)),
+                      style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 12,
+                        fontWeight: FontWeight.normal,
+                        color: Color(0xFF047857),
+                      ),
                     ),
                   ],
                   if ((selected.vatId ?? '').isNotEmpty) ...[
                     const SizedBox(height: 3),
                     Text(
                       'VAT ID: ${selected.vatId}',
-                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Color(0xFF047857)),
+                      style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF047857),
+                      ),
                     ),
                   ],
                 ],
@@ -1009,7 +1128,12 @@ class _CreatePurchaseInvoiceManualScreenState
                 if (!hasNum && !noNum) {
                   return const Text(
                     'Missing — enter it from the document, or confirm there is none.',
-                    style: TextStyle(fontSize: 11, color: Color(0xFFD97706)),
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 11,
+                      fontWeight: FontWeight.normal,
+                      color: Color(0xFFD97706),
+                    ),
                   );
                 }
                 return const SizedBox.shrink();
@@ -1024,7 +1148,12 @@ class _CreatePurchaseInvoiceManualScreenState
                   dense: true,
                   title: const Text(
                     'The document has no number',
-                    style: TextStyle(fontSize: 12, color: Color(0xFF475569)),
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 12,
+                      fontWeight: FontWeight.normal,
+                      color: Color(0xFF475569),
+                    ),
                   ),
                 ),
               ),
@@ -1087,7 +1216,12 @@ class _CreatePurchaseInvoiceManualScreenState
                           Expanded(
                             child: Text(
                               controller.purchaseDateController.text,
-                              style: const TextStyle(fontSize: 13, color: Color(0xFF0A2342)),
+                              style: const TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: 13,
+                                fontWeight: FontWeight.normal,
+                                color: Color(0xFF0A2342),
+                              ),
                             ),
                           ),
                           const Icon(Icons.calendar_month_outlined, size: 16, color: Color(0xFF94A3B8)),
@@ -1133,7 +1267,12 @@ class _CreatePurchaseInvoiceManualScreenState
                           Expanded(
                             child: Text(
                               controller.dueDateController.text,
-                              style: const TextStyle(fontSize: 13, color: Color(0xFF0A2342)),
+                              style: const TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: 13,
+                                fontWeight: FontWeight.normal,
+                                color: Color(0xFF0A2342),
+                              ),
                             ),
                           ),
                           const Icon(Icons.calendar_month_outlined, size: 16, color: Color(0xFF94A3B8)),
@@ -1165,7 +1304,12 @@ class _CreatePurchaseInvoiceManualScreenState
                           children: [
                             Text(
                               controller.selectedCurrency.value,
-                              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                              style: const TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                                color: Color(0xFF0A2342),
+                              ),
                             ),
                             const Icon(Icons.keyboard_arrow_down_rounded, color: Color(0xFF64748B)),
                           ],
@@ -1249,6 +1393,7 @@ class _CreatePurchaseInvoiceManualScreenState
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: 13,
                               color: selectedInv != null
                                   ? const Color(0xFF0A2342)
@@ -1264,7 +1409,12 @@ class _CreatePurchaseInvoiceManualScreenState
                 const SizedBox(height: 4),
                 const Text(
                   'When posted, the credit is applied to this invoice.',
-                  style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 11,
+                    fontWeight: FontWeight.normal,
+                    color: Color(0xFF64748B),
+                  ),
                 ),
               ],
             );
@@ -1283,12 +1433,20 @@ class _CreatePurchaseInvoiceManualScreenState
               const SizedBox(height: 6),
               TextFormField(
                 controller: controller.ibanController,
+                style: const TextStyle(fontFamily: 'Roboto',
+                    fontSize: 13, color: Color(0xFF0A2342)),
                 decoration: _inputDecoration(''),
               ),
               const SizedBox(height: 4),
               const Text(
                 'As printed. Checked against the supplier\'s verified accounts — never trusted by itself.',
-                style: TextStyle(fontSize: 11, color: Color(0xFF64748B), height: 1.3),
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 11,
+                  fontWeight: FontWeight.normal,
+                  color: Color(0xFF64748B),
+                  height: 1.3,
+                ),
               ),
 
               const SizedBox(height: 14),
@@ -1297,6 +1455,8 @@ class _CreatePurchaseInvoiceManualScreenState
               const SizedBox(height: 6),
               TextFormField(
                 controller: controller.deliveryNoteController,
+                style: const TextStyle(fontFamily: 'Roboto',
+                    fontSize: 13, color: Color(0xFF0A2342)),
                 decoration: _inputDecoration(''),
               ),
 
@@ -1306,6 +1466,8 @@ class _CreatePurchaseInvoiceManualScreenState
               const SizedBox(height: 6),
               TextFormField(
                 controller: controller.orderReferenceController,
+                style: const TextStyle(fontFamily: 'Roboto',
+                    fontSize: 13, color: Color(0xFF0A2342)),
                 decoration: _inputDecoration(''),
               ),
             ],
@@ -1355,6 +1517,7 @@ class _CreatePurchaseInvoiceManualScreenState
                                     ? controller.serviceFromDateController.text
                                     : 'Select date',
                                 style: TextStyle(
+                                  fontFamily: 'Roboto',
                                   fontSize: 13,
                                   color: controller.serviceFromDateController.text.isNotEmpty
                                       ? const Color(0xFF0A2342)
@@ -1410,6 +1573,7 @@ class _CreatePurchaseInvoiceManualScreenState
                                     ? controller.serviceToDateController.text
                                     : 'Select date',
                                 style: TextStyle(
+                                  fontFamily: 'Roboto',
                                   fontSize: 13,
                                   color: controller.serviceToDateController.text.isNotEmpty
                                       ? const Color(0xFF0A2342)
@@ -1443,7 +1607,14 @@ class _CreatePurchaseInvoiceManualScreenState
                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
-                child: const Text('Continue', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                child: const Text(
+                  'Continue',
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                  ),
+                ),
               ),
             ],
           ),
@@ -1453,7 +1624,7 @@ class _CreatePurchaseInvoiceManualScreenState
   }
 
   // ================================================================
-  // STEP 2: PURCHASED ITEMS / SERVICES (MATCHING SCREENSHOTS 1 & 2 100%)
+  // STEP 2: PURCHASED ITEMS / SERVICES
   // ================================================================
 
   Widget _buildPurchasedItemsStep(BuildContext context) {
@@ -1492,6 +1663,7 @@ class _CreatePurchaseInvoiceManualScreenState
                       Text(
                         'Prices entered',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: rs.sp(12),
                           color: const Color(0xFF64748B),
                         ),
@@ -1523,8 +1695,9 @@ class _CreatePurchaseInvoiceManualScreenState
                                   child: Text(
                                     'Net',
                                     style: TextStyle(
+                                      fontFamily: 'Roboto',
                                       fontSize: 12,
-                                      fontWeight: currentMode == 'Net' ? FontWeight.bold : FontWeight.normal,
+                                      fontWeight: currentMode == 'Net' ? FontWeight.w500 : FontWeight.normal,
                                       color: currentMode == 'Net' ? Colors.white : const Color(0xFF64748B),
                                     ),
                                   ),
@@ -1541,8 +1714,9 @@ class _CreatePurchaseInvoiceManualScreenState
                                   child: Text(
                                     'Gross',
                                     style: TextStyle(
+                                      fontFamily: 'Roboto',
                                       fontSize: 12,
-                                      fontWeight: currentMode == 'Gross' ? FontWeight.bold : FontWeight.normal,
+                                      fontWeight: currentMode == 'Gross' ? FontWeight.w500 : FontWeight.normal,
                                       color: currentMode == 'Gross' ? Colors.white : const Color(0xFF64748B),
                                     ),
                                   ),
@@ -1569,7 +1743,12 @@ class _CreatePurchaseInvoiceManualScreenState
                         const SizedBox(width: 4),
                         const Text(
                           'Show account codes',
-                          style: TextStyle(fontSize: 12, color: Color(0xFF475569)),
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 12,
+                            fontWeight: FontWeight.normal,
+                            color: Color(0xFF475569),
+                          ),
                         ),
                       ],
                     ),
@@ -1596,7 +1775,7 @@ class _CreatePurchaseInvoiceManualScreenState
                 },
               ),
 
-              // HELPER NOTE WHEN GROSS MODE IS SELECTED (SCREENSHOT 2)
+              // HELPER NOTE WHEN GROSS MODE IS SELECTED
               Obx(() {
                 if (controller.priceMode.value != 'Gross') return const SizedBox.shrink();
 
@@ -1604,7 +1783,12 @@ class _CreatePurchaseInvoiceManualScreenState
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
                     'Enter prices including VAT — net and VAT are calculated from them.',
-                    style: TextStyle(fontSize: rs.sp(11), color: const Color(0xFF64748B)),
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: rs.sp(11),
+                      fontWeight: FontWeight.normal,
+                      color: const Color(0xFF64748B),
+                    ),
                   ),
                 );
               }),
@@ -1631,12 +1815,22 @@ class _CreatePurchaseInvoiceManualScreenState
                         SizedBox(height: 8),
                         Text(
                           'No items added yet',
-                          style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF475569)),
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF475569),
+                          ),
                         ),
                         SizedBox(height: 4),
                         Text(
                           'Click "+ Add line" below to add purchased items or services.',
-                          style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 12,
+                            fontWeight: FontWeight.normal,
+                            color: Color(0xFF64748B),
+                          ),
                         ),
                       ],
                     ),
@@ -1664,7 +1858,12 @@ class _CreatePurchaseInvoiceManualScreenState
                             children: [
                               Text(
                                 'Item #${index + 1}',
-                                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF64748B)),
+                                style: const TextStyle(
+                                  fontFamily: 'Roboto',
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                  color: Color(0xFF64748B),
+                                ),
                               ),
                               IconButton(
                                 onPressed: () => controller.removeLineItem(index),
@@ -1707,10 +1906,14 @@ class _CreatePurchaseInvoiceManualScreenState
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: TextStyle(
+                                                  fontFamily: 'Roboto',
                                                   fontSize: 13,
                                                   color: item.itemController.text.isNotEmpty
                                                       ? const Color(0xFF0A2342)
                                                       : const Color(0xFF94A3B8),
+                                                  fontWeight: item.itemController.text.isNotEmpty
+                                                      ? FontWeight.w500
+                                                      : FontWeight.normal,
                                                 ),
                                               ),
                                             ),
@@ -1732,6 +1935,8 @@ class _CreatePurchaseInvoiceManualScreenState
                                     const SizedBox(height: 4),
                                     TextFormField(
                                       controller: item.descriptionController,
+                                      style: const TextStyle(fontFamily: 'Roboto',
+                                          fontSize: 13, color: Color(0xFF0A2342)),
                                       decoration: _inputDecoration('Description'),
                                     ),
                                   ],
@@ -1742,7 +1947,7 @@ class _CreatePurchaseInvoiceManualScreenState
 
                           const SizedBox(height: 10),
 
-                          // QTY, UNIT PRICE (NET / GROSS), DISC %, TAX %
+                          // QTY, UNIT PRICE, DISC %, TAX %
                           Row(
                             children: [
                               Expanded(
@@ -1755,6 +1960,8 @@ class _CreatePurchaseInvoiceManualScreenState
                                     TextFormField(
                                       controller: item.qtyController,
                                       keyboardType: TextInputType.number,
+                                      style: const TextStyle(fontFamily: 'Roboto',
+                                          fontSize: 13, color: Color(0xFF0A2342)),
                                       decoration: _inputDecoration('1'),
                                       onChanged: (_) => controller.purchaseLineItems.refresh(),
                                     ),
@@ -1776,6 +1983,8 @@ class _CreatePurchaseInvoiceManualScreenState
                                     TextFormField(
                                       controller: item.unitPriceController,
                                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                                      style: const TextStyle(fontFamily: 'Roboto',
+                                          fontSize: 13, color: Color(0xFF0A2342)),
                                       decoration: _inputDecoration('0'),
                                       onChanged: (_) => controller.purchaseLineItems.refresh(),
                                     ),
@@ -1793,6 +2002,8 @@ class _CreatePurchaseInvoiceManualScreenState
                                     TextFormField(
                                       controller: item.discountController,
                                       keyboardType: TextInputType.number,
+                                      style: const TextStyle(fontFamily: 'Roboto',
+                                          fontSize: 13, color: Color(0xFF0A2342)),
                                       decoration: _inputDecoration('0'),
                                       onChanged: (_) => controller.purchaseLineItems.refresh(),
                                     ),
@@ -1810,6 +2021,8 @@ class _CreatePurchaseInvoiceManualScreenState
                                     TextFormField(
                                       controller: item.taxRateController,
                                       keyboardType: TextInputType.number,
+                                      style: const TextStyle(fontFamily: 'Roboto',
+                                          fontSize: 13, color: Color(0xFF0A2342)),
                                       decoration: _inputDecoration('20'),
                                       onChanged: (_) => controller.purchaseLineItems.refresh(),
                                     ),
@@ -1848,7 +2061,14 @@ class _CreatePurchaseInvoiceManualScreenState
                                             items: CreatePurchaseInvoiceManualController.purchaseCategoryOptions.map((cat) {
                                               return DropdownMenuItem<String>(
                                                 value: cat,
-                                                child: Text(cat, style: const TextStyle(fontSize: 12, color: Color(0xFF0A2342))),
+                                                child: Text(
+                                                  cat,
+                                                  style: const TextStyle(
+                                                    fontFamily: 'Roboto',
+                                                    fontSize: 12,
+                                                    color: Color(0xFF0A2342),
+                                                  ),
+                                                ),
                                               );
                                             }).toList(),
                                             onChanged: (val) {
@@ -1867,7 +2087,14 @@ class _CreatePurchaseInvoiceManualScreenState
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   children: [
-                                    const Text('Line total', style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+                                    const Text(
+                                      'Line total',
+                                      style: TextStyle(
+                                        fontFamily: 'Roboto',
+                                        fontSize: 11,
+                                        color: Color(0xFF64748B),
+                                      ),
+                                    ),
                                     const SizedBox(height: 4),
                                     Obx(() {
                                       final qty = double.tryParse(item.qtyController.text) ?? 1;
@@ -1895,13 +2122,22 @@ class _CreatePurchaseInvoiceManualScreenState
                                         children: [
                                           Text(
                                             controller.formatCurrency(lineTotal),
-                                            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                                            style: const TextStyle(
+                                              fontFamily: 'Roboto',
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w500,
+                                              color: Color(0xFF0A2342),
+                                            ),
                                           ),
                                           if (isGross) ...[
                                             const SizedBox(height: 2),
                                             Text(
                                               '· VAT ${controller.formatCurrency(lineVat)}',
-                                              style: const TextStyle(fontSize: 10, color: Color(0xFF64748B)),
+                                              style: const TextStyle(
+                                                fontFamily: 'Roboto',
+                                                fontSize: 10,
+                                                color: Color(0xFF64748B),
+                                              ),
                                             ),
                                           ],
                                         ],
@@ -1933,13 +2169,24 @@ class _CreatePurchaseInvoiceManualScreenState
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
                     icon: const Icon(Icons.add_rounded, size: 16),
-                    label: const Text('Add line', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
+                    label: const Text(
+                      'Add line',
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                   ),
                   const SizedBox(width: 12),
                   const Expanded(
                     child: Text(
                       'Enter: next line · ↑/↓: move between lines',
-                      style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 11,
+                        color: Color(0xFF94A3B8),
+                      ),
                     ),
                   ),
                 ],
@@ -1950,7 +2197,7 @@ class _CreatePurchaseInvoiceManualScreenState
 
         const SizedBox(height: 16),
 
-        // TAX & TOTALS SUMMARY CARD (MATCHING SCREENSHOTS 1 & 2)
+        // TAX & TOTALS SUMMARY CARD
         Obx(() {
           return Container(
             width: double.infinity,
@@ -1972,17 +2219,34 @@ class _CreatePurchaseInvoiceManualScreenState
               children: [
                 const Text(
                   'Tax & totals',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF0A2342),
+                  ),
                 ),
                 const SizedBox(height: 14),
 
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Subtotal', style: TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+                    const Text(
+                      'Subtotal',
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        color: Color(0xFF64748B),
+                      ),
+                    ),
                     Text(
                       controller.formatCurrency(controller.calculatedSubtotal),
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                      style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF0A2342),
+                      ),
                     ),
                   ],
                 ),
@@ -1990,10 +2254,22 @@ class _CreatePurchaseInvoiceManualScreenState
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Tax', style: TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+                    const Text(
+                      'Tax',
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        color: Color(0xFF64748B),
+                      ),
+                    ),
                     Text(
                       controller.formatCurrency(controller.calculatedTaxTotal),
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                      style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF0A2342),
+                      ),
                     ),
                   ],
                 ),
@@ -2008,11 +2284,21 @@ class _CreatePurchaseInvoiceManualScreenState
                   children: [
                     const Text(
                       'Grand total',
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF0A2342),
+                      ),
                     ),
                     Text(
                       controller.formatCurrency(controller.calculatedGrandTotal),
-                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                      style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 18,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF0A2342),
+                      ),
                     ),
                   ],
                 ),
@@ -2020,10 +2306,21 @@ class _CreatePurchaseInvoiceManualScreenState
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Amount paid', style: TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+                    const Text(
+                      'Amount paid',
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        color: Color(0xFF64748B),
+                      ),
+                    ),
                     Text(
                       controller.formatCurrency(controller.amountPaid),
-                      style: const TextStyle(fontSize: 13, color: Color(0xFF0A2342)),
+                      style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        color: Color(0xFF0A2342),
+                      ),
                     ),
                   ],
                 ),
@@ -2031,10 +2328,22 @@ class _CreatePurchaseInvoiceManualScreenState
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Outstanding balance', style: TextStyle(fontSize: 13, color: Color(0xFF64748B))),
+                    const Text(
+                      'Outstanding balance',
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        color: Color(0xFF64748B),
+                      ),
+                    ),
                     Text(
                       controller.formatCurrency(controller.outstandingBalance),
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                      style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF0A2342),
+                      ),
                     ),
                   ],
                 ),
@@ -2057,7 +2366,14 @@ class _CreatePurchaseInvoiceManualScreenState
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
-              child: const Text('Back'),
+              child: const Text(
+                'Back',
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
             ),
             ElevatedButton(
               onPressed: controller.nextStep,
@@ -2068,7 +2384,14 @@ class _CreatePurchaseInvoiceManualScreenState
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
-              child: const Text('Continue', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+              child: const Text(
+                'Continue',
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontWeight: FontWeight.w500,
+                  fontSize: 14,
+                ),
+              ),
             ),
           ],
         ),
@@ -2077,7 +2400,7 @@ class _CreatePurchaseInvoiceManualScreenState
   }
 
   // ================================================================
-  // STEP 3: PAYMENT DETAILS & SUPPORTING DOCUMENT (MATCHING SCREENSHOT 100%)
+  // STEP 3: PAYMENT DETAILS & SUPPORTING DOCUMENT
   // ================================================================
 
   Widget _buildPaymentDetailsStep(BuildContext context) {
@@ -2111,12 +2434,25 @@ class _CreatePurchaseInvoiceManualScreenState
                   shape: BoxShape.circle,
                 ),
                 alignment: Alignment.center,
-                child: const Text('3', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
+                child: const Text(
+                  '3',
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    color: Colors.white,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
               ),
               const SizedBox(width: 8),
               const Text(
                 'Payment details',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFF0A2342),
+                ),
               ),
             ],
           ),
@@ -2147,7 +2483,14 @@ class _CreatePurchaseInvoiceManualScreenState
                       items: CreatePurchaseInvoiceManualController.paymentStatusOptions.map((opt) {
                         return DropdownMenuItem<String>(
                           value: opt,
-                          child: Text(opt, style: const TextStyle(fontSize: 13, color: Color(0xFF0A2342))),
+                          child: Text(
+                            opt,
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 13,
+                              color: Color(0xFF0A2342),
+                            ),
+                          ),
                         );
                       }).toList(),
                       onChanged: (val) {
@@ -2160,7 +2503,11 @@ class _CreatePurchaseInvoiceManualScreenState
                   const SizedBox(height: 4),
                   const Text(
                     'Payment recorded when posted',
-                    style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 11,
+                      color: Color(0xFF64748B),
+                    ),
                   ),
                 ],
               ],
@@ -2185,14 +2532,25 @@ class _CreatePurchaseInvoiceManualScreenState
                           : controller.paidFrom.value,
                       hint: Text(
                         controller.paidFrom.value,
-                        style: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                        style: const TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 13,
+                          color: Color(0xFF94A3B8),
+                        ),
                       ),
                       isExpanded: true,
                       icon: const Icon(Icons.keyboard_arrow_down_rounded),
                       items: CreatePurchaseInvoiceManualController.paidFromOptions.map((opt) {
                         return DropdownMenuItem<String>(
                           value: opt,
-                          child: Text(opt, style: const TextStyle(fontSize: 13, color: Color(0xFF0A2342))),
+                          child: Text(
+                            opt,
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 13,
+                              color: Color(0xFF0A2342),
+                            ),
+                          ),
                         );
                       }).toList(),
                       onChanged: (val) {
@@ -2204,7 +2562,11 @@ class _CreatePurchaseInvoiceManualScreenState
                 const SizedBox(height: 4),
                 const Text(
                   'Required for a paid purchase.',
-                  style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 11,
+                    color: Color(0xFF64748B),
+                  ),
                 ),
               ],
             );
@@ -2217,6 +2579,8 @@ class _CreatePurchaseInvoiceManualScreenState
                 TextFormField(
                   controller: controller.amountPaidController,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  style: const TextStyle(fontFamily: 'Roboto',
+                      fontSize: 13, color: Color(0xFF0A2342)),
                   decoration: _inputDecoration('0.00'),
                 ),
               ],
@@ -2260,6 +2624,7 @@ class _CreatePurchaseInvoiceManualScreenState
                                 ? controller.paymentDateController.text
                                 : 'Same as purchase date',
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: 13,
                               color: controller.paymentDateController.text.isNotEmpty
                                   ? const Color(0xFF0A2342)
@@ -2282,6 +2647,8 @@ class _CreatePurchaseInvoiceManualScreenState
                 const SizedBox(height: 6),
                 TextFormField(
                   controller: controller.paymentReferenceController,
+                  style: const TextStyle(fontFamily: 'Roboto',
+                      fontSize: 13, color: Color(0xFF0A2342)),
                   decoration: _inputDecoration('e.g. bank transfer ID'),
                 ),
               ],
@@ -2317,7 +2684,6 @@ class _CreatePurchaseInvoiceManualScreenState
               );
             }
 
-            // PAID IN FULL (MATCHING SCREENSHOT 100%)
             return Column(
               children: [
                 Row(
@@ -2372,12 +2738,25 @@ class _CreatePurchaseInvoiceManualScreenState
                   shape: BoxShape.circle,
                 ),
                 alignment: Alignment.center,
-                child: const Text('4', style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold)),
+                child: const Text(
+                  '4',
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    color: Colors.white,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
               ),
               const SizedBox(width: 8),
               const Text(
                 'Supporting document',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFF0A2342),
+                ),
               ),
             ],
           ),
@@ -2428,12 +2807,22 @@ class _CreatePurchaseInvoiceManualScreenState
                             fileName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                              color: Color(0xFF0A2342),
+                            ),
                           ),
                           const SizedBox(height: 2),
                           const Text(
                             'Document attached successfully',
-                            style: TextStyle(fontSize: 11, color: Color(0xFF059669), fontWeight: FontWeight.w600),
+                            style: TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 11,
+                              color: Color(0xFF059669),
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                         ],
                       ),
@@ -2465,13 +2854,22 @@ class _CreatePurchaseInvoiceManualScreenState
                     SizedBox(height: 8),
                     Text(
                       'Attach or scan document',
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF0A2342),
+                      ),
                     ),
                     SizedBox(height: 4),
                     Text(
                       'PDF, JPG or PNG of the supplier invoice or receipt (max 15 MB).',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 11,
+                        color: Color(0xFF64748B),
+                      ),
                     ),
                   ],
                 ),
@@ -2502,7 +2900,14 @@ class _CreatePurchaseInvoiceManualScreenState
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
-              child: const Text('Back'),
+              child: const Text(
+                'Back',
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
             ),
             ElevatedButton(
               onPressed: controller.nextStep,
@@ -2513,7 +2918,14 @@ class _CreatePurchaseInvoiceManualScreenState
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
-              child: const Text('Continue', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+              child: const Text(
+                'Continue',
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontWeight: FontWeight.w500,
+                  fontSize: 14,
+                ),
+              ),
             ),
           ],
         ),
@@ -2522,7 +2934,7 @@ class _CreatePurchaseInvoiceManualScreenState
   }
 
   // ================================================================
-  // STEP 4: INTERNAL NOTES (MATCHING SCREENSHOT 100%)
+  // STEP 4: INTERNAL NOTES
   // ================================================================
 
   Widget _buildInternalNotesStep(BuildContext context) {
@@ -2558,13 +2970,23 @@ class _CreatePurchaseInvoiceManualScreenState
                 alignment: Alignment.center,
                 child: const Text(
                   '5',
-                  style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    color: Colors.white,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
               const Text(
                 'Internal notes',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFF0A2342),
+                ),
               ),
             ],
           ),
@@ -2576,10 +2998,18 @@ class _CreatePurchaseInvoiceManualScreenState
             minLines: 4,
             maxLines: 8,
             keyboardType: TextInputType.multiline,
-            style: const TextStyle(fontSize: 14, color: Color(0xFF0A2342)),
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              fontSize: 14,
+              color: Color(0xFF0A2342),
+            ),
             decoration: InputDecoration(
               hintText: 'Internal notes (not shown to the supplier)',
-              hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+              hintStyle: const TextStyle(
+                fontFamily: 'Roboto',
+                fontSize: 13,
+                color: Color(0xFF94A3B8),
+              ),
               isDense: true,
               contentPadding: const EdgeInsets.all(16),
               border: OutlineInputBorder(
@@ -2611,7 +3041,14 @@ class _CreatePurchaseInvoiceManualScreenState
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 ),
-                child: const Text('Back'),
+                child: const Text(
+                  'Back',
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
               ),
               Obx(() {
                 final isSubmitting = controller.isSubmittingInvoice.value;
@@ -2635,7 +3072,14 @@ class _CreatePurchaseInvoiceManualScreenState
                           height: 18,
                           child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                         )
-                      : Text(btnText, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                      : Text(
+                          btnText,
+                          style: const TextStyle(
+                            fontFamily: 'Roboto',
+                            fontWeight: FontWeight.w500,
+                            fontSize: 14,
+                          ),
+                        ),
                 );
               }),
             ],
@@ -2646,7 +3090,7 @@ class _CreatePurchaseInvoiceManualScreenState
   }
 
   // ================================================================
-  // TAB 2: RECEIPT WITH STEPPER (SAME AS INVOICE TAB)
+  // TAB 2: RECEIPT WITH STEPPER
   // ================================================================
 
   Widget _buildReceiptTab(BuildContext context) {
@@ -2689,9 +3133,10 @@ class _CreatePurchaseInvoiceManualScreenState
                               : Text(
                                   '${index + 1}',
                                   style: TextStyle(
+                                    fontFamily: 'Roboto',
                                     color: isCurrent ? Colors.white : const Color(0xFF64748B),
                                     fontSize: rs.sp(11),
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w500,
                                   ),
                                 ),
                         ),
@@ -2699,9 +3144,10 @@ class _CreatePurchaseInvoiceManualScreenState
                         Text(
                           label,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             color: isCurrent ? const Color(0xFF0A2342) : const Color(0xFF64748B),
                             fontSize: rs.sp(12),
-                            fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
+                            fontWeight: isCurrent ? FontWeight.w500 : FontWeight.normal,
                           ),
                         ),
                         if (index < CreatePurchaseInvoiceManualController.receiptSteps.length - 1)
@@ -2747,7 +3193,7 @@ class _CreatePurchaseInvoiceManualScreenState
   }
 
   // ================================================================
-  // TAB 3: CREDIT NOTE WITH STEPPER (MATCHING SCREENSHOT 100%)
+  // TAB 3: CREDIT NOTE WITH STEPPER
   // ================================================================
 
   Widget _buildCreditNoteTab(BuildContext context) {
@@ -2790,9 +3236,10 @@ class _CreatePurchaseInvoiceManualScreenState
                               : Text(
                                   '${index + 1}',
                                   style: TextStyle(
+                                    fontFamily: 'Roboto',
                                     color: isCurrent ? Colors.white : const Color(0xFF64748B),
                                     fontSize: rs.sp(11),
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w500,
                                   ),
                                 ),
                         ),
@@ -2800,9 +3247,10 @@ class _CreatePurchaseInvoiceManualScreenState
                         Text(
                           label,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             color: isCurrent ? const Color(0xFF0A2342) : const Color(0xFF64748B),
                             fontSize: rs.sp(12),
-                            fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
+                            fontWeight: isCurrent ? FontWeight.w500 : FontWeight.normal,
                           ),
                         ),
                         if (index < CreatePurchaseInvoiceManualController.creditNoteSteps.length - 1)
@@ -2850,7 +3298,11 @@ class _CreatePurchaseInvoiceManualScreenState
   InputDecoration _inputDecoration(String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+      hintStyle: const TextStyle(
+          fontFamily: 'Roboto',
+          color: Color(0xFF94A3B8),
+          fontSize: 13,
+          fontWeight: FontWeight.normal),
       isDense: true,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
       border: OutlineInputBorder(
@@ -2880,6 +3332,7 @@ class _FieldLabel extends StatelessWidget {
     return Text.rich(
       TextSpan(
         style: const TextStyle(
+          fontFamily: 'Roboto',
           fontSize: 13,
           color: Color(0xFF475569),
           fontWeight: FontWeight.w500,
@@ -2889,7 +3342,7 @@ class _FieldLabel extends StatelessWidget {
           if (required)
             const TextSpan(
               text: ' *',
-              style: TextStyle(color: Color(0xFFDC2626)),
+              style: TextStyle(fontFamily: 'Roboto', color: Color(0xFFDC2626)),
             ),
         ],
       ),
