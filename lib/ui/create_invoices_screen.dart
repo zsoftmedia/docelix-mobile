@@ -1,7 +1,6 @@
 import 'package:docelix_mobileapp/components/app_textfield.dart';
 import 'package:docelix_mobileapp/controllers/create_invoice_controller.dart';
 import 'package:docelix_mobileapp/core/responsive/responsive.dart';
-import 'package:docelix_mobileapp/models/catalog_model.dart';
 import 'package:docelix_mobileapp/utils/colors_list.dart';
 import 'package:docelix_mobileapp/utils/session_manager.dart';
 import 'package:flutter/material.dart';
@@ -69,8 +68,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
       title: Text(
         'Create Invoice',
         style: TextStyle(
+          fontFamily: 'Roboto',
           fontSize: rs.sp(20),
-          fontWeight: FontWeight.normal,
+          fontWeight: FontWeight.w600,
           color: colorsList.textColor,
         ),
       ),
@@ -110,9 +110,10 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                         : Text(
                             '${index + 1}',
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               color: isCurrent ? Colors.white : const Color(0xFF64748B),
                               fontSize: rs.sp(11),
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                   ),
@@ -120,9 +121,10 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                   Text(
                     steps[index],
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       color: isCurrent ? const Color(0xFF0A2342) : const Color(0xFF64748B),
                       fontSize: rs.sp(12),
-                      fontWeight: isCurrent ? FontWeight.bold : FontWeight.normal,
+                      fontWeight: isCurrent ? FontWeight.w500 : FontWeight.normal,
                     ),
                   ),
                   if (index < steps.length - 1)
@@ -180,6 +182,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                 child: const Text(
                   'Back',
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                     color: Color(0xFF334155),
@@ -216,8 +219,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     : Text(
                         isLastStep ? 'Save Invoice' : 'Continue',
                         style: const TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 15,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
               );
@@ -300,8 +304,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                           Text(
                             company.name,
                             style: const TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: 16,
-                              fontWeight: FontWeight.normal,
+                              fontWeight: FontWeight.w500,
                               color: Color(0xFF0A2342),
                             ),
                           ),
@@ -310,6 +315,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                             Text(
                               userEmail,
                               style: const TextStyle(
+                                fontFamily: 'Roboto',
                                 fontSize: 13,
                                 color: Color(0xFF92400E),
                                 fontWeight: FontWeight.normal,
@@ -339,7 +345,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                             .where((e) => (e ?? '').isNotEmpty)
                             .join(', '),
                         style: const TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 13,
+                          fontWeight: FontWeight.normal,
                           color: Color(0xFF78350F),
                         ),
                       ),
@@ -474,8 +482,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                       const Text(
                         'Select Currency',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 18,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                           color: Color(0xFF0A2342),
                         ),
                       ),
@@ -492,9 +501,16 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     controller: searchInputController,
                     autofocus: true,
                     onChanged: (val) => controllerCreateInvoice.currencySearchQuery.value = val,
+                    style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 14,
+                      fontWeight: FontWeight.normal,
+                    ),
                     decoration: InputDecoration(
                       hintText: 'Search currency code...',
-                      hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                      hintStyle: const TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 13, color: Color(0xFF94A3B8)),
                       prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF94A3B8)),
                       suffixIcon: ValueListenableBuilder<TextEditingValue>(
                         valueListenable: searchInputController,
@@ -528,7 +544,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     return ListView.separated(
                       padding: EdgeInsets.fromLTRB(16, 8, 16, 16 + bottomInset),
                       itemCount: list.length,
-                      separatorBuilder: (_, __) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                      separatorBuilder: (context, index) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
                       itemBuilder: (context, index) {
                         final currency = list[index];
                         final isSelected = selected == currency;
@@ -538,8 +554,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                           title: Text(
                             currency,
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: 15,
-                              fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                              fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
                               color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
                             ),
                           ),
@@ -588,8 +605,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                         const Text(
                           'VAT Treatment',
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: 18,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w500,
                             color: Color(0xFF0A2342),
                           ),
                         ),
@@ -609,8 +627,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                       title: Text(
                         opt,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 14,
-                          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                          fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
                           color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
                         ),
                       ),
@@ -697,6 +716,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
                             color: Color(0xFF475569),
@@ -707,7 +727,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                       const Text(
                         '§ 11 UStG',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 11,
+                          fontWeight: FontWeight.normal,
                           color: Color(0xFF94A3B8),
                         ),
                       ),
@@ -747,6 +769,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                                   ? controllerCreateInvoice.serviceDateController.text
                                   : 'Select date',
                               style: TextStyle(
+                                fontFamily: 'Roboto',
                                 fontSize: 14,
                                 color: controllerCreateInvoice.serviceDateController.text.isNotEmpty
                                     ? const Color(0xFF0A2342)
@@ -778,6 +801,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                   const Text(
                     'Currency',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 13,
                       fontWeight: FontWeight.w500,
                       color: Color(0xFF475569),
@@ -801,8 +825,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                             Text(
                               controllerCreateInvoice.selectedCurrency.value,
                               style: const TextStyle(
+                                fontFamily: 'Roboto',
                                 fontSize: 14,
-                                fontWeight: FontWeight.w600,
+                                fontWeight: FontWeight.w500,
                                 color: Color(0xFF0A2342),
                               ),
                             ),
@@ -823,7 +848,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
 
         const SizedBox(height: 14),
 
-        // EXCHANGE RATE BOX (WHEN SELECTED CURRENCY != COMPANY CURRENCY e.g. INR)
+        // EXCHANGE RATE BOX
         Obx(() {
           final selectedCurr = controllerCreateInvoice.selectedCurrency.value;
           final rateData = controllerCreateInvoice.exchangeRateData.value;
@@ -846,7 +871,14 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                 children: [
                   SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
                   SizedBox(width: 10),
-                  Text('Loading ECB exchange rate...', style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                  Text(
+                    'Loading ECB exchange rate...',
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 12,
+                      color: Color(0xFF64748B),
+                    ),
+                  ),
                 ],
               ),
             );
@@ -860,6 +892,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
               const Text(
                 'Exchange rate',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
                   color: Color(0xFF475569),
@@ -877,17 +910,32 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                   children: [
                     Text(
                       '1 $selectedCurr = ',
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF475569)),
+                      style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF475569),
+                      ),
                     ),
                     Expanded(
                       child: Text(
                         rateData.rate.toStringAsFixed(6),
-                        style: const TextStyle(fontSize: 14, color: Color(0xFF0A2342)),
+                        style: const TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 14,
+                          fontWeight: FontWeight.normal,
+                          color: Color(0xFF0A2342),
+                        ),
                       ),
                     ),
                     Text(
                       rateData.quote,
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF475569)),
+                      style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF475569),
+                      ),
                     ),
                   ],
                 ),
@@ -895,7 +943,11 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
               const SizedBox(height: 4),
               Text(
                 'ECB reference rate of ${rateData.requestedDate}: ${rateData.rate}. Used when left empty; fixed when the invoice is issued.',
-                style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+                style: const TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 11,
+                  color: Color(0xFF64748B),
+                ),
               ),
               const SizedBox(height: 14),
             ],
@@ -908,6 +960,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
         const Text(
           'VAT treatment',
           style: TextStyle(
+            fontFamily: 'Roboto',
             fontSize: 13,
             fontWeight: FontWeight.w500,
             color: Color(0xFF475569),
@@ -934,6 +987,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 14,
                         color: Color(0xFF0A2342),
                       ),
@@ -960,12 +1014,22 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
             children: [
               const Text(
                 'Your company is set up as not VAT-registered, so this invoice cannot charge VAT. If you are VAT-registered, update it in the company settings.',
-                style: TextStyle(fontSize: 12, color: Color(0xFF64748B), height: 1.4),
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 12,
+                  color: Color(0xFF64748B),
+                  height: 1.4,
+                ),
               ),
               const SizedBox(height: 4),
               const Text(
                 'VAT is set to 0% for this treatment. The required wording is included in the invoice.',
-                style: TextStyle(fontSize: 12, color: Color(0xFF64748B), height: 1.4),
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 12,
+                  color: Color(0xFF64748B),
+                  height: 1.4,
+                ),
               ),
 
               const SizedBox(height: 12),
@@ -973,11 +1037,21 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
               if (treatment == 'Exempt / zero-rated (reason required)') ...[
                 const Text(
                   'Exemption reason / legal basis',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: Color(0xFF475569)),
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF475569),
+                  ),
                 ),
                 const SizedBox(height: 6),
                 TextFormField(
                   controller: controllerCreateInvoice.exemptionReasonController,
+                  style: const TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 14,
+                    color: Color(0xFF0A2342),
+                  ),
                   decoration: InputDecoration(
                     hintText: '',
                     isDense: true,
@@ -1000,13 +1074,22 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     activeColor: const Color(0xFF063C70),
                     title: const Text(
                       'I confirm that this company qualifies for the Austrian small-business exemption under § 6(1)(27) UStG',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF0A2342)),
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        color: Color(0xFF0A2342),
+                      ),
                     ),
                   ),
                 ),
                 const Text(
                   'Check relevant company turnover for both the previous and current calendar year. The €55,000 threshold and statutory 10% tolerance determine when the exemption applies.',
-                  style: TextStyle(fontSize: 11, color: Color(0xFF64748B), height: 1.3),
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 11,
+                    color: Color(0xFF64748B),
+                    height: 1.3,
+                  ),
                 ),
               ],
 
@@ -1020,7 +1103,11 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     activeColor: const Color(0xFF063C70),
                     title: const Text(
                       'I have checked the customer UID in VIES',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF0A2342)),
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        color: Color(0xFF0A2342),
+                      ),
                     ),
                   ),
                 ),
@@ -1034,9 +1121,10 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                   child: const Text(
                     'Open the official VIES checker',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 12,
                       color: Color(0xFF2563EB),
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                       decoration: TextDecoration.underline,
                     ),
                   ),
@@ -1053,7 +1141,11 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     activeColor: const Color(0xFF063C70),
                     title: const Text(
                       'I have evidence that the goods left the EU',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF0A2342)),
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        color: Color(0xFF0A2342),
+                      ),
                     ),
                   ),
                 ),
@@ -1095,8 +1187,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                   child: Text(
                     'Recurring invoice',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 15,
-                      fontWeight: FontWeight.normal,
+                      fontWeight: FontWeight.w500,
                       color: Color(0xFF0A2342),
                     ),
                   ),
@@ -1104,6 +1197,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                 Text(
                   'Enable recurring invoice',
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 12,
                     color: controllerCreateInvoice.recurringInvoice.value
                         ? const Color(0xFF063C70)
@@ -1114,7 +1208,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                 const SizedBox(width: 8),
                 Switch.adaptive(
                   value: controllerCreateInvoice.recurringInvoice.value,
-                  activeThumbColor: const Color(0xFF063C70),
+                  activeTrackColor: const Color(0xFF063C70),
                   onChanged: controllerCreateInvoice.toggleRecurringInvoice,
                 ),
               ],
@@ -1144,9 +1238,11 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                       const Text(
                         'Frequency',
                         style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.normal,
-                            color: Color(0xFF475569)),
+                          fontFamily: 'Roboto',
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF475569),
+                        ),
                       ),
                       const SizedBox(height: 6),
                       Obx(
@@ -1165,10 +1261,14 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                               items: CreateInvoiceController.recurringFrequencyOptions.map((opt) {
                                 return DropdownMenuItem<String>(
                                   value: opt,
-                                  child: Text(opt,
-                                      style: const TextStyle(
+                                  child: Text(
+                                    opt,
+                                    style: const TextStyle(
+                                      fontFamily: 'Roboto',
                                       fontSize: 14,
-                                      color: Color(0xFF0A2342))),
+                                      color: Color(0xFF0A2342),
+                                    ),
+                                  ),
                                 );
                               }).toList(),
                               onChanged: (val) {
@@ -1187,15 +1287,22 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                       const Text(
                         'Repeat every',
                         style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.normal,
-                            color: Color(0xFF475569)),
+                          fontFamily: 'Roboto',
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF475569),
+                        ),
                       ),
                       const SizedBox(height: 6),
                       Obx(
                         () => TextFormField(
                           controller: controllerCreateInvoice.repeatEveryController,
                           keyboardType: TextInputType.number,
+                          style: const TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 14,
+                            color: Color(0xFF0A2342),
+                          ),
                           decoration: InputDecoration(
                             isDense: true,
                             contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -1205,14 +1312,15 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                               child: Text(
                                 controllerCreateInvoice.repeatEveryUnitLabel,
                                 style: const TextStyle(
-                                    fontSize: 12,
-                                    color: Color(0xFF64748B)),
+                                  fontFamily: 'Roboto',
+                                  fontSize: 12,
+                                  color: Color(0xFF64748B),
+                                ),
                               ),
                             ),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(10),
-                              borderSide: const BorderSide(
-                                  color: colorsList.borderColor),
+                              borderSide: const BorderSide(color: colorsList.borderColor),
                             ),
                           ),
                         ),
@@ -1226,9 +1334,11 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                       const Text(
                         'Start date',
                         style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.normal,
-                            color: Color(0xFF475569)),
+                          fontFamily: 'Roboto',
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF475569),
+                        ),
                       ),
                       const SizedBox(height: 6),
                       InkWell(
@@ -1248,9 +1358,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                         },
                         borderRadius: BorderRadius.circular(10),
                         child: Container(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 10),
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(10),
@@ -1264,12 +1372,16 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                                     ? controllerCreateInvoice.recurringStartDateController.text
                                     : 'Select date',
                                 style: const TextStyle(
-                                    fontSize: 13,
-                                    color: Color(0xFF0A2342)),
+                                  fontFamily: 'Roboto',
+                                  fontSize: 13,
+                                  color: Color(0xFF0A2342),
+                                ),
                               ),
                               const Icon(
-                                  Icons.calendar_month_outlined,
-                                  size: 16, color: Color(0xFF94A3B8)),
+                                Icons.calendar_month_outlined,
+                                size: 16,
+                                color: Color(0xFF94A3B8),
+                              ),
                             ],
                           ),
                         ),
@@ -1318,9 +1430,11 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     const Text(
                       'Ends',
                       style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.normal,
-                          color: Color(0xFF475569)),
+                        fontFamily: 'Roboto',
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF475569),
+                      ),
                     ),
                     const SizedBox(height: 6),
                     Container(
@@ -1338,10 +1452,14 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                           items: CreateInvoiceController.recurringEndsOptions.map((opt) {
                             return DropdownMenuItem<String>(
                               value: opt,
-                              child: Text(opt,
-                                  style: const TextStyle(
-                                      fontSize: 14,
-                                      color: Color(0xFF0A2342))),
+                              child: Text(
+                                opt,
+                                style: const TextStyle(
+                                  fontFamily: 'Roboto',
+                                  fontSize: 14,
+                                  color: Color(0xFF0A2342),
+                                ),
+                              ),
                             );
                           }).toList(),
                           onChanged: (val) {
@@ -1362,9 +1480,11 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                       const Text(
                         'End date',
                         style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.normal,
-                            color: Color(0xFF475569)),
+                          fontFamily: 'Roboto',
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF475569),
+                        ),
                       ),
                       const SizedBox(height: 6),
                       InkWell(
@@ -1400,13 +1520,17 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                                       ? controllerCreateInvoice.recurringEndDateController.text
                                       : 'Select date',
                                   style: const TextStyle(
-                                      fontSize: 13,
-                                      color: Color(0xFF0A2342)),
+                                    fontFamily: 'Roboto',
+                                    fontSize: 13,
+                                    color: Color(0xFF0A2342),
+                                  ),
                                 ),
                               ),
-                              const Icon(Icons.calendar_month_outlined,
-                                  size: 16,
-                                  color: Color(0xFF94A3B8)),
+                              const Icon(
+                                Icons.calendar_month_outlined,
+                                size: 16,
+                                color: Color(0xFF94A3B8),
+                              ),
                             ],
                           ),
                         ),
@@ -1420,41 +1544,47 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                       const Text(
                         'Total invoices',
                         style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.normal,
-                            color: Color(0xFF475569)),
+                          fontFamily: 'Roboto',
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF475569),
                         ),
-                        const SizedBox(height: 6),
-                        TextFormField(
-                          controller: controllerCreateInvoice.recurringTotalInvoicesController,
-                          keyboardType: TextInputType.number,
-                          decoration: InputDecoration(
-                            isDense: true,
-                            contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
-                              borderSide: const BorderSide(color: colorsList.borderColor),
-                            ),
+                      ),
+                      const SizedBox(height: 6),
+                      TextFormField(
+                        controller: controllerCreateInvoice.recurringTotalInvoicesController,
+                        keyboardType: TextInputType.number,
+                        style: const TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 14,
+                          color: Color(0xFF0A2342),
+                        ),
+                        decoration: InputDecoration(
+                          isDense: true,
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: const BorderSide(color: colorsList.borderColor),
                           ),
                         ),
-                      ],
-                    );
-                  }
+                      ),
+                    ],
+                  );
+                }
 
-                  if (conditionalEndWidget != null) {
-                    return Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(child: endsWidget),
-                        const SizedBox(width: 12),
-                        Expanded(child: conditionalEndWidget),
-                      ],
-                    );
-                  }
+                if (conditionalEndWidget != null) {
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: endsWidget),
+                      const SizedBox(width: 12),
+                      Expanded(child: conditionalEndWidget),
+                    ],
+                  );
+                }
 
-                  return endsWidget;
-                },
-              ),
+                return endsWidget;
+              }),
 
               const SizedBox(height: 16),
 
@@ -1565,8 +1695,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
             label: const Text(
               'Add Line Item',
               style: TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: 15,
-                fontWeight: FontWeight.normal,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ),
@@ -1596,6 +1727,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                   Text(
                     'No items added yet',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 14,
                       color: colorsList.textHintColor,
                     ),
@@ -1628,8 +1760,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                             Text(
                               item['description']?.toString() ?? '',
                               style: const TextStyle(
+                                fontFamily: 'Roboto',
                                 fontSize: 15,
-                                fontWeight: FontWeight.normal,
+                                fontWeight: FontWeight.w500,
                                 color: colorsList.textColor,
                               ),
                             ),
@@ -1637,6 +1770,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                             Text(
                               '${item['quantity']} ${item['unit']} x ${controllerCreateInvoice.formatCurrency(item['unit_price'] as num?, null)}',
                               style: const TextStyle(
+                                fontFamily: 'Roboto',
                                 fontSize: 13,
                                 color: colorsList.textHintColor,
                               ),
@@ -1650,8 +1784,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                           null,
                         ),
                         style: const TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 15,
-                          fontWeight: FontWeight.normal,
+                          fontWeight: FontWeight.w500,
                           color: colorsList.textColor,
                         ),
                       ),
@@ -1688,8 +1823,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                 const Text(
                   'Total Amount',
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 16,
-                    fontWeight: FontWeight.normal,
+                    fontWeight: FontWeight.w500,
                     color: colorsList.textColor,
                   ),
                 ),
@@ -1699,8 +1835,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     controllerCreateInvoice.selectedCurrency.value,
                   ),
                   style: const TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 18,
-                    fontWeight: FontWeight.normal,
+                    fontWeight: FontWeight.w500,
                     color: colorsList.primaryColor,
                   ),
                 ),
@@ -1753,8 +1890,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     const Text(
                       'Select Sender Company',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 18,
-                        fontWeight: FontWeight.normal,
+                        fontWeight: FontWeight.w500,
                         color: colorsList.textColor,
                       ),
                     ),
@@ -1777,7 +1915,12 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                 if (controllerCreateInvoice.companies.isEmpty) {
                   return const Padding(
                     padding: EdgeInsets.all(32),
-                    child: Text('No companies available'),
+                    child: Text(
+                      'No companies available',
+                      style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 14),
+                    ),
                   );
                 }
 
@@ -1788,11 +1931,19 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     final company = controllerCreateInvoice.companies[index];
 
                     return ListTile(
-                      title: Text(company.name),
+                      title: Text(
+                        company.name,
+                        style: const TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 15,
+                            fontWeight: FontWeight.w500),
+                      ),
                       subtitle: Text(
                         [company.city, company.country]
                             .where((e) => (e ?? '').isNotEmpty)
                             .join(', '),
+                        style: const TextStyle(
+                            fontFamily: 'Roboto', fontSize: 12),
                       ),
                       onTap: () {
                         controllerCreateInvoice.selectCompany(company);
@@ -1834,8 +1985,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     const Text(
                       'Select Client',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 18,
-                        fontWeight: FontWeight.normal,
+                        fontWeight: FontWeight.w500,
                         color: colorsList.textColor,
                       ),
                     ),
@@ -1850,8 +2002,14 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: TextField(
                   onChanged: controllerCreateInvoice.updateClientSearchQuery,
+                  style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 14),
                   decoration: InputDecoration(
                     hintText: 'Search client name, email, phone...',
+                    hintStyle: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 14, color: Color(0xFF94A3B8)),
                     prefixIcon: const Icon(Icons.search_rounded),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
@@ -1874,7 +2032,11 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                 if (list.isEmpty) {
                   return const Padding(
                     padding: EdgeInsets.all(32),
-                    child: Text('No clients found'),
+                    child: Text(
+                      'No clients found',
+                      style: TextStyle(
+                          fontFamily: 'Roboto', fontSize: 14),
+                    ),
                   );
                 }
 
@@ -1886,11 +2048,19 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                       final client = list[index];
 
                       return ListTile(
-                        title: Text(client.name),
+                        title: Text(
+                          client.name,
+                          style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500),
+                        ),
                         subtitle: Text(
                           [client.email, client.phone, client.city]
                               .where((e) => (e ?? '').isNotEmpty)
                               .join(' • '),
+                          style: const TextStyle(
+                              fontFamily: 'Roboto', fontSize: 12),
                         ),
                         onTap: () {
                           controllerCreateInvoice.selectClientByModel(client);
@@ -1931,8 +2101,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     const Text(
                       'Select Item from Catalog',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 18,
-                        fontWeight: FontWeight.normal,
+                        fontWeight: FontWeight.w500,
                         color: colorsList.textColor,
                       ),
                     ),
@@ -1955,7 +2126,12 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                 if (controllerCreateInvoice.catalogList.isEmpty) {
                   return const Padding(
                     padding: EdgeInsets.all(32),
-                    child: Text('No catalog items available'),
+                    child: Text(
+                      'No catalog items available',
+                      style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 14),
+                    ),
                   );
                 }
 
@@ -1967,9 +2143,18 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                       final item = controllerCreateInvoice.catalogList[index];
 
                       return ListTile(
-                        title: Text(item.articleName ?? 'Item'),
+                        title: Text(
+                          item.articleName ?? 'Item',
+                          style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500),
+                        ),
                         subtitle: Text(
                           'Price: ${item.unitPriceNet ?? 0.0} ${item.unitCode ?? ''}',
+                          style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 12),
                         ),
                         onTap: () {
                           controllerCreateInvoice.selectCatalogItem(item.articleName);
@@ -2012,8 +2197,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     const Text(
                       'Select Unit',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 18,
-                        fontWeight: FontWeight.normal,
+                        fontWeight: FontWeight.w500,
                         color: colorsList.textColor,
                       ),
                     ),
@@ -2028,8 +2214,14 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: TextField(
                   onChanged: controllerCreateInvoice.updateUnitSearchQuery,
+                  style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 14),
                   decoration: InputDecoration(
                     hintText: 'Search unit...',
+                    hintStyle: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 14, color: Color(0xFF94A3B8)),
                     prefixIcon: const Icon(Icons.search_rounded),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(8),
@@ -2045,7 +2237,12 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                 if (list.isEmpty) {
                   return const Padding(
                     padding: EdgeInsets.all(32),
-                    child: Text('No units found'),
+                    child: Text(
+                      'No units found',
+                      style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 14),
+                    ),
                   );
                 }
 
@@ -2057,7 +2254,13 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                       final unitLabel = list[index];
 
                       return ListTile(
-                        title: Text(unitLabel),
+                        title: Text(
+                          unitLabel,
+                          style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500),
+                        ),
                         onTap: () {
                           controllerCreateInvoice.selectUnit(unitLabel);
                           Navigator.pop(ctx);
@@ -2082,8 +2285,9 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
     return Text(
       title,
       style: const TextStyle(
+        fontFamily: 'Roboto',
         fontSize: 18,
-        fontWeight: FontWeight.normal,
+        fontWeight: FontWeight.w500,
         color: colorsList.textColor,
       ),
     );
@@ -2101,6 +2305,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
           child: Text(
             title,
             style: const TextStyle(
+              fontFamily: 'Roboto',
               fontSize: 15,
               fontWeight: FontWeight.normal,
               color: colorsList.textColor,
@@ -2109,7 +2314,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
         ),
         Switch.adaptive(
           value: value,
-          activeColor: colorsList.primaryColor,
+          activeTrackColor: colorsList.primaryColor,
           onChanged: onChanged,
         ),
       ],
