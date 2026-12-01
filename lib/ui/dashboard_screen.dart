@@ -350,6 +350,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         decoration: const InputDecoration(
                           hintText: 'Search here',
                           hintStyle: TextStyle(
+                            fontFamily: 'Roboto',
                             color: colorsList.dashboardhintColor,
                             fontSize: 13,
                           ),
@@ -476,6 +477,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
+                  fontFamily: 'Roboto',
                   color: colorsList.primaryText,
                   fontSize: 13,
                   fontWeight: FontWeight.normal,
@@ -531,6 +533,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
+                          fontFamily: 'Roboto',
                           color: colorsList.primaryText,
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
@@ -549,6 +552,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
+                    fontFamily: 'Roboto',
                     color: colorsList.primaryText,
                     fontSize: 13,
                   ),
@@ -600,6 +604,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 Text(
                   "Select company",
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     color: colorsList.secondaryText,
                     fontSize: 13,
                   ),
@@ -622,6 +627,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
+                          fontFamily: 'Roboto',
                           color: colorsList.primaryText,
                           fontSize: 13,
                           fontWeight: FontWeight.w500,
@@ -640,6 +646,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
+                    fontFamily: 'Roboto',
                     color: colorsList.primaryText,
                     fontSize: 13,
                   ),
@@ -697,6 +704,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   color: colorsList.primaryText,
                   fontSize: width.fontSizeW(0.027),
                   fontWeight: FontWeight.normal,
@@ -759,6 +767,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             color: colorsList.primaryText,
                             fontSize: width.fontSizeW(0.027),
                             fontWeight: FontWeight.w500,
@@ -779,6 +788,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       color: colorsList.primaryText,
                       fontSize: width.fontSizeW(0.027),
                     ),
@@ -837,6 +847,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 Text(
                   "Select company",
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     color: colorsList.secondaryText,
                     fontSize: width.fontSizeW(0.027),
                   ),
@@ -860,6 +871,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             color: colorsList.primaryText,
                             fontSize: width.fontSizeW(0.027),
                             fontWeight: FontWeight.w500,
@@ -880,6 +892,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       color: colorsList.primaryText,
                       fontSize: width.fontSizeW(0.027),
                     ),
@@ -1074,7 +1087,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       style: TextStyle(
                         fontFamily: 'Roboto',
                         fontSize: 11,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                         color: Color(0xFF94A3B8),
                         letterSpacing: 0.8,
                       ),
@@ -1091,7 +1104,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         style: const TextStyle(
                           fontFamily: 'Roboto',
                           fontSize: 11,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                           color: Color(0xFF16A34A),
                         ),
                       ),
@@ -1104,7 +1117,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   style: const TextStyle(
                     fontFamily: 'Roboto',
                     fontSize: 24,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
                     color: Color(0xFF0A2342),
                   ),
                 ),

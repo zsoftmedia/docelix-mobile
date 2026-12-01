@@ -48,8 +48,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
                 ? 'Invoice #${controller.invoice.value!.invoiceNumber}'
                 : 'Invoice Details',
             style: TextStyle(
+              fontFamily: 'Roboto',
               fontSize: rs.sp(17),
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w500,
               color: _navyText,
             ),
           ),
@@ -65,7 +66,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
             child: Text(
               'Invoice not found.',
               style: TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: rs.sp(14),
+                fontWeight: FontWeight.normal,
                 color: _secondaryText,
               ),
             ),
@@ -219,8 +222,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
           const Text(
             'TOTAL INVOICE',
             style: TextStyle(
+              fontFamily: 'Roboto',
               fontSize: 11,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w500,
               color: _secondaryText,
               letterSpacing: 0.8,
             ),
@@ -231,8 +235,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
             child: Text(
               controller.formatCurrency(invoice.grossAmount, invoice.currencyCode),
               style: TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: rs.isPhone ? 24 : 30,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w500,
                 color: _navyText,
               ),
             ),
@@ -262,8 +267,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
                 Text(
                   statusLabel,
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 12,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
                     color: statusText,
                   ),
                 ),
@@ -276,14 +282,16 @@ class InvoicesDetailsScreen extends StatelessWidget {
           Text(
             'Issued on $formattedDate  ·  Due date: $formattedDue',
             style: TextStyle(
+              fontFamily: 'Roboto',
               fontSize: rs.isPhone ? 11.5 : 12,
+              fontWeight: FontWeight.normal,
               color: _secondaryText,
             ),
           ),
 
           const SizedBox(height: 18),
 
-          // 3 ACTION BUTTONS ROW (Share, Download, Duplicate)
+          // 3 ACTION BUTTONS ROW (Download XML, Download PDF, Copy Invoice No.)
           Row(
             children: [
               Expanded(
@@ -349,8 +357,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: rs.isPhone ? 11.5 : 12,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
                 color: _navyText,
               ),
             ),
@@ -397,8 +406,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
               const Text(
                 'CUSTOMER',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   fontSize: 11,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w500,
                   color: _secondaryText,
                   letterSpacing: 0.5,
                 ),
@@ -412,7 +422,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
                     Text(
                       'Client profile',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 12,
+                        fontWeight: FontWeight.normal,
                         color: _secondaryText,
                       ),
                     ),
@@ -441,8 +453,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
                 child: Text(
                   initials,
                   style: const TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 15,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
                     color: Color(0xFFB45309),
                   ),
                 ),
@@ -457,8 +470,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 15,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                         color: _navyText,
                       ),
                     ),
@@ -468,7 +482,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 12,
+                        fontWeight: FontWeight.normal,
                         color: _secondaryText,
                       ),
                     ),
@@ -501,7 +517,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 12,
+                      fontWeight: FontWeight.normal,
                       color: _secondaryText,
                     ),
                   ),
@@ -559,8 +577,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
           const Text(
             'INVOICE INFORMATION',
             style: TextStyle(
+              fontFamily: 'Roboto',
               fontSize: 11,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w500,
               color: _secondaryText,
               letterSpacing: 0.5,
             ),
@@ -580,7 +599,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
               const Text(
                 'Payment status',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   fontSize: 13,
+                  fontWeight: FontWeight.normal,
                   color: _secondaryText,
                 ),
               ),
@@ -614,8 +635,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
                             ? 'Fully paid'
                             : (statusStr.isEmpty ? 'Draft' : statusStr.capitalizeFirst!),
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 12,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                           color: statusStr == 'paid'
                               ? const Color(0xFF059669)
                               : const Color(0xFFD97706),
@@ -639,15 +661,18 @@ class InvoicesDetailsScreen extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
+            fontFamily: 'Roboto',
             fontSize: 13,
+            fontWeight: FontWeight.normal,
             color: _secondaryText,
           ),
         ),
         Text(
           value,
           style: TextStyle(
+            fontFamily: 'Roboto',
             fontSize: 13,
-            fontWeight: isBold ? FontWeight.bold : FontWeight.w500,
+            fontWeight: isBold ? FontWeight.w500 : FontWeight.normal,
             color: _navyText,
           ),
         ),
@@ -696,8 +721,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
               const Text(
                 'ITEMS',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   fontSize: 11,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w500,
                   color: _secondaryText,
                   letterSpacing: 0.5,
                 ),
@@ -711,8 +737,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
                 child: Text(
                   items.length == 1 ? '1 item' : '${items.length} items',
                   style: const TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 11,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w500,
                     color: _secondaryText,
                   ),
                 ),
@@ -738,23 +765,30 @@ class InvoicesDetailsScreen extends StatelessWidget {
                       const Text(
                         'Item Description',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 14,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                           color: _navyText,
                         ),
                       ),
                       const SizedBox(height: 2),
                       const Text(
                         'Standard unit',
-                        style: TextStyle(fontSize: 12, color: _secondaryText),
+                        style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 12,
+                          fontWeight: FontWeight.normal,
+                          color: _secondaryText,
+                        ),
                       ),
                     ],
                   ),
                   Text(
                     controller.formatCurrency(invoice.grossAmount, currency),
                     style: const TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 15,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w500,
                       color: _navyText,
                     ),
                   ),
@@ -783,16 +817,19 @@ class InvoicesDetailsScreen extends StatelessWidget {
                                       ? item.itemDesc
                                       : 'Item #${index + 1}',
                                   style: const TextStyle(
+                                    fontFamily: 'Roboto',
                                     fontSize: 14,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w500,
                                     color: _navyText,
                                   ),
                                 ),
                                 const SizedBox(height: 2),
-                                Text(
+                                const Text(
                                   'Standard hardware unit',
-                                  style: const TextStyle(
+                                  style: TextStyle(
+                                    fontFamily: 'Roboto',
                                     fontSize: 12,
+                                    fontWeight: FontWeight.normal,
                                     color: _secondaryText,
                                   ),
                                 ),
@@ -800,7 +837,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
                                 Text(
                                   '${item.quantity.toInt()} × ${controller.formatCurrency(item.unitPrice > 0 ? item.unitPrice : item.grossAmount, currency)}',
                                   style: const TextStyle(
+                                    fontFamily: 'Roboto',
                                     fontSize: 12,
+                                    fontWeight: FontWeight.normal,
                                     color: _secondaryText,
                                   ),
                                 ),
@@ -810,8 +849,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
                           Text(
                             controller.formatCurrency(item.grossAmount, currency),
                             style: const TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: 15,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w500,
                               color: _navyText,
                             ),
                           ),
@@ -848,16 +888,18 @@ class InvoicesDetailsScreen extends StatelessWidget {
                     const Text(
                       'Grand Total',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 14,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                         color: _navyText,
                       ),
                     ),
                     Text(
                       controller.formatCurrency(invoice.grossAmount, currency),
                       style: const TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                         color: _navyText,
                       ),
                     ),
@@ -878,13 +920,16 @@ class InvoicesDetailsScreen extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
+            fontFamily: 'Roboto',
             fontSize: 13,
+            fontWeight: FontWeight.normal,
             color: _secondaryText,
           ),
         ),
         Text(
           val,
           style: const TextStyle(
+            fontFamily: 'Roboto',
             fontSize: 13,
             fontWeight: FontWeight.w500,
             color: _navyText,
@@ -928,8 +973,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
               const Text(
                 'PAYMENT RECORD',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   fontSize: 11,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w500,
                   color: _secondaryText,
                   letterSpacing: 0.5,
                 ),
@@ -944,8 +990,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
                 child: Text(
                   isPaid ? 'Fully paid' : 'Unpaid',
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 11,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
                     color: isPaid ? const Color(0xFF059669) : const Color(0xFFD97706),
                   ),
                 ),
@@ -963,15 +1010,18 @@ class InvoicesDetailsScreen extends StatelessWidget {
                     const TextSpan(
                       text: 'Paid ',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 13,
+                        fontWeight: FontWeight.normal,
                         color: _navyText,
                       ),
                     ),
                     TextSpan(
                       text: controller.formatCurrency(paidVal, invoice.currencyCode),
                       style: const TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 13,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                         color: _navyText,
                       ),
                     ),
@@ -981,8 +1031,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
               Text(
                 '$percentInt%',
                 style: const TextStyle(
+                  fontFamily: 'Roboto',
                   fontSize: 13,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w500,
                   color: Color(0xFF059669),
                 ),
               ),
@@ -1015,7 +1066,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
                 child: Text(
                   'Marked as paid — no individual payment was recorded.',
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 11,
+                    fontWeight: FontWeight.normal,
                     color: _secondaryText,
                     fontStyle: FontStyle.italic,
                   ),
@@ -1046,8 +1099,9 @@ class InvoicesDetailsScreen extends StatelessWidget {
           const Text(
             'NOTES',
             style: TextStyle(
+              fontFamily: 'Roboto',
               fontSize: 11,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w500,
               color: _secondaryText,
               letterSpacing: 0.5,
             ),
@@ -1056,8 +1110,10 @@ class InvoicesDetailsScreen extends StatelessWidget {
           Text(
             notes,
             style: const TextStyle(
+              fontFamily: 'Roboto',
               fontSize: 13,
               height: 1.5,
+              fontWeight: FontWeight.normal,
               color: _secondaryText,
             ),
           ),
@@ -1112,23 +1168,13 @@ class InvoicesDetailsScreen extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: rs.isPhone ? 13 : 14,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
             ),
-
-            SizedBox(width: rs.isPhone ? 6 : 10),
-
-            // CIRCULAR EDIT BUTTON
-            /*_circularActionButton(
-              context: context,
-              icon: Icons.more_horiz_rounded,
-              iconColor: _navyText,
-              bgColor: const Color(0xFFF1F5F9),
-              onTap: controller.showStatusSelectionSheet,
-            ),*/
 
             SizedBox(width: rs.isPhone ? 6 : 8),
 

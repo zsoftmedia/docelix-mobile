@@ -75,9 +75,10 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                         'Sales',
                         textAlign: TextAlign.center,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           color: const Color(0xFF0A2342),
                           fontSize: rs.sp(18),
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -121,13 +122,14 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                             child: Text(
                               'Invoices',
                               style: TextStyle(
+                                fontFamily: 'Roboto',
                                 color: _mainTab == 0
                                     ? Colors.white
                                     : const Color(0xFF64748B),
                                 fontSize: rs.sp(13),
                                 fontWeight: _mainTab == 0
-                                    ? FontWeight.bold
-                                    : FontWeight.w500,
+                                    ? FontWeight.w500
+                                    : FontWeight.normal,
                               ),
                             ),
                           ),
@@ -153,13 +155,14 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                             child: Text(
                               'Quotations',
                               style: TextStyle(
+                                fontFamily: 'Roboto',
                                 color: _mainTab == 1
                                     ? Colors.white
                                     : const Color(0xFF64748B),
                                 fontSize: rs.sp(13),
                                 fontWeight: _mainTab == 1
-                                    ? FontWeight.bold
-                                    : FontWeight.w500,
+                                    ? FontWeight.w500
+                                    : FontWeight.normal,
                               ),
                             ),
                           ),
@@ -212,8 +215,9 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
         label: Text(
           _mainTab == 0 ? 'Add Invoice' : 'Create Quotation',
           style: TextStyle(
+            fontFamily: 'Roboto',
             fontSize: rs.sp(15),
-            fontWeight: FontWeight.w700,
+            fontWeight: FontWeight.w500,
           ),
         ),
       ),
@@ -270,12 +274,13 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                           child: Text(
                             tabLabel,
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               color: isSelected
                                   ? Colors.white
                                   : const Color(0xFF64748B),
                               fontSize: rs.sp(12),
                               fontWeight: isSelected
-                                  ? FontWeight.w600
+                                  ? FontWeight.w500
                                   : FontWeight.normal,
                             ),
                           ),
@@ -300,15 +305,17 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
               Text(
                 'Invoices',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   color: const Color(0xFF0A2342),
                   fontSize: rs.sp(20),
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
               SizedBox(height: rs.s(2)),
               Text(
                 'Manage, track, and organize your sales invoices.',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   color: const Color(0xFF64748B),
                   fontSize: rs.sp(12),
                 ),
@@ -355,6 +362,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                     decoration: const InputDecoration(
                       hintText: 'Search here',
                       hintStyle: TextStyle(
+                        fontFamily: 'Roboto',
                         color: Color(0xFF94A3B8),
                         fontSize: 13,
                       ),
@@ -488,15 +496,17 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
               Text(
                 'Quotations',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   color: const Color(0xFF0A2342),
                   fontSize: rs.sp(20),
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
               SizedBox(height: rs.s(2)),
               Text(
                 'Manage, track, and send quotations to customers.',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   color: const Color(0xFF64748B),
                   fontSize: rs.sp(12),
                 ),
@@ -543,6 +553,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                     decoration: const InputDecoration(
                       hintText: 'Search quotation here...',
                       hintStyle: TextStyle(
+                        fontFamily: 'Roboto',
                         color: Color(0xFF94A3B8),
                         fontSize: 13,
                       ),
@@ -592,6 +603,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                             ? 'No matching quotations found.'
                             : 'No quotations available.',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           color: colorsList.textHintColor,
                           fontSize: rs.sp(15),
                         ),
@@ -794,9 +806,10 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     color: const Color(0xFF0A2342),
                     fontSize: isTab ? 15 : rs.sp(17),
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
@@ -813,9 +826,10 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                 child: Text(
                   displayStatus,
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     color: pillText,
                     fontSize: isTab ? 11 : rs.sp(12),
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
@@ -850,8 +864,9 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                     Text(
                       'CUSTOMER',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: isTab ? 10 : rs.sp(10),
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         color: const Color(0xFF94A3B8),
                         letterSpacing: 0.5,
                       ),
@@ -864,8 +879,9 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: isTab ? 12 : rs.sp(13),
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         color: const Color(0xFF0A2342),
                       ),
                     ),
@@ -873,8 +889,9 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                     Text(
                       'DUE DATE',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: isTab ? 10 : rs.sp(10),
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         color: const Color(0xFF94A3B8),
                         letterSpacing: 0.5,
                       ),
@@ -896,6 +913,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: isTab ? 12 : rs.sp(13),
                               color: const Color(0xFF475569),
                             ),
@@ -914,8 +932,9 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                     Text(
                       'DATE',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: isTab ? 10 : rs.sp(10),
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         color: const Color(0xFF94A3B8),
                         letterSpacing: 0.5,
                       ),
@@ -928,8 +947,9 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: isTab ? 12 : rs.sp(13),
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         color: const Color(0xFF0A2342),
                       ),
                     ),
@@ -937,8 +957,9 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                     Text(
                       'REMINDERS',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: isTab ? 10 : rs.sp(10),
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         color: const Color(0xFF94A3B8),
                         letterSpacing: 0.5,
                       ),
@@ -949,6 +970,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                           ? '${invoice.reminderCount}'
                           : '—',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: isTab ? 12 : rs.sp(13),
                         color: const Color(0xFF475569),
                       ),
@@ -972,6 +994,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                   Text(
                     'Net',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: isTab ? 10 : rs.sp(10),
                       color: const Color(0xFF94A3B8),
                     ),
@@ -980,8 +1003,9 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                   Text(
                     formattedNet,
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: isTab ? 12 : rs.sp(13),
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                       color: const Color(0xFF0A2342),
                     ),
                   ),
@@ -1000,6 +1024,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                   Text(
                     'VAT (0%)',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: isTab ? 10 : rs.sp(10),
                       color: const Color(0xFF94A3B8),
                     ),
@@ -1008,8 +1033,9 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                   Text(
                     '${invoicesController.getCurrencySymbol(invoice.currencyCode)}0.00',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: isTab ? 12 : rs.sp(13),
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                       color: const Color(0xFF0A2342),
                     ),
                   ),
@@ -1022,6 +1048,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                   Text(
                     'TOTAL',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: isTab ? 10 : rs.sp(10),
                       color: const Color(0xFF94A3B8),
                       letterSpacing: 0.5,
@@ -1031,8 +1058,9 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                   Text(
                     formattedTotal,
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: isTab ? 14 : rs.sp(15),
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w500,
                       color: const Color(0xFF0A2342),
                     ),
                   ),
@@ -1070,11 +1098,17 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                     children: [
                       Text(
                         item.offerNumber.isNotEmpty ? item.offerNumber : 'Quotation #${item.id}',
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                        style: const TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF0A2342)),
                       ),
                       IconButton(
                         onPressed: () => Navigator.pop(ctx),
-                        icon: const Icon(Icons.close_rounded, color: Color(0xFF64748B)),
+                        icon: const Icon(
+                            Icons.close_rounded,
+                            color: Color(0xFF64748B)),
                       ),
                     ],
                   ),
@@ -1173,8 +1207,9 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: isTab ? 14 : rs.sp(16),
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                           color: const Color(0xFF0A2342),
                         ),
                       ),
@@ -1192,8 +1227,9 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                       child: Text(
                         displayStatus,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: isTab ? 10.5 : rs.sp(12),
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           color: pillText,
                         ),
                       ),
@@ -1259,6 +1295,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                     Text(
                       'TOTAL',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: isTab ? 10 : rs.sp(10),
                         fontWeight: FontWeight.normal,
                         color: const Color(0xFF94A3B8),
@@ -1268,6 +1305,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
                     Text(
                       '${item.totalAmount.toStringAsFixed(2)} €',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: isTab ? 14 : rs.sp(16),
                         fontWeight: FontWeight.normal,
                         color: const Color(0xFF0A2342),
@@ -1291,6 +1329,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
         Text(
           label,
           style: TextStyle(
+            fontFamily: 'Roboto',
             fontSize: isTab ? 9.5 : rs.sp(10),
             fontWeight: FontWeight.normal,
             color: const Color(0xFF94A3B8),
@@ -1303,6 +1342,7 @@ class _InvoicesScreenState extends State<InvoicesScreen> {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
+            fontFamily: 'Roboto',
             fontSize: isTab ? 12 : rs.sp(13),
             fontWeight: FontWeight.normal,
             color: const Color(0xFF0A2342),
