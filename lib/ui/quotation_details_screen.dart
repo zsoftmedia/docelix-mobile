@@ -50,8 +50,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
         title: Text(
           'Quotation Details',
           style: TextStyle(
+            fontFamily: 'Roboto',
             fontSize: rs.sp(17),
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
             color: _navyText,
           ),
         ),
@@ -64,8 +65,10 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
             child: Text(
               'Quotation information not available.',
               style: TextStyle(
+                fontFamily: 'Roboto',
                 color: _secondaryText,
                 fontSize: 14,
+                fontWeight: FontWeight.normal,
               ),
             ),
           );
@@ -170,8 +173,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                         Text(
                           'Deleting quotation...',
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: 15,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w500,
                             color: _navyText,
                           ),
                         ),
@@ -179,7 +183,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                         Text(
                           'Please wait a moment',
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: 12,
+                            fontWeight: FontWeight.normal,
                             color: _secondaryText,
                           ),
                         ),
@@ -276,8 +282,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                     const Text(
                       'QUOTATION NUMBER',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 11,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                         color: _secondaryText,
                         letterSpacing: 0.5,
                       ),
@@ -288,8 +295,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 16,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                         color: _navyText,
                       ),
                     ),
@@ -319,8 +327,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                     Text(
                       displayStatus,
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 11.5,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                         color: statusText,
                       ),
                     ),
@@ -344,7 +353,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                   const Text(
                     'Accepted status',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 12,
+                      fontWeight: FontWeight.normal,
                       color: _secondaryText,
                     ),
                   ),
@@ -352,8 +363,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                   Text(
                     acceptedDateStr,
                     style: const TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                       color: _navyText,
                     ),
                   ),
@@ -365,7 +377,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                   const Text(
                     'Total amount',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 12,
+                      fontWeight: FontWeight.normal,
                       color: _secondaryText,
                     ),
                   ),
@@ -373,8 +387,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                   Text(
                     controller.formatCurrency(controller.totalAmount),
                     style: const TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w500,
                       color: _navyText,
                     ),
                   ),
@@ -405,8 +420,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
         const Text(
           'Quotation information',
           style: TextStyle(
+            fontFamily: 'Roboto',
             fontSize: 15,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w500,
             color: _navyText,
           ),
         ),
@@ -436,13 +452,18 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text('Issue date',
-                            style: TextStyle(fontSize: 12, color: _secondaryText)),
+                            style: TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: 12,
+                                fontWeight: FontWeight.normal,
+                                color: _secondaryText)),
                         const SizedBox(height: 4),
                         Text(
                           issueDateStr,
                           style: const TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: 14,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w500,
                             color: _navyText,
                           ),
                         ),
@@ -454,12 +475,18 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text('Valid until',
-                            style: TextStyle(fontSize: 12, color: _secondaryText)),
+                            style: TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: 12,
+                                fontWeight: FontWeight.normal,
+                                color: _secondaryText)),
                         const SizedBox(height: 4),
                         Text(
                           validUntilStr,
                           style: const TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: 14,
+                            fontWeight: FontWeight.normal,
                             color: _secondaryText,
                           ),
                         ),
@@ -482,12 +509,18 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text('Accepted',
-                            style: TextStyle(fontSize: 12, color: _secondaryText)),
+                            style: TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: 12,
+                                fontWeight: FontWeight.normal,
+                                color: _secondaryText)),
                         const SizedBox(height: 4),
                         Text(
                           acceptedDateStr,
                           style: const TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: 14,
+                            fontWeight: FontWeight.normal,
                             color: _secondaryText,
                           ),
                         ),
@@ -499,13 +532,18 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text('Total amount',
-                            style: TextStyle(fontSize: 12, color: _secondaryText)),
+                            style: TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: 12,
+                                fontWeight: FontWeight.normal,
+                                color: _secondaryText)),
                         const SizedBox(height: 4),
                         Text(
                           controller.formatCurrency(controller.totalAmount),
                           style: const TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: 16,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w500,
                             color: _navyText,
                           ),
                         ),
@@ -525,8 +563,8 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
   // 2B. CLIENT CARD
   // ================================================================
   Widget _buildClientCard(BuildContext context, QuotationModel item) {
-    final name = item.clientName ?? 'Ebad';
-    final email = item.clientEmail ?? 'and@gmail.com';
+    final name = item.clientName ?? 'Anees';
+    final email = item.clientEmail ?? 'anees.irshad@berrinex.com';
     final address = item.clientAddress ?? '3etw, etwte, 333322';
 
     return Column(
@@ -535,8 +573,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
         const Text(
           'Client',
           style: TextStyle(
+            fontFamily: 'Roboto',
             fontSize: 15,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w500,
             color: _navyText,
           ),
         ),
@@ -580,8 +619,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                     Text(
                       name,
                       style: const TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 15,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                         color: _navyText,
                       ),
                     ),
@@ -595,7 +635,12 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                             email,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 12, color: _secondaryText),
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 12,
+                              fontWeight: FontWeight.normal,
+                              color: _secondaryText,
+                            ),
                           ),
                         ),
                       ],
@@ -610,7 +655,12 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                             address,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 12, color: _secondaryText),
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 12,
+                              fontWeight: FontWeight.normal,
+                              color: _secondaryText,
+                            ),
                           ),
                         ),
                       ],
@@ -625,7 +675,12 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                             'swabi, pakistan',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: 12, color: _secondaryText),
+                            style: TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 12,
+                              fontWeight: FontWeight.normal,
+                              color: _secondaryText,
+                            ),
                           ),
                         ),
                       ],
@@ -652,8 +707,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
         const Text(
           'Items',
           style: TextStyle(
+            fontFamily: 'Roboto',
             fontSize: 15,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w500,
             color: _navyText,
           ),
         ),
@@ -684,8 +740,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                     child: Text(
                       'Product',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 12,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                         color: _secondaryText,
                       ),
                     ),
@@ -696,8 +753,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                       'Qty',
                       textAlign: TextAlign.center,
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 12,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                         color: _secondaryText,
                       ),
                     ),
@@ -708,8 +766,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                       'Amount',
                       textAlign: TextAlign.end,
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 12,
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                         color: _secondaryText,
                       ),
                     ),
@@ -740,15 +799,21 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                             Text(
                               'Laptop',
                               style: TextStyle(
+                                fontFamily: 'Roboto',
                                 fontSize: 14,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w500,
                                 color: _navyText,
                               ),
                             ),
                             SizedBox(height: 2),
                             Text(
                               'VAT 0%',
-                              style: TextStyle(fontSize: 12, color: _secondaryText),
+                              style: TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: 12,
+                                fontWeight: FontWeight.normal,
+                                color: _secondaryText,
+                              ),
                             ),
                           ],
                         ),
@@ -758,7 +823,12 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                         child: Text(
                           '1',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 13, color: _secondaryText),
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 13,
+                            fontWeight: FontWeight.normal,
+                            color: _secondaryText,
+                          ),
                         ),
                       ),
                       Expanded(
@@ -767,8 +837,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                           controller.formatCurrency(controller.totalAmount),
                           textAlign: TextAlign.end,
                           style: const TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: 14,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w500,
                             color: _navyText,
                           ),
                         ),
@@ -795,8 +866,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                                     Text(
                                       line.description,
                                       style: const TextStyle(
+                                        fontFamily: 'Roboto',
                                         fontSize: 14,
-                                        fontWeight: FontWeight.bold,
+                                        fontWeight: FontWeight.w500,
                                         color: _navyText,
                                       ),
                                     ),
@@ -804,7 +876,11 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                                     Text(
                                       'VAT ${_formatNum(line.vatRate)}%',
                                       style: const TextStyle(
-                                          fontSize: 12, color: _secondaryText),
+                                        fontFamily: 'Roboto',
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.normal,
+                                        color: _secondaryText,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -815,7 +891,11 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                                   _formatNum(line.quantity),
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
-                                      fontSize: 13, color: _secondaryText),
+                                    fontFamily: 'Roboto',
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.normal,
+                                    color: _secondaryText,
+                                  ),
                                 ),
                               ),
                               Expanded(
@@ -824,8 +904,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                                   controller.formatCurrency(line.total),
                                   textAlign: TextAlign.end,
                                   style: const TextStyle(
+                                    fontFamily: 'Roboto',
                                     fontSize: 14,
-                                    fontWeight: FontWeight.bold,
+                                    fontWeight: FontWeight.w500,
                                     color: _navyText,
                                   ),
                                 ),
@@ -851,16 +932,18 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                   const Text(
                     'Items total',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 14,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w500,
                       color: _secondaryText,
                     ),
                   ),
                   Text(
                     controller.formatCurrency(controller.totalAmount),
                     style: const TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w500,
                       color: _navyText,
                     ),
                   ),
@@ -920,8 +1003,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                 label: const Text(
                   'Send',
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 14,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
@@ -950,8 +1034,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                 label: const Text(
                   'Status',
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 14,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
@@ -1020,8 +1105,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                   const Text(
                     'More Options',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 17,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w500,
                       color: Color(0xFF1E293B),
                     ),
                   ),
@@ -1123,8 +1209,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                       Text(
                         title,
                         style: const TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 14,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                           color: Color(0xFF1E293B),
                         ),
                       ),
@@ -1132,7 +1219,9 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                       Text(
                         subtitle,
                         style: const TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 12,
+                          fontWeight: FontWeight.normal,
                           color: Color(0xFF64748B),
                         ),
                       ),

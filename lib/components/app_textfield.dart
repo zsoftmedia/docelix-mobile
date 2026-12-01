@@ -189,6 +189,7 @@ class AppTextField extends StatelessWidget {
             child: Text(
               item,
               style: TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: fontSize,
                 color: textColor,
               ),
@@ -209,6 +210,7 @@ class AppTextField extends StatelessWidget {
         ),
 
         style: TextStyle(
+          fontFamily: 'Roboto',
           fontSize: fontSize,
           color: textColor,
         ),
@@ -239,6 +241,7 @@ class AppTextField extends StatelessWidget {
       textCapitalization: textCapitalization,
 
       style: TextStyle(
+        fontFamily: 'Roboto',
         fontSize: fontSize,
         color: textColor,
       ),
@@ -263,8 +266,15 @@ class AppTextField extends StatelessWidget {
       labelText: labelText,
 
       hintStyle: TextStyle(
+        fontFamily: 'Roboto',
         color: hintColor,
         fontSize: hintFontSize,
+      ),
+
+      labelStyle: TextStyle(
+        fontFamily: 'Roboto',
+        color: textColor,
+        fontSize: fontSize,
       ),
 
       prefixIcon: prefixIcon != null
@@ -319,7 +329,7 @@ class AppTextField extends StatelessWidget {
           borderRadius!,
         ),
         borderSide: BorderSide(
-          color: borderColor!.withOpacity(0.5),
+          color: borderColor!.withValues(alpha: 0.5),
           width: borderWidth!,
         ),
       ),

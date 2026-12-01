@@ -37,7 +37,11 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
             Step(
               title: const Text(
                 'Sender',
-                style: TextStyle(fontSize: 11),
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 11,
+                  fontWeight: FontWeight.normal,
+                ),
               ),
               isActive: currentStep >= 0,
               state: currentStep > 0
@@ -48,7 +52,11 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
             Step(
               title: const Text(
                 'Client',
-                style: TextStyle(fontSize: 11),
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 11,
+                  fontWeight: FontWeight.normal,
+                ),
               ),
               isActive: currentStep >= 1,
               state: currentStep > 1
@@ -59,7 +67,11 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
             Step(
               title: const Text(
                 'Invoice',
-                style: TextStyle(fontSize: 11),
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 11,
+                  fontWeight: FontWeight.normal,
+                ),
               ),
               isActive: currentStep >= 2,
               state: currentStep > 2
@@ -70,7 +82,11 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
             Step(
               title: const Text(
                 'Items',
-                style: TextStyle(fontSize: 11),
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 11,
+                  fontWeight: FontWeight.normal,
+                ),
               ),
               isActive: currentStep >= 3,
               state: StepState.indexed,
@@ -97,8 +113,9 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
       title: const Text(
         'Create Quotations',
         style: TextStyle(
+          fontFamily: 'Roboto',
           fontSize: 20,
-          fontWeight: FontWeight.normal,
+          fontWeight: FontWeight.w600,
           color: colorsList.textColor,
         ),
       ),
@@ -127,13 +144,14 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  side: BorderSide(
+                  side: const BorderSide(
                     color: colorsList.borderColor,
                   ),
                 ),
                 child: const Text(
                   'Back',
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                   ),
@@ -171,8 +189,9 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                     : Text(
                   isLastStep ? 'Save Quotation' : 'Next',
                   style: const TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 15,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               );
@@ -266,13 +285,14 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 16,
                         color: client != null
                             ? const Color(0xFF172033)
                             : const Color(0xFFA8A8A8),
                         fontWeight: client != null
-                            ? FontWeight.w600
-                            : FontWeight.w400,
+                            ? FontWeight.w500
+                            : FontWeight.normal,
                       ),
                     ),
                   ),
@@ -389,9 +409,6 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
           onTap: controllerCreateQuotation.selectInvoiceDate,
         ),
         const SizedBox(height: 12),
-        // ==========================================================
-        // VAT
-        // ==========================================================
 
         Obx(
               () => _switchRow(
@@ -504,7 +521,9 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: 15,
+                              fontWeight: FontWeight.normal,
                               color: Color(0xFF4b4f57),
                             ),
                           ),
@@ -547,7 +566,14 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
               Icons.add,
               size: 19,
             ),
-            label: const Text('Add line'),
+            label: const Text(
+              'Add line',
+              style: TextStyle(
+                fontFamily: 'Roboto',
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
             style: OutlinedButton.styleFrom(
               minimumSize:
               const Size.fromHeight(46),
@@ -599,7 +625,9 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
             child: Text(
               'No items added yet.',
               style: TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: 13,
+                fontWeight: FontWeight.normal,
                 color: Color(0xFF9CA3AF),
               ),
             ),
@@ -640,15 +668,17 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
             const Text(
               'Subtotal',
               style: TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: 15,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
               ),
             ),
             Text(
               '€${controllerCreateQuotation.subtotal.toStringAsFixed(2)}',
               style: const TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: 15,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ],
@@ -694,6 +724,7 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                     color: colorsList.textColor,
@@ -703,7 +734,9 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                 Text(
                   '$quantity $unit × €${unitPrice.toStringAsFixed(2)}',
                   style: const TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 12,
+                    fontWeight: FontWeight.normal,
                     color: colorsList.secondaryTextColor,
                   ),
                 ),
@@ -714,8 +747,9 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
           Text(
             '€${total.toStringAsFixed(2)}',
             style: const TextStyle(
+              fontFamily: 'Roboto',
               fontSize: 14,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w500,
             ),
           ),
           IconButton(
@@ -745,8 +779,9 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
     return Text(
       title,
       style: const TextStyle(
+        fontFamily: 'Roboto',
         fontSize: 18,
-        fontWeight: FontWeight.normal,
+        fontWeight: FontWeight.w500,
         color: colorsList.textColor,
       ),
     );
@@ -778,7 +813,9 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
             child: Text(
               text,
               style: const TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: 13,
+                fontWeight: FontWeight.normal,
                 color: colorsList.textColor,
               ),
             ),
@@ -811,7 +848,9 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
             child: Text(
               title,
               style: const TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: 14,
+                fontWeight: FontWeight.normal,
                 color: colorsList.textColor,
               ),
             ),
@@ -859,8 +898,9 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                   child: Text(
                     'Select Unit',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 18,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w500,
                       color: colorsList.textColor,
                     ),
                   ),
@@ -893,8 +933,10 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                     child: Text(
                       'No matching units found.',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         color: colorsList.textHintColor,
                         fontSize: 14,
+                        fontWeight: FontWeight.normal,
                       ),
                     ),
                   );
@@ -920,9 +962,10 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                       title: Text(
                         unitLabel,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 15,
                           fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w500,
+                          isSelected ? FontWeight.w500 : FontWeight.normal,
                           color: isSelected
                               ? colorsList.primaryColor
                               : colorsList.textColor,
@@ -985,8 +1028,9 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                   child: Text(
                     'Select Client',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 18,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w500,
                       color: colorsList.textColor,
                     ),
                   ),
@@ -1019,8 +1063,10 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                     child: Text(
                       'No matching clients found.',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         color: colorsList.textHintColor,
                         fontSize: 14,
+                        fontWeight: FontWeight.normal,
                       ),
                     ),
                   );
@@ -1069,9 +1115,10 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 15,
                           fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w500,
+                          isSelected ? FontWeight.w500 : FontWeight.normal,
                           color: isSelected
                               ? colorsList.primaryColor
                               : colorsList.textColor,
@@ -1083,7 +1130,9 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 12,
+                          fontWeight: FontWeight.normal,
                           color: colorsList.textHintColor,
                         ),
                       )
@@ -1167,8 +1216,9 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                   child: Text(
                     'Select Catalog Item',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 17,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                 ),
@@ -1192,9 +1242,19 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
               controller: searchController,
               onChanged: search,
               autofocus: true,
+              style: const TextStyle(
+                fontFamily: 'Roboto',
+                fontSize: 14,
+                fontWeight: FontWeight.normal,
+              ),
               decoration: InputDecoration(
                 hintText: 'Search item or enter manually',
-                prefixIcon: Icon(Icons.search,
+                hintStyle: const TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 14,
+                  fontWeight: FontWeight.normal,
+                ),
+                prefixIcon: const Icon(Icons.search,
                   color: colorsList.iconColor,),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
@@ -1229,6 +1289,7 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                           title: Text(
                             'Use "$query"',
                             style: const TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: 14,
                               fontWeight: FontWeight.w500,
                             ),
@@ -1236,7 +1297,9 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                           subtitle: const Text(
                             'Add this item manually',
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: 12,
+                              fontWeight: FontWeight.normal,
                               color: colorsList.textColor,
                             ),
                           ),
@@ -1267,7 +1330,10 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                                   ? 'No catalog items available.'
                                   : 'No catalog item found.',
                               style: const TextStyle(
+                                fontFamily: 'Roboto',
                                 color: colorsList.textHintColor,
+                                fontSize: 14,
+                                fontWeight: FontWeight.normal,
                               ),
                             ),
                           ),
@@ -1282,15 +1348,20 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                                   EdgeInsets.zero,
                                   title: Text(
                                     item.articleName ?? '',
-                                    style: TextStyle(
-                                        fontSize: 14,
-                                        fontWeight:
-                                        FontWeight.w500,
-                                        color: colorsList.textColor
+                                    style: const TextStyle(
+                                      fontFamily: 'Roboto',
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w500,
+                                      color: colorsList.textColor,
                                     ),
                                   ),
                                   subtitle: Text(
                                     _catalogSubtitle(item),
+                                    style: const TextStyle(
+                                      fontFamily: 'Roboto',
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.normal,
+                                    ),
                                   ),
                                   onTap: () {
                                     controllerCreateQuotation
@@ -1301,7 +1372,7 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
                                     Get.back();
                                   },
                                 ),
-                                Divider(
+                                const Divider(
                                   height: 1,
                                   color: colorsList.dividerColor,
                                 ),
