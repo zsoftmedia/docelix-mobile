@@ -28,6 +28,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
         final currentStep = controllerCreateInvoice.currentStep.value;
 
         return ResponsivePage(
+          maxWidth: rs.isPhone ? null : double.infinity,
           padding: EdgeInsets.zero,
           child: Column(
             children: [
@@ -56,22 +57,31 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
   AppBar _buildAppBar(ResponsiveMetrics rs) {
     return AppBar(
       elevation: 0,
-      backgroundColor: Colors.white,
-      surfaceTintColor: Colors.white,
-      leading: IconButton(
-        onPressed: Get.back,
-        icon: Icon(
-          Icons.arrow_back_ios_new_rounded,
-          size: rs.s(19),
+      scrolledUnderElevation: 0,
+      backgroundColor: const Color(0xFFF8FAFC),
+      centerTitle: true,
+      leading: Container(
+        margin: const EdgeInsets.all(8),
+        decoration: const BoxDecoration(
+          color: Color(0xFFEFF6FF),
+          shape: BoxShape.circle,
+        ),
+        child: IconButton(
+          onPressed: Get.back,
+          icon: const Icon(
+            Icons.arrow_back_rounded,
+            size: 18,
+            color: Color(0xFF0A2342),
+          ),
         ),
       ),
       title: Text(
         'Create Invoice',
         style: TextStyle(
           fontFamily: 'Roboto',
-          fontSize: rs.sp(20),
+          fontSize: rs.sp(18),
           fontWeight: FontWeight.w600,
-          color: colorsList.textColor,
+          color: const Color(0xFF0A2342),
         ),
       ),
     );

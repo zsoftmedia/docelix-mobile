@@ -1,5 +1,6 @@
 import 'package:docelix_mobileapp/components/app_textfield.dart';
 import 'package:docelix_mobileapp/controllers/create_quotation_controller.dart';
+import 'package:docelix_mobileapp/core/responsive/responsive.dart';
 import 'package:docelix_mobileapp/models/catalog_model.dart';
 import 'package:docelix_mobileapp/utils/colors_list.dart';
 import 'package:flutter/material.dart';
@@ -18,105 +19,120 @@ class _CreateQuotationScreenState extends State<CreateQuotationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final rs = context.rs;
+
     return Scaffold(
       backgroundColor: colorsList.backgroundColor,
-      appBar: _buildAppBar(),
+      appBar: _buildAppBar(rs),
       body: Obx(() {
         final currentStep = controllerCreateQuotation.currentStep.value;
 
-        return Stepper(
-          type: StepperType.horizontal,
-          currentStep: currentStep,
-          onStepTapped: controllerCreateQuotation.goToStep,
-          onStepContinue: controllerCreateQuotation.nextStep,
-          onStepCancel: controllerCreateQuotation.previousStep,
-          elevation: 0,
-          margin: EdgeInsets.zero,
-          controlsBuilder: _buildControls,
-          steps: [
-            Step(
-              title: const Text(
-                'Sender',
-                style: TextStyle(
-                  fontFamily: 'Roboto',
-                  fontSize: 11,
-                  fontWeight: FontWeight.normal,
+        return ResponsivePage(
+          maxWidth: rs.isPhone ? null : double.infinity,
+          padding: EdgeInsets.zero,
+          child: Stepper(
+            type: StepperType.horizontal,
+            currentStep: currentStep,
+            onStepTapped: controllerCreateQuotation.goToStep,
+            onStepContinue: controllerCreateQuotation.nextStep,
+            onStepCancel: controllerCreateQuotation.previousStep,
+            elevation: 0,
+            margin: EdgeInsets.zero,
+            controlsBuilder: _buildControls,
+            steps: [
+              Step(
+                title: const Text(
+                  'Sender',
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 11,
+                    fontWeight: FontWeight.normal,
+                  ),
                 ),
+                isActive: currentStep >= 0,
+                state: currentStep > 0
+                    ? StepState.complete
+                    : StepState.indexed,
+                content: _senderStep(),
               ),
-              isActive: currentStep >= 0,
-              state: currentStep > 0
-                  ? StepState.complete
-                  : StepState.indexed,
-              content: _senderStep(),
-            ),
-            Step(
-              title: const Text(
-                'Client',
-                style: TextStyle(
-                  fontFamily: 'Roboto',
-                  fontSize: 11,
-                  fontWeight: FontWeight.normal,
+              Step(
+                title: const Text(
+                  'Client',
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 11,
+                    fontWeight: FontWeight.normal,
+                  ),
                 ),
+                isActive: currentStep >= 1,
+                state: currentStep > 1
+                    ? StepState.complete
+                    : StepState.indexed,
+                content: _clientStep(),
               ),
-              isActive: currentStep >= 1,
-              state: currentStep > 1
-                  ? StepState.complete
-                  : StepState.indexed,
-              content: _clientStep(),
-            ),
-            Step(
-              title: const Text(
-                'Invoice',
-                style: TextStyle(
-                  fontFamily: 'Roboto',
-                  fontSize: 11,
-                  fontWeight: FontWeight.normal,
+              Step(
+                title: const Text(
+                  'Invoice',
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 11,
+                    fontWeight: FontWeight.normal,
+                  ),
                 ),
+                isActive: currentStep >= 2,
+                state: currentStep > 2
+                    ? StepState.complete
+                    : StepState.indexed,
+                content: _invoiceStep(),
               ),
-              isActive: currentStep >= 2,
-              state: currentStep > 2
-                  ? StepState.complete
-                  : StepState.indexed,
-              content: _invoiceStep(),
-            ),
-            Step(
-              title: const Text(
-                'Items',
-                style: TextStyle(
-                  fontFamily: 'Roboto',
-                  fontSize: 11,
-                  fontWeight: FontWeight.normal,
+              Step(
+                title: const Text(
+                  'Items',
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 11,
+                    fontWeight: FontWeight.normal,
+                  ),
                 ),
+                isActive: currentStep >= 3,
+                state: StepState.indexed,
+                content: _itemsStep(),
               ),
-              isActive: currentStep >= 3,
-              state: StepState.indexed,
-              content: _itemsStep(),
-            ),
-          ],
+            ],
+          ),
         );
       }),
     );
   }
 
-  AppBar _buildAppBar() {
+  AppBar _buildAppBar(ResponsiveMetrics rs) {
     return AppBar(
       elevation: 0,
-      backgroundColor: Colors.white,
-      surfaceTintColor: Colors.white,
-      leading: IconButton(
-        onPressed: Get.back,
-        icon: const Icon(
-          Icons.arrow_back_ios_new_rounded,
-          size: 19,
+      scrolledUnderElevation: 0,
+      backgroundColor: const Color(0xFFF8FAFC),
+      centerTitle: true,
+      leading: Container(
+        margin: const EdgeInsets.all(8),
+        decoration: const BoxDecoration(
+          color: Color(0xFFEFF6FF),
+          shape: BoxShape.circle,
+        ),
+        child: IconButton(
+          onPressed: Get.back,
+          icon: const Icon(
+            Icons.arrow_back_rounded,
+            size: 18,
+            color: Color(0xFF0A2342),
+          ),
         ),
       ),
-      title: const Text(
-        'Create Quotations',
+      title: Text(
+        'Create Quotation',
         style: TextStyle(
           fontFamily: 'Roboto',
-          fontSize: 20,
+          fontSize: rs.sp(18),
           fontWeight: FontWeight.w600,
-          color: colorsList.textColor,
+          color: const Color(0xFF0A2342),
         ),
       ),
     );
