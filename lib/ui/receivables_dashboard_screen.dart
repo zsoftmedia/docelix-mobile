@@ -1,7 +1,6 @@
 import 'package:docelix_mobileapp/controllers/receivables_dashboard_controller.dart';
-import 'package:docelix_mobileapp/models/receivables_dashboard_model.dart';
-import 'package:docelix_mobileapp/utils/colors_list.dart';
 import 'package:docelix_mobileapp/core/responsive/responsive.dart';
+import 'package:docelix_mobileapp/models/receivables_dashboard_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,86 +11,93 @@ class ReceivablesDashboardScreen extends StatelessWidget {
     ReceivablesDashboardController(),
   );
 
+  static const Color _navyText = Color(0xFF0A2342);
+  static const Color _secondaryText = Color(0xFF64748B);
+  static const Color _cardBorder = Color(0xFFE2E8F0);
+
   @override
   Widget build(BuildContext context) {
     final rs = context.rs;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFF8FAFC),
 
       // ========================================================
-      // APP BAR
+      // APP BAR (POLISHED DESIGN)
       // ========================================================
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFFF8FAFC),
         elevation: 0,
-
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            size: context.s(20),
-            color: colorsList.textColor,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+        leading: Container(
+          margin: const EdgeInsets.all(8),
+          decoration: const BoxDecoration(
+            color: Color(0xFFEFF6FF),
+            shape: BoxShape.circle,
           ),
-          onPressed: () {
-            Get.back();
-          },
+          child: IconButton(
+            onPressed: Get.back,
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              size: 16,
+              color: _navyText,
+            ),
+          ),
         ),
-
         title: Text(
-          'Receivables',
+          'Receivables Dashboard',
           style: TextStyle(
-            color: colorsList.textColor,
-            fontSize: context.sp(20),
-            fontWeight: FontWeight.normal,
+            fontFamily: 'Roboto',
+            color: _navyText,
+            fontSize: rs.sp(16),
+            fontWeight: FontWeight.w600,
           ),
         ),
-
         actions: [
           Obx(
             () => IconButton(
               onPressed: dashboardController.isLoading.value
                   ? null
                   : dashboardController.getReceivablesDashboard,
-              icon: Icon(Icons.refresh_rounded, color: colorsList.iconColor),
+              icon: const Icon(Icons.refresh_rounded, color: _navyText, size: 22),
             ),
           ),
+          const SizedBox(width: 8),
         ],
       ),
 
       // ========================================================
-      // BODY
+      // BODY (RESPONSIVE FULL WIDTH)
       // ========================================================
       body: Obx(() {
         if (dashboardController.isLoading.value) {
           return const Center(
-            child: CircularProgressIndicator(color: colorsList.textColor),
+            child: CircularProgressIndicator(strokeWidth: 2),
           );
         }
 
         final data = dashboardController.receivablesDashboard.value;
 
         return RefreshIndicator(
-          color: colorsList.textColor,
-
+          color: _navyText,
           onRefresh: dashboardController.getReceivablesDashboard,
-
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-
-            child: ResponsivePage(
-              padding: EdgeInsets.symmetric(
-                horizontal: rs.pagePaddingH,
-                vertical: context.s(16),
-              ),
-
+          child: ResponsivePage(
+            maxWidth: rs.isPhone ? null : double.infinity,
+            padding: EdgeInsets.fromLTRB(
+              rs.isPhone ? rs.pagePaddingH : 16.0,
+              rs.s(8),
+              rs.isPhone ? rs.pagePaddingH : 16.0,
+              rs.s(32),
+            ),
+            child: SingleChildScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-
                 children: [
                   // ==================================================
-                  // DATE FILTER
+                  // DATE FILTER ROW
                   // ==================================================
-
                   Row(
                     children: [
                       Expanded(
@@ -99,15 +105,12 @@ class ReceivablesDashboardScreen extends StatelessWidget {
                           () => _headerDropdown(
                             context,
                             icon: Icons.calendar_today_outlined,
-                            text:
-                                "From: ${dashboardController.fromDateText.value}",
+                            text: "From: ${dashboardController.fromDateText.value}",
                             onTap: dashboardController.selectFromDate,
                           ),
                         ),
                       ),
-
-                      SizedBox(width: rs.s(10)),
-
+                      const SizedBox(width: 10),
                       Expanded(
                         child: Obx(
                           () => _headerDropdown(
@@ -121,10 +124,10 @@ class ReceivablesDashboardScreen extends StatelessWidget {
                     ],
                   ),
 
-                  SizedBox(height: context.s(20)),
+                  const SizedBox(height: 20),
 
                   // ==================================================
-                  // NO DATA
+                  // NO DATA / EMPTY STATE
                   // ==================================================
                   if (data == null)
                     _emptyState(context)
@@ -132,69 +135,56 @@ class ReceivablesDashboardScreen extends StatelessWidget {
                     // ==============================================
                     // KPI SECTION
                     // ==============================================
-
-                    _sectionTitle(context, 'Receivables Overview'),
-
-                    SizedBox(height: context.s(12)),
-
+                    _sectionTitle('Receivables Overview'),
+                    const SizedBox(height: 12),
                     _buildKpiGrid(context, data),
 
-                    SizedBox(height: context.s(24)),
+                    const SizedBox(height: 20),
 
                     // ==============================================
                     // AGING
                     // ==============================================
-                    _sectionTitle(context, 'Receivables Aging'),
-
-                    SizedBox(height: context.s(12)),
-
+                    _sectionTitle('Receivables Aging'),
+                    const SizedBox(height: 12),
                     _buildAging(context, data),
 
-                    SizedBox(height: context.s(24)),
+                    const SizedBox(height: 20),
 
                     // ==============================================
                     // ATTENTION INVOICES
                     // ==============================================
-                    _sectionTitle(context, 'Invoices Requiring Attention'),
-
-                    SizedBox(height: context.s(12)),
-
+                    _sectionTitle('Invoices Requiring Attention'),
+                    const SizedBox(height: 12),
                     _buildAttentionInvoices(context, data),
 
-                    SizedBox(height: context.s(24)),
+                    const SizedBox(height: 20),
 
                     // ==============================================
                     // COLLECTION PERFORMANCE
                     // ==============================================
-                    _sectionTitle(context, 'Collection Performance'),
-
-                    SizedBox(height: context.s(12)),
-
+                    _sectionTitle('Collection Performance'),
+                    const SizedBox(height: 12),
                     _buildCollectionPerformance(context, data),
 
-                    SizedBox(height: context.s(24)),
+                    const SizedBox(height: 20),
 
                     // ==============================================
                     // COLLECTION RISK
                     // ==============================================
-                    _sectionTitle(context, 'Collection Risk'),
-
-                    SizedBox(height: context.s(12)),
-
+                    _sectionTitle('Collection Risk'),
+                    const SizedBox(height: 12),
                     _buildCollectionRisk(context, data),
 
-                    SizedBox(height: context.s(24)),
+                    const SizedBox(height: 20),
 
                     // ==============================================
                     // RECONCILIATION
                     // ==============================================
-                    _sectionTitle(context, 'Reconciliation'),
-
-                    SizedBox(height: context.s(12)),
-
+                    _sectionTitle('Reconciliation'),
+                    const SizedBox(height: 12),
                     _buildReconciliation(context, data),
 
-                    SizedBox(height: context.s(30)),
+                    const SizedBox(height: 40),
                   ],
                 ],
               ),
@@ -208,7 +198,6 @@ class ReceivablesDashboardScreen extends StatelessWidget {
   // ============================================================
   // HEADER DATE DROPDOWN
   // ============================================================
-
   Widget _headerDropdown(
     BuildContext context, {
     required IconData icon,
@@ -217,50 +206,36 @@ class ReceivablesDashboardScreen extends StatelessWidget {
   }) {
     return InkWell(
       onTap: onTap,
-
-      borderRadius: BorderRadius.circular(10),
-
+      borderRadius: BorderRadius.circular(12),
       child: Container(
-        height: context.s(48),
-
-        padding: EdgeInsets.symmetric(horizontal: context.s(12)),
-
+        height: 44,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
           color: Colors.white,
-
-          borderRadius: BorderRadius.circular(10),
-
-          border: Border.all(color: colorsList.borderColor),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: _cardBorder),
         ),
-
         child: Row(
           children: [
-            Icon(icon, size: context.s(18), color: colorsList.iconColor),
-
-            SizedBox(width: context.s(8)),
-
+            Icon(icon, size: 16, color: _secondaryText),
+            const SizedBox(width: 8),
             Expanded(
               child: Text(
                 text,
-
                 maxLines: 1,
-
                 overflow: TextOverflow.ellipsis,
-
-                style: TextStyle(
-                  color: colorsList.textColor,
-                  fontSize: context.sp(12),
-                  fontWeight: FontWeight.w500,
+                style: const TextStyle(
+                  fontFamily: 'Roboto',
+                  color: _navyText,
+                  fontSize: 12,
+                  fontWeight: FontWeight.normal,
                 ),
               ),
             ),
-
-            SizedBox(width: context.s(4)),
-
-            Icon(
+            const Icon(
               Icons.keyboard_arrow_down_rounded,
-              size: context.s(20),
-              color: colorsList.iconColor,
+              size: 16,
+              color: _secondaryText,
             ),
           ],
         ),
@@ -271,15 +246,14 @@ class ReceivablesDashboardScreen extends StatelessWidget {
   // ============================================================
   // SECTION TITLE
   // ============================================================
-
-  Widget _sectionTitle(BuildContext context, String title) {
+  Widget _sectionTitle(String title) {
     return Text(
       title,
-
-      style: TextStyle(
-        color: colorsList.textColor,
-        fontSize: context.sp(18),
-        fontWeight: FontWeight.normal,
+      style: const TextStyle(
+        fontFamily: 'Roboto',
+        color: _navyText,
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
       ),
     );
   }
@@ -287,7 +261,6 @@ class ReceivablesDashboardScreen extends StatelessWidget {
   // ============================================================
   // KPI GRID
   // ============================================================
-
   Widget _buildKpiGrid(BuildContext context, ReceivablesDashboardModel data) {
     final kpis = data.kpis;
 
@@ -309,6 +282,7 @@ class ReceivablesDashboardScreen extends StatelessWidget {
         amount: kpis.overdueReceivables.amount,
         count: kpis.overdueReceivables.count,
         icon: Icons.warning_amber_rounded,
+        amountColor: const Color(0xFFDC2626),
       ),
       _kpiCard(
         context,
@@ -329,8 +303,8 @@ class ReceivablesDashboardScreen extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final rs = context.rs;
-        final int cols = rs.kpiColumns.clamp(1, cards.length);
-        final double gap = context.s(12);
+        final int cols = rs.isPhone ? 2 : 4;
+        const double gap = 12.0;
         final double cardWidth =
             ((constraints.maxWidth - gap * (cols - 1)) / cols).floorToDouble();
 
@@ -348,28 +322,30 @@ class ReceivablesDashboardScreen extends StatelessWidget {
   // ============================================================
   // KPI CARD
   // ============================================================
-
   Widget _kpiCard(
     BuildContext context, {
     required String title,
     required double amount,
     required int count,
     required IconData icon,
+    Color? amountColor,
   }) {
     return Container(
-      padding: EdgeInsets.all(context.s(15)),
-
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-
-        borderRadius: BorderRadius.circular(12),
-
-        border: Border.all(color: colorsList.borderColor),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _cardBorder),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
-
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-
         children: [
           Row(
             children: [
@@ -378,42 +354,37 @@ class ReceivablesDashboardScreen extends StatelessWidget {
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: colorsList.textHintColor,
-                    fontSize: context.sp(12),
-                    fontWeight: FontWeight.normal,
+                  style: const TextStyle(
+                    fontFamily: 'Roboto',
+                    color: _secondaryText,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ),
-
-              Icon(icon, size: context.s(21), color: colorsList.iconColor),
+              Icon(icon, size: 16, color: _navyText),
             ],
           ),
-
-          SizedBox(height: context.s(12)),
-
+          const SizedBox(height: 10),
           Text(
             dashboardController.formatAmount(amount),
-
             maxLines: 1,
-
             overflow: TextOverflow.ellipsis,
-
             style: TextStyle(
-              color: colorsList.textColor,
-              fontSize: context.sp(18),
-              fontWeight: FontWeight.normal,
+              fontFamily: 'Roboto',
+              color: amountColor ?? _navyText,
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
             ),
           ),
-
-          SizedBox(height: context.s(5)),
-
+          const SizedBox(height: 4),
           Text(
             '$count invoice${count == 1 ? '' : 's'}',
-
-            style: TextStyle(
-              color: colorsList.textHintColor,
-              fontSize: context.sp(11),
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              color: _secondaryText,
+              fontSize: 11,
+              fontWeight: FontWeight.normal,
             ),
           ),
         ],
@@ -424,7 +395,6 @@ class ReceivablesDashboardScreen extends StatelessWidget {
   // ============================================================
   // AGING
   // ============================================================
-
   Widget _buildAging(BuildContext context, ReceivablesDashboardModel data) {
     final aging = data.aging;
 
@@ -433,71 +403,58 @@ class ReceivablesDashboardScreen extends StatelessWidget {
     }
 
     return _sectionContainer(
-      context,
       child: Column(
         children: [
-          _agingRow(context, 'Not Due', aging.notDue),
-
-          _divider(context),
-
-          _agingRow(context, '1 - 30 Days', aging.days1to30),
-
-          _divider(context),
-
-          _agingRow(context, '31 - 60 Days', aging.days31to60),
-
-          _divider(context),
-
-          _agingRow(context, '61 - 90 Days', aging.days61to90),
-
-          _divider(context),
-
-          _agingRow(context, '90+ Days', aging.days90Plus),
+          _agingRow('Not Due', aging.notDue),
+          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          _agingRow('1 - 30 Days', aging.days1to30),
+          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          _agingRow('31 - 60 Days', aging.days31to60),
+          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          _agingRow('61 - 90 Days', aging.days61to90),
+          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          _agingRow('90+ Days', aging.days90Plus),
         ],
       ),
     );
   }
 
-  Widget _agingRow(BuildContext context, String title, AgingItem item) {
+  Widget _agingRow(String title, AgingItem item) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: context.s(8)),
-
+      padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
         children: [
           Expanded(
             child: Text(
               title,
-
-              style: TextStyle(
-                color: colorsList.textColor,
-                fontSize: context.sp(13),
+              style: const TextStyle(
+                fontFamily: 'Roboto',
+                color: _navyText,
+                fontSize: 13,
+                fontWeight: FontWeight.normal,
               ),
             ),
           ),
-
           Text(
             dashboardController.formatAmount(item.amount),
-
-            style: TextStyle(
-              color: colorsList.textColor,
-              fontSize: context.sp(13),
-              // fontWeight: FontWeight.w600,
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              color: _navyText,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
             ),
           ),
-
-          SizedBox(width: context.s(12)),
-
+          const SizedBox(width: 12),
           SizedBox(
-            width: context.s(45),
-
+            width: 45,
             child: Text(
               '${item.percentage}%',
-
               textAlign: TextAlign.right,
-
-              style: TextStyle(
-                color: colorsList.textHintColor,
-                fontSize: context.sp(11),
+              style: const TextStyle(
+                fontFamily: 'Roboto',
+                color: _secondaryText,
+                fontSize: 12,
+                fontWeight: FontWeight.normal,
               ),
             ),
           ),
@@ -509,13 +466,12 @@ class ReceivablesDashboardScreen extends StatelessWidget {
   // ============================================================
   // ATTENTION INVOICES
   // ============================================================
-
   Widget _buildAttentionInvoices(
     BuildContext context,
     ReceivablesDashboardModel data,
   ) {
     if (data.attentionInvoices.isEmpty) {
-      return _emptyBox(context, 'No invoices require attention.');
+      return _emptyBox('No invoices require attention.');
     }
 
     return Column(
@@ -523,73 +479,69 @@ class ReceivablesDashboardScreen extends StatelessWidget {
           .map(
             (invoice) => Container(
               width: double.infinity,
-
-              margin: EdgeInsets.only(bottom: context.s(10)),
-
-              padding: EdgeInsets.all(context.s(14)),
-
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: colorsList.colorBoxDecoration,
-
-                borderRadius: BorderRadius.circular(12),
-
-                border: Border.all(color: colorsList.borderColor),
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: _cardBorder),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.02),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
               ),
-
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-
                 children: [
                   Row(
                     children: [
                       Expanded(
                         child: Text(
                           invoice.customer,
-
-                          style: TextStyle(
-                            color: colorsList.textColor,
-                            fontSize: context.sp(14),
-                            // fontWeight: FontWeight.w600,
+                          style: const TextStyle(
+                            fontFamily: 'Roboto',
+                            color: _navyText,
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ),
-
                       Text(
                         dashboardController.formatAmount(invoice.balance),
-
-                        style: TextStyle(
-                          color: colorsList.textColor,
-                          fontSize: context.sp(14),
-                          // fontWeight: FontWeight.bold,
+                        style: const TextStyle(
+                          fontFamily: 'Roboto',
+                          color: _navyText,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ],
                   ),
-
-                  SizedBox(height: context.s(7)),
-
+                  const SizedBox(height: 4),
                   Text(
                     invoice.invoiceNo,
-                    style: TextStyle(
-                      color: colorsList.textHintColor,
-                      fontSize: context.sp(11),
+                    style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      color: _secondaryText,
+                      fontSize: 12,
+                      fontWeight: FontWeight.normal,
                     ),
                   ),
-
-                  SizedBox(height: context.s(10)),
-
+                  const SizedBox(height: 10),
                   Row(
                     children: [
-                      _statusBadge(context, invoice.status),
-
+                      _statusBadge(invoice.status),
                       const Spacer(),
-
                       Text(
                         '${invoice.daysOverdue} days overdue',
-
-                        style: TextStyle(
-                          color: colorsList.textHintColor,
-                          fontSize: context.sp(11),
+                        style: const TextStyle(
+                          fontFamily: 'Roboto',
+                          color: Color(0xFFDC2626),
+                          fontSize: 11,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ],
@@ -605,7 +557,6 @@ class ReceivablesDashboardScreen extends StatelessWidget {
   // ============================================================
   // COLLECTION PERFORMANCE
   // ============================================================
-
   Widget _buildCollectionPerformance(
     BuildContext context,
     ReceivablesDashboardModel data,
@@ -617,37 +568,26 @@ class ReceivablesDashboardScreen extends StatelessWidget {
     }
 
     return _sectionContainer(
-      context,
       child: Column(
         children: [
           _infoRow(
-            context,
             'DSO',
             '${performance.dso.toStringAsFixed(0)} days',
           ),
-
-          _divider(context),
-
+          const Divider(height: 1, color: Color(0xFFF1F5F9)),
           _infoRow(
-            context,
             'Average Days Overdue',
             performance.avgDaysOverdue == null
                 ? 'N/A'
                 : '${performance.avgDaysOverdue!.toStringAsFixed(0)} days',
           ),
-
-          _divider(context),
-
+          const Divider(height: 1, color: Color(0xFFF1F5F9)),
           _infoRow(
-            context,
             'Overdue Share',
             '${performance.overdueShare.toStringAsFixed(1)}%',
           ),
-
-          _divider(context),
-
+          const Divider(height: 1, color: Color(0xFFF1F5F9)),
           _infoRow(
-            context,
             'Period Sales',
             dashboardController.formatAmount(performance.periodSales),
           ),
@@ -659,7 +599,6 @@ class ReceivablesDashboardScreen extends StatelessWidget {
   // ============================================================
   // COLLECTION RISK
   // ============================================================
-
   Widget _buildCollectionRisk(
     BuildContext context,
     ReceivablesDashboardModel data,
@@ -671,64 +610,57 @@ class ReceivablesDashboardScreen extends StatelessWidget {
     }
 
     return _sectionContainer(
-      context,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-
         children: [
           Row(
             children: [
-              Icon(
+              const Icon(
                 Icons.shield_outlined,
-                size: context.s(22),
-                color: colorsList.iconColor,
+                size: 20,
+                color: _navyText,
               ),
-
-              SizedBox(width: context.s(10)),
-
-              Text(
+              const SizedBox(width: 8),
+              const Text(
                 'Risk Level',
                 style: TextStyle(
-                  color: colorsList.textHintColor,
-                  fontSize: context.sp(13),
+                  fontFamily: 'Roboto',
+                  color: _secondaryText,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-
               const Spacer(),
-
-              _riskBadge(context, risk.level),
+              _riskBadge(risk.level),
             ],
           ),
 
-          SizedBox(height: context.s(16)),
+          const SizedBox(height: 14),
 
           ...risk.reasons.map(
             (reason) => Padding(
-              padding: EdgeInsets.only(bottom: context.s(10)),
-
+              padding: const EdgeInsets.only(bottom: 8),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
-
                 children: [
                   Icon(
                     reason.tone == 'positive'
                         ? Icons.check_circle_outline
                         : Icons.info_outline,
-
-                    size: context.s(18),
-
-                    color: colorsList.iconColor,
+                    size: 16,
+                    color: reason.tone == 'positive'
+                        ? const Color(0xFF059669)
+                        : const Color(0xFFD97706),
                   ),
-
-                  SizedBox(width: context.s(8)),
-
+                  const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       reason.text,
-
-                      style: TextStyle(
-                        color: colorsList.textColor,
-                        fontSize: context.sp(13),
+                      style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        color: _navyText,
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.normal,
                       ),
                     ),
                   ),
@@ -744,7 +676,6 @@ class ReceivablesDashboardScreen extends StatelessWidget {
   // ============================================================
   // RECONCILIATION
   // ============================================================
-
   Widget _buildReconciliation(
     BuildContext context,
     ReceivablesDashboardModel data,
@@ -756,34 +687,24 @@ class ReceivablesDashboardScreen extends StatelessWidget {
     }
 
     return _sectionContainer(
-      context,
       child: Column(
         children: [
           _infoRow(
-            context,
             'Subledger',
             dashboardController.formatAmount(reconciliation.subledger),
           ),
-
-          _divider(context),
-
+          const Divider(height: 1, color: Color(0xFFF1F5F9)),
           _infoRow(
-            context,
             'GL 1100',
             dashboardController.formatAmount(reconciliation.gl1100),
           ),
-
-          _divider(context),
-
+          const Divider(height: 1, color: Color(0xFFF1F5F9)),
           _infoRow(
-            context,
             'Difference',
             dashboardController.formatAmount(reconciliation.difference),
           ),
-
-          _divider(context),
-
-          _infoRow(context, 'As Of', reconciliation.asOf),
+          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          _infoRow('As Of', reconciliation.asOf),
         ],
       ),
     );
@@ -792,21 +713,22 @@ class ReceivablesDashboardScreen extends StatelessWidget {
   // ============================================================
   // SECTION CONTAINER
   // ============================================================
-
-  Widget _sectionContainer(BuildContext context, {required Widget child}) {
+  Widget _sectionContainer({required Widget child}) {
     return Container(
       width: double.infinity,
-
-      padding: EdgeInsets.all(context.s(16)),
-
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: colorsList.colorBoxDecoration,
-
-        borderRadius: BorderRadius.circular(12),
-
-        border: Border.all(color: const Color(0xFFE8EDF3)),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _cardBorder),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
-
       child: child,
     );
   }
@@ -814,58 +736,53 @@ class ReceivablesDashboardScreen extends StatelessWidget {
   // ============================================================
   // INFO ROW
   // ============================================================
-
-  Widget _infoRow(BuildContext context, String title, String value) {
-    return Row(
-      children: [
-        Expanded(
-          child: Text(
+  Widget _infoRow(String title, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
             title,
-
-            style: TextStyle(
-              color: colorsList.textHintColor,
-              fontSize: context.sp(13),
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              color: _secondaryText,
+              fontSize: 13,
+              fontWeight: FontWeight.normal,
             ),
           ),
-        ),
-
-        Text(
-          value,
-
-          style: TextStyle(
-            color: colorsList.textColor,
-            fontSize: context.sp(13),
-            //fontWeight: FontWeight.w600,
+          Text(
+            value,
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              color: _navyText,
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
   // ============================================================
   // STATUS BADGE
   // ============================================================
-
-  Widget _statusBadge(BuildContext context, String status) {
+  Widget _statusBadge(String status) {
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: context.s(9),
-        vertical: context.s(5),
-      ),
-
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: Color(0xFFE9EEF4),
-
-        borderRadius: BorderRadius.circular(6),
+        color: const Color(0xFFEFF6FF),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFBFDBFE)),
       ),
-
       child: Text(
         status,
-
-        style: TextStyle(
-          color: Color(0xFF063C70),
-          fontSize: context.sp(10),
-          // fontWeight: FontWeight.w600,
+        style: const TextStyle(
+          fontFamily: 'Roboto',
+          color: Color(0xFF2563EB),
+          fontSize: 11,
+          fontWeight: FontWeight.w500,
         ),
       ),
     );
@@ -874,62 +791,46 @@ class ReceivablesDashboardScreen extends StatelessWidget {
   // ============================================================
   // RISK BADGE
   // ============================================================
-
-  Widget _riskBadge(BuildContext context, String level) {
+  Widget _riskBadge(String level) {
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: context.s(12),
-        vertical: context.s(6),
-      ),
-
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: const Color(0xFFE8F5E9),
-
+        color: const Color(0xFFECFDF5),
         borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFFA7F3D0)),
       ),
-
       child: Text(
         level.toUpperCase(),
-
-        style: TextStyle(
-          fontSize: context.sp(10),
-          // fontWeight: FontWeight.bold,
+        style: const TextStyle(
+          fontFamily: 'Roboto',
+          fontSize: 11,
+          fontWeight: FontWeight.w500,
+          color: Color(0xFF059669),
         ),
       ),
     );
   }
 
   // ============================================================
-  // DIVIDER
-  // ============================================================
-
-  Widget _divider(BuildContext context) {
-    return const Divider(height: 1, color: colorsList.dividerColor);
-  }
-
-  // ============================================================
   // EMPTY BOX
   // ============================================================
-
-  Widget _emptyBox(BuildContext context, String message) {
+  Widget _emptyBox(String message) {
     return Container(
       width: double.infinity,
-
-      padding: EdgeInsets.all(context.s(20)),
-
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        border: Border.all(color: colorsList.colorBoxDecoration),
-
-        borderRadius: BorderRadius.circular(12),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _cardBorder),
       ),
-
       child: Center(
         child: Text(
           message,
-
-          style: TextStyle(
-            color: colorsList.textHintColor,
-            fontSize: context.sp(13),
+          style: const TextStyle(
+            fontFamily: 'Roboto',
+            color: _secondaryText,
+            fontSize: 13,
+            fontWeight: FontWeight.normal,
           ),
         ),
       ),
@@ -939,28 +840,25 @@ class ReceivablesDashboardScreen extends StatelessWidget {
   // ============================================================
   // EMPTY STATE
   // ============================================================
-
   Widget _emptyState(BuildContext context) {
     return Container(
       width: double.infinity,
-
-      margin: EdgeInsets.only(top: context.s(50)),
-
-      child: Column(
+      margin: const EdgeInsets.only(top: 50),
+      child: const Column(
         children: [
           Icon(
             Icons.receipt_long_outlined,
-            size: context.s(50),
-            color: Colors.grey,
+            size: 50,
+            color: Color(0xFF94A3B8),
           ),
-
-          SizedBox(height: context.s(12)),
-
+          SizedBox(height: 12),
           Text(
             'No receivables data available.',
             style: TextStyle(
-              color: colorsList.textHintColor,
-              fontSize: context.sp(14),
+              fontFamily: 'Roboto',
+              color: _secondaryText,
+              fontSize: 14,
+              fontWeight: FontWeight.normal,
             ),
           ),
         ],
