@@ -229,7 +229,7 @@ class JournalEntriesScreen extends StatelessWidget {
                         crossAxisSpacing: rs.s(12),
                         mainAxisSpacing: rs.s(12),
                         childAspectRatio: rs.isTablet
-                            ? (rs.isLandscape ? 1.75 : 1.35)
+                            ? (rs.isLandscape ? 1.75 : 1.6)
                             : (rs.isLandscape ? 2.40 : 1.50),
                       ),
                       itemCount: entries.length,
