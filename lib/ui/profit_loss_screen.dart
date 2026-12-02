@@ -34,6 +34,7 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
             }
 
             return SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
               padding: EdgeInsets.only(bottom: rs.s(40)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,9 +68,10 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                             'Profit & Loss',
                             textAlign: TextAlign.center,
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               color: const Color(0xFF0A2342),
                               fontSize: rs.sp(18),
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
@@ -82,7 +84,7 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
                           icon: const Icon(Icons.refresh_rounded, size: 14, color: Color(0xFF475569)),
-                          label: const Text('Refresh', style: TextStyle(fontSize: 12, color: Color(0xFF475569))),
+                          label: const Text('Refresh', style: TextStyle(fontFamily: 'Roboto', fontSize: 12, fontWeight: FontWeight.normal, color: Color(0xFF475569))),
                         ),
                       ],
                     ),
@@ -99,17 +101,20 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                         Text(
                           'Profit & Loss',
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             color: const Color(0xFF0A2342),
-                            fontSize: rs.sp(22),
-                            fontWeight: FontWeight.bold,
+                            fontSize: rs.sp(16),
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                         SizedBox(height: rs.s(2)),
                         Text(
                           'Income, expenses and profitability for the selected period.',
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             color: const Color(0xFF64748B),
                             fontSize: rs.sp(12),
+                            fontWeight: FontWeight.normal,
                           ),
                         ),
                         SizedBox(height: rs.s(4)),
@@ -117,6 +122,7 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                           () => Text(
                             '${controller.companyName} · ${controller.periodHeaderLabel}',
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               color: const Color(0xFF94A3B8),
                               fontSize: rs.sp(11),
                               fontWeight: FontWeight.w500,
@@ -238,7 +244,11 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                                   opt.value,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(fontSize: 12, color: Color(0xFF0A2342)),
+                                  style: const TextStyle(
+                                      fontFamily: 'Roboto',
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.normal,
+                                      color: Color(0xFF0A2342)),
                                 ),
                               ),
                             ],
@@ -275,7 +285,11 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                               children: [
                                 Text(
                                   "From: ${controller.fromDateText}",
-                                  style: const TextStyle(fontSize: 11, color: Color(0xFF0A2342)),
+                                  style: const TextStyle(
+                                      fontFamily: 'Roboto',
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.normal,
+                                      color: Color(0xFF0A2342)),
                                 ),
                                 const Icon(Icons.calendar_today_outlined, size: 14, color: Color(0xFF94A3B8)),
                               ],
@@ -304,7 +318,11 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                               children: [
                                 Text(
                                   "To: ${controller.toDateText}",
-                                  style: const TextStyle(fontSize: 11, color: Color(0xFF0A2342)),
+                                  style: const TextStyle(
+                                      fontFamily: 'Roboto',
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.normal,
+                                      color: Color(0xFF0A2342)),
                                 ),
                                 const Icon(Icons.calendar_today_outlined, size: 14, color: Color(0xFF94A3B8)),
                               ],
@@ -327,7 +345,7 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
               Obx(
                 () => Switch.adaptive(
                   value: controller.compareLastYear.value,
-                  activeThumbColor: const Color(0xFF063C70),
+                  activeTrackColor: const Color(0xFF063C70),
                   onChanged: controller.toggleCompareLastYear,
                 ),
               ),
@@ -335,13 +353,21 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
               const Expanded(
                 child: Text(
                   'Compare with same period last year',
-                  style: TextStyle(fontSize: 12, color: Color(0xFF475569)),
+                  style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 12,
+                      fontWeight: FontWeight.normal,
+                      color: Color(0xFF475569)),
                 ),
               ),
               TextButton.icon(
                 onPressed: controller.resetFilters,
                 icon: const Icon(Icons.refresh_rounded, size: 14, color: Color(0xFF64748B)),
-                label: const Text('Reset', style: TextStyle(fontSize: 12, color: Color(0xFF64748B))),
+                label: const Text('Reset', style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 12,
+                    fontWeight: FontWeight.normal,
+                    color: Color(0xFF64748B))),
               ),
             ],
           ),
@@ -438,7 +464,12 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
             children: [
               Text(
                 title,
-                style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFF64748B), letterSpacing: 0.5),
+                style: const TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 10,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF64748B),
+                    letterSpacing: 0.5),
               ),
               Icon(icon, size: 16, color: iconColor),
             ],
@@ -449,8 +480,9 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
+              fontFamily: 'Roboto',
               fontSize: 18,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w500,
               color: valueColor ?? const Color(0xFF0A2342),
             ),
           ),
@@ -459,7 +491,11 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
             subtitle,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
+            style: const TextStyle(
+                fontFamily: 'Roboto',
+                fontSize: 11,
+                fontWeight: FontWeight.normal,
+                color: Color(0xFF94A3B8)),
           ),
         ],
       ),
@@ -493,12 +529,20 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                     children: [
                       Text(
                         'Revenue vs expenses',
-                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                        style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 15,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF0A2342)),
                       ),
                       SizedBox(height: 2),
                       Text(
                         'Posted amounts per period',
-                        style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                        style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 12,
+                            fontWeight: FontWeight.normal,
+                            color: Color(0xFF64748B)),
                       ),
                     ],
                   ),
@@ -512,11 +556,19 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                       children: [
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                          child: Text('Monthly', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF0A2342))),
+                          child: Text('Monthly', style: TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 11,
+                              fontWeight: FontWeight.w500,
+                              color: Color(0xFF0A2342))),
                         ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                          child: Text('Quarterly', style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+                          child: Text('Quarterly', style: TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 11,
+                              fontWeight: FontWeight.normal,
+                              color: Color(0xFF64748B))),
                         ),
                       ],
                     ),
@@ -557,7 +609,11 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
               const Text(
                 'A single period has no trend; choose a longer range to compare periods.',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
+                style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 11,
+                    fontWeight: FontWeight.normal,
+                    color: Color(0xFF94A3B8)),
               ),
             ],
           ),
@@ -579,12 +635,20 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
             children: [
               const Text(
                 'Profitability',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xFF0A2342)),
               ),
               const SizedBox(height: 2),
               const Text(
                 'What this period\'s result means',
-                style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 12,
+                    fontWeight: FontWeight.normal,
+                    color: Color(0xFF64748B)),
               ),
               const SizedBox(height: 14),
 
@@ -607,17 +671,30 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                         children: [
                           const Text(
                             'NET PROFIT',
-                            style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFF059669), letterSpacing: 0.5),
+                            style: TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: 10,
+                                fontWeight: FontWeight.w500,
+                                color: Color(0xFF059669),
+                                letterSpacing: 0.5),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             controller.formatCurrency(controller.netProfit),
-                            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF059669)),
+                            style: const TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                                color: Color(0xFF059669)),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             'Revenue exceeded expenses by ${controller.formatCurrency(controller.netProfit)}.',
-                            style: const TextStyle(fontSize: 11, color: Color(0xFF047857)),
+                            style: const TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: 11,
+                                fontWeight: FontWeight.normal,
+                                color: Color(0xFF047857)),
                           ),
                         ],
                       ),
@@ -631,8 +708,12 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Net margin', style: TextStyle(fontSize: 13, color: Color(0xFF475569))),
-                  Text('${controller.netMargin.toStringAsFixed(0)}%', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0A2342))),
+                  const Text('Net margin', style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 13,
+                      fontWeight: FontWeight.normal,
+                      color: Color(0xFF475569))),
+                  Text('${controller.netMargin.toStringAsFixed(0)}%', style: const TextStyle(fontFamily: 'Roboto', fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF0A2342))),
                 ],
               ),
               const Divider(height: 20, color: Color(0xFFF1F5F9)),
@@ -642,11 +723,24 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                   const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Expense ratio', style: TextStyle(fontSize: 13, color: Color(0xFF475569))),
-                      Text('Expenses ÷ revenue', style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8))),
+                      Text('Expense ratio', style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 13,
+                          fontWeight: FontWeight.normal,
+                          color: Color(0xFF475569))),
+                      Text('Expenses ÷ revenue', style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 11,
+                          fontWeight: FontWeight.normal,
+                          color: Color(0xFF94A3B8))),
                     ],
                   ),
-                  Text('${controller.expenseRatio.toStringAsFixed(0)}%', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0A2342))),
+                  Text('${controller.expenseRatio.toStringAsFixed(0)}%',
+                      style: const TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF0A2342))),
                 ],
               ),
             ],
@@ -684,19 +778,31 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
               children: [
                 const Text(
                   'Profit & Loss statement',
-                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                  style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                      color: Color(0xFF0A2342)),
                 ),
                 const SizedBox(height: 2),
                 const Text(
                   'Posted entries only · click an account to see its ledger',
-                  style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+                  style: TextStyle(fontFamily: 'Roboto', fontSize: 12, fontWeight: FontWeight.normal, color: Color(0xFF64748B)),
                 ),
                 const SizedBox(height: 14),
                 const Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Account', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF94A3B8))),
-                    Text('Amount', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF94A3B8))),
+                    Text('Account', style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 11,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF94A3B8))),
+                    Text('Amount', style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 11,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF94A3B8))),
                   ],
                 ),
               ],
@@ -717,7 +823,12 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                   const SizedBox(width: 6),
                   Text(
                     'REVENUE  ${revAccounts.length} account${revAccounts.length == 1 ? '' : 's'}',
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF475569), letterSpacing: 0.5),
+                    style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF475569),
+                        letterSpacing: 0.5),
                   ),
                 ],
               ),
@@ -731,8 +842,13 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('${acc.code}  ${acc.name}', style: const TextStyle(fontSize: 13, color: Color(0xFF0A2342))),
-                    Text(controller.formatCurrency(acc.balance), style: const TextStyle(fontSize: 13, color: Color(0xFF0A2342))),
+                    Text('${acc.code}  ${acc.name}', style: const TextStyle(fontFamily: 'Roboto', fontSize: 13, fontWeight: FontWeight.normal, color: Color(0xFF0A2342))),
+                    Text(controller.formatCurrency(acc.balance),
+                        style: const TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 13,
+                            fontWeight: FontWeight.normal,
+                            color: Color(0xFF0A2342))),
                   ],
                 ),
               );
@@ -743,8 +859,13 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Total Revenue', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0A2342))),
-                Text(controller.formatCurrency(controller.totalRevenue), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0A2342))),
+                const Text('Total Revenue',
+                    style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF0A2342))),
+                Text(controller.formatCurrency(controller.totalRevenue), style: const TextStyle(fontFamily: 'Roboto', fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF0A2342))),
               ],
             ),
           ),
@@ -763,7 +884,11 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                   const SizedBox(width: 6),
                   Text(
                     'EXPENSES  ${expAccounts.length} account${expAccounts.length == 1 ? '' : 's'}',
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF475569), letterSpacing: 0.5),
+                    style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF475569), letterSpacing: 0.5),
                   ),
                 ],
               ),
@@ -774,7 +899,12 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
             if (expAccounts.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 32, vertical: 12),
-                child: Text('No expenses posted in this period.', style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic, color: Color(0xFF94A3B8))),
+                child: Text('No expenses posted in this period.',
+                    style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 12,
+                        fontStyle: FontStyle.italic,
+                        color: Color(0xFF94A3B8))),
               )
             else
               ...expAccounts.map((acc) {
@@ -783,8 +913,13 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('${acc.code}  ${acc.name}', style: const TextStyle(fontSize: 13, color: Color(0xFF0A2342))),
-                      Text(controller.formatCurrency(acc.balance), style: const TextStyle(fontSize: 13, color: Color(0xFF0A2342))),
+                      Text('${acc.code}  ${acc.name}', style: const TextStyle(fontFamily: 'Roboto', fontSize: 13, fontWeight: FontWeight.normal, color: Color(0xFF0A2342))),
+                      Text(controller.formatCurrency(acc.balance),
+                          style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 13,
+                              fontWeight: FontWeight.normal,
+                              color: Color(0xFF0A2342))),
                     ],
                   ),
                 );
@@ -795,8 +930,13 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Total Expenses', style: TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0A2342))),
-                Text(controller.formatCurrency(controller.totalExpenses), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0A2342))),
+                const Text('Total Expenses',
+                    style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF0A2342))),
+                Text(controller.formatCurrency(controller.totalExpenses), style: const TextStyle(fontFamily: 'Roboto', fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF0A2342))),
               ],
             ),
           ),
@@ -814,14 +954,27 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                 const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Net Profit', style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF059669))),
+                    Text('Net Profit', style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF059669))),
                     SizedBox(height: 2),
-                    Text('Total revenue - total expenses', style: TextStyle(fontSize: 11, color: Color(0xFF047857))),
+                    Text('Total revenue - total expenses',
+                        style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 11,
+                            fontWeight: FontWeight.normal,
+                            color: Color(0xFF047857))),
                   ],
                 ),
                 Text(
                   controller.formatCurrency(controller.netProfit),
-                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF059669)),
+                  style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      color: Color(0xFF059669)),
                 ),
               ],
             ),
@@ -849,12 +1002,20 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
         children: [
           const Text(
             'Expense breakdown',
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+            style: TextStyle(
+                fontFamily: 'Roboto',
+                fontSize: 15,
+                fontWeight: FontWeight.w500,
+                color: Color(0xFF0A2342)),
           ),
           const SizedBox(height: 2),
           const Text(
             'Largest expense accounts by share of total expenses',
-            style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
+            style: TextStyle(
+                fontFamily: 'Roboto',
+                fontSize: 12,
+                fontWeight: FontWeight.normal,
+                color: Color(0xFF64748B)),
           ),
           const SizedBox(height: 24),
           Center(
@@ -871,7 +1032,11 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                 const SizedBox(height: 10),
                 const Text(
                   'No expenses posted in this period.',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF64748B)),
+                  style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 13,
+                      fontWeight: FontWeight.normal,
+                      color: Color(0xFF64748B)),
                 ),
               ],
             ),
@@ -899,7 +1064,11 @@ class _ChartLegendDot extends StatelessWidget {
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 4),
-        Text(label, style: const TextStyle(fontSize: 11, color: Color(0xFF64748B))),
+        Text(label, style: const TextStyle(
+            fontFamily: 'Roboto',
+            fontSize: 11,
+            fontWeight: FontWeight.normal,
+            color: Color(0xFF64748B))),
       ],
     );
   }
@@ -927,7 +1096,7 @@ class _RevenueExpensesChartPainter extends CustomPainter {
       ..color = const Color(0xFFF1F5F9)
       ..strokeWidth = 1.0;
 
-    final textStyle = const TextStyle(fontSize: 10, color: Color(0xFF94A3B8));
+    final textStyle = const TextStyle(fontFamily: 'Roboto', fontSize: 10, fontWeight: FontWeight.normal, color: Color(0xFF94A3B8));
 
     // Draw Grid Lines & Y-Labels
     final int steps = 4;

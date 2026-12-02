@@ -101,7 +101,7 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
                     Expanded(
                       child: Text(
                         'Purchases',
-                        textAlign: widget.isEmbedded ? TextAlign.start : TextAlign.center,
+                        textAlign: widget.isEmbedded ? TextAlign.center : TextAlign.center,
                         style: TextStyle(
                           fontFamily: 'Roboto',
                           color: const Color(0xFF0A2342),
@@ -235,7 +235,7 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
         elevation: 4,
         icon: const Icon(Icons.add_rounded),
         label: Text(
-          _mainTab == 0 ? 'Add Invoice' : 'Add Supplier',
+          _mainTab == 0 ? 'Add Purchase' : 'Add Supplier',
           style: TextStyle(
             fontFamily: 'Roboto',
             fontSize: rs.sp(15),
