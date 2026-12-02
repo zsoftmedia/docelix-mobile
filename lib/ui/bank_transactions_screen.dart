@@ -43,9 +43,10 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                     Text(
                       'Bank & Cash',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         color: const Color(0xFF0A2342),
                         fontSize: rs.sp(16),
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     Obx(
@@ -64,9 +65,10 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                               ? '${controller.totalStatementsCount.value > 0 ? controller.totalStatementsCount.value : controller.statements.length} Statements'
                               : '${controller.totalTransactionsCount.value > 0 ? controller.totalTransactionsCount.value : controller.transactions.length} Transactions',
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             color: const Color(0xFF2563EB),
                             fontSize: rs.sp(11.0),
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ),
@@ -115,12 +117,13 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
+                                    fontFamily: 'Roboto',
                                     color: isSelected
                                         ? Colors.white
                                         : const Color(0xFF64748B),
                                     fontSize: rs.sp(13.0),
                                     fontWeight: isSelected
-                                        ? FontWeight.w600
+                                        ? FontWeight.w500
                                         : FontWeight.normal,
                                   ),
                                 ),
@@ -137,7 +140,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
               SizedBox(height: rs.s(14.0)),
 
               // ======================================================
-              // 2. SEARCH BAR (MATCHING REQUESTED UI DESIGN)
+              // 2. SEARCH BAR
               // ======================================================
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: rs.pagePaddingH),
@@ -169,14 +172,18 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                           controller: controller.searchController,
                           onChanged: controller.onSearchChanged,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             color: const Color(0xFF0A2342),
                             fontSize: rs.sp(13.0),
+                            fontWeight: FontWeight.normal,
                           ),
                           decoration: const InputDecoration(
                             hintText: 'Search here',
                             hintStyle: TextStyle(
+                              fontFamily: 'Roboto',
                               color: Color(0xFF94A3B8),
                               fontSize: 13.0,
+                              fontWeight: FontWeight.normal,
                             ),
                             border: InputBorder.none,
                             isDense: true,
@@ -187,7 +194,9 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                       Obx(() {
                         if (controller.searchQuery.value.isNotEmpty) {
                           return IconButton(
-                            icon: const Icon(Icons.clear_rounded, size: 18.0, color: Color(0xFF94A3B8)),
+                            icon: const Icon(Icons.clear_rounded,
+                                size: 18.0,
+                                color: Color(0xFF94A3B8)),
                             onPressed: controller.clearSearch,
                           );
                         }
@@ -253,8 +262,10 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                     ? 'No matching statements found.'
                     : 'No bank statements recorded.',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   color: colorsList.textHintColor,
                   fontSize: rs.sp(15.0),
+                  fontWeight: FontWeight.normal,
                 ),
               ),
             ),
@@ -305,7 +316,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
           crossAxisSpacing: rs.s(12.0),
           mainAxisSpacing: rs.s(12.0),
           childAspectRatio: rs.isTablet
-              ? (rs.isLandscape ? 1.75 : 1.35)
+              ? (rs.isLandscape ? 1.75 : 3.35)
               : (rs.isLandscape ? 2.6 : 1.8),
         ),
         itemCount: statements.length,
@@ -362,7 +373,9 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                     borderRadius: BorderRadius.circular(10.0),
                     border: Border.all(color: const Color(0xFFBFDBFE)),
                   ),
-                  child: const Icon(Icons.description_outlined, color: Color(0xFF2563EB), size: 20.0),
+                  child: const Icon(Icons.description_outlined,
+                      color: Color(0xFF2563EB),
+                      size: 20.0),
                 ),
                 const SizedBox(width: 12.0),
                 Expanded(
@@ -374,8 +387,9 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: isTab ? 14.0 : rs.sp(15.0),
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                           color: const Color(0xFF0A2342),
                         ),
                       ),
@@ -383,7 +397,9 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                       Text(
                         'Period: ${statement.periodText}',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: isTab ? 11.5 : rs.sp(11.5),
+                          fontWeight: FontWeight.normal,
                           color: const Color(0xFF64748B),
                         ),
                       ),
@@ -400,8 +416,9 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                   child: Text(
                     statusStr,
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: isTab ? 11.0 : rs.sp(11.0),
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w500,
                       color: const Color(0xFF2563EB),
                     ),
                   ),
@@ -418,15 +435,18 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                 Text(
                   'Imported: ${controller.formatDateUI(statement.createdAt)}',
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: isTab ? 11.0 : rs.sp(11.0),
+                    fontWeight: FontWeight.normal,
                     color: const Color(0xFF94A3B8),
                   ),
                 ),
                 Text(
                   'Type: ${statement.fileType ?? 'finapi'}',
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: isTab ? 11.0 : rs.sp(11.0),
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w500,
                     color: const Color(0xFF64748B),
                   ),
                 ),
@@ -465,8 +485,10 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                     ? 'No matching transactions found.'
                     : 'No bank transactions recorded.',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   color: colorsList.textHintColor,
                   fontSize: rs.sp(15.0),
+                  fontWeight: FontWeight.normal,
                 ),
               ),
             ),
@@ -517,7 +539,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
           crossAxisSpacing: rs.s(12.0),
           mainAxisSpacing: rs.s(12.0),
           childAspectRatio: rs.isTablet
-              ? (rs.isLandscape ? 1.65 : 1.25)
+              ? (rs.isLandscape ? 1.65 : 1.75)
               : (rs.isLandscape ? 2.6 : 1.8),
         ),
         itemCount: transactions.length,
@@ -591,8 +613,9 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                   child: Text(
                     controller.formatDateUI(transaction.bookingDate),
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: isTab ? 13.0 : rs.sp(13.0),
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
                       color: const Color(0xFF64748B),
                     ),
                   ),
@@ -609,14 +632,17 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                       Container(
                         width: 5.0,
                         height: 5.0,
-                        decoration: BoxDecoration(color: statusText, shape: BoxShape.circle),
+                        decoration: BoxDecoration(
+                            color: statusText,
+                            shape: BoxShape.circle),
                       ),
                       const SizedBox(width: 4.0),
                       Text(
                         statusStr,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: isTab ? 11.0 : rs.sp(11.0),
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           color: statusText,
                         ),
                       ),
@@ -637,8 +663,9 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: isTab ? 14.0 : rs.sp(15.0),
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w500,
                 color: const Color(0xFF0A2342),
               ),
             ),
@@ -650,7 +677,9 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: isTab ? 12.0 : rs.sp(12.0),
+                fontWeight: FontWeight.normal,
                 color: const Color(0xFF475569),
               ),
             ),
@@ -662,7 +691,9 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: isTab ? 11.0 : rs.sp(11.0),
+                fontWeight: FontWeight.normal,
                 color: const Color(0xFF94A3B8),
               ),
             ),
@@ -682,8 +713,9 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                     Text(
                       'AMOUNT',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: isTab ? 9.5 : rs.sp(10.0),
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         color: const Color(0xFF94A3B8),
                         letterSpacing: 0.5,
                       ),
@@ -692,8 +724,9 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                     Text(
                       controller.formatCurrency(transaction.amount, transaction.currency),
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: isTab ? 14.0 : rs.sp(15.0),
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w500,
                         color: isPos ? const Color(0xFF059669) : const Color(0xFFDC2626),
                       ),
                     ),
@@ -710,7 +743,11 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                       borderRadius: BorderRadius.circular(8.0),
                     ),
                   ),
-                  child: const Text('Categorize', style: TextStyle(fontSize: 12.0, fontWeight: FontWeight.w600)),
+                  child: const Text('Categorize',
+                      style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 12.0,
+                          fontWeight: FontWeight.w500)),
                 ),
               ],
             ),
@@ -721,7 +758,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
   }
 
   // ================================================================
-  // CATEGORIZE / RECONCILE TRANSACTION BOTTOM SHEET (KEYBOARD AWARE)
+  // CATEGORIZE / RECONCILE TRANSACTION BOTTOM SHEET
   // ================================================================
 
   void _showCategorizeBottomSheet(BuildContext context, BankTransactionItem transaction) {
@@ -763,22 +800,25 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                   ),
                   const SizedBox(height: 16.0),
 
-                  // TITLE ROW: Reconcile Transaction & Transaction #ID
+                  // TITLE ROW
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text(
                         'Reconcile Transaction',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 17.0,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                           color: Color(0xFF0A2342),
                         ),
                       ),
                       Text(
                         'Transaction #${transaction.id}',
                         style: const TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 12.5,
+                          fontWeight: FontWeight.normal,
                           color: Color(0xFF64748B),
                         ),
                       ),
@@ -803,11 +843,19 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                           children: [
                             const Text(
                               'Date: ',
-                              style: TextStyle(fontSize: 12.5, color: Color(0xFF64748B), fontWeight: FontWeight.w500),
+                              style: TextStyle(
+                                  fontFamily: 'Roboto',
+                                  fontSize: 12.5,
+                                  color: Color(0xFF64748B),
+                                  fontWeight: FontWeight.w500),
                             ),
                             Text(
                               transaction.bookingDate,
-                              style: const TextStyle(fontSize: 12.5, color: Color(0xFF0A2342), fontWeight: FontWeight.bold),
+                              style: const TextStyle(
+                                  fontFamily: 'Roboto',
+                                  fontSize: 12.5,
+                                  color: Color(0xFF0A2342),
+                                  fontWeight: FontWeight.w500),
                             ),
                           ],
                         ),
@@ -816,13 +864,18 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                           children: [
                             const Text(
                               'Amount: ',
-                              style: TextStyle(fontSize: 12.5, color: Color(0xFF64748B), fontWeight: FontWeight.w500),
+                              style: TextStyle(
+                                  fontFamily: 'Roboto',
+                                  fontSize: 12.5,
+                                  color: Color(0xFF64748B),
+                                  fontWeight: FontWeight.w500),
                             ),
                             Text(
                               controller.formatCurrency(transaction.amount, transaction.currency),
                               style: TextStyle(
+                                fontFamily: 'Roboto',
                                 fontSize: 12.5,
-                                fontWeight: FontWeight.bold,
+                                fontWeight: FontWeight.w500,
                                 color: transaction.isPositive ? const Color(0xFF059669) : const Color(0xFFDC2626),
                               ),
                             ),
@@ -834,14 +887,22 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                           children: [
                             const Text(
                               'Text: ',
-                              style: TextStyle(fontSize: 12.5, color: Color(0xFF64748B), fontWeight: FontWeight.w500),
+                              style: TextStyle(
+                                  fontFamily: 'Roboto',
+                                  fontSize: 12.5,
+                                  color: Color(0xFF64748B),
+                                  fontWeight: FontWeight.w500),
                             ),
                             Expanded(
                               child: Text(
                                 transaction.bookingText,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 12.5, color: Color(0xFF0A2342)),
+                                style: const TextStyle(
+                                    fontFamily: 'Roboto',
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.normal,
+                                    color: Color(0xFF0A2342)),
                               ),
                             ),
                           ],
@@ -852,10 +913,10 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
 
                   const SizedBox(height: 16.0),
 
-                  // COUNTER ACCOUNT DROPDOWN (API: GET /api/ledger/accounts)
                   const Text(
                     'Counter account',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 13.0,
                       fontWeight: FontWeight.w500,
                       color: Color(0xFF334155),
@@ -901,7 +962,11 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                             acc.displayLabel,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 13.0, color: Color(0xFF0A2342)),
+                            style: const TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: 13.0,
+                                fontWeight: FontWeight.normal,
+                                color: Color(0xFF0A2342)),
                           ),
                         );
                       }).toList(),
@@ -915,10 +980,10 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
 
                   const SizedBox(height: 14.0),
 
-                  // NOTE (OPTIONAL)
                   const Text(
                     'Note (optional)',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 13.0,
                       fontWeight: FontWeight.w500,
                       color: Color(0xFF334155),
@@ -927,10 +992,14 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                   const SizedBox(height: 6.0),
                   TextField(
                     controller: controller.memoController,
-                    style: const TextStyle(fontSize: 13.0, color: Color(0xFF0A2342)),
+                    style: const TextStyle(fontFamily: 'Roboto', fontSize: 13.0, fontWeight: FontWeight.normal, color: Color(0xFF0A2342)),
                     decoration: InputDecoration(
                       hintText: 'Memo for audit trail',
-                      hintStyle: const TextStyle(fontSize: 12.5, color: Color(0xFF94A3B8)),
+                      hintStyle: const TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.normal,
+                          color: Color(0xFF94A3B8)),
                       isDense: true,
                       contentPadding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 12.0),
                       filled: true,
@@ -976,8 +1045,9 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                           const Text(
                             'Posting preview:',
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: 12.5,
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w500,
                               color: Color(0xFF1E40AF),
                             ),
                           ),
@@ -985,7 +1055,9 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                           Text(
                             previewText,
                             style: const TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: 12.5,
+                              fontWeight: FontWeight.normal,
                               color: Color(0xFF1E3A8A),
                             ),
                           ),
@@ -996,7 +1068,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
 
                   const SizedBox(height: 20.0),
 
-                  // ACTION BUTTONS (POST AND MATCH | CLEAR)
+                  // ACTION BUTTONS
                   Row(
                     children: [
                       Obx(() {
@@ -1015,7 +1087,10 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                               : const Icon(Icons.check_rounded, size: 18.0),
                           label: Text(
                             isSubmitting ? 'Posting...' : 'Post and match',
-                            style: const TextStyle(fontSize: 13.0, fontWeight: FontWeight.bold),
+                            style: const TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: 13.0,
+                                fontWeight: FontWeight.w500),
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFF16A34A),
@@ -1039,7 +1114,11 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                             borderRadius: BorderRadius.circular(10.0),
                           ),
                         ),
-                        child: const Text('Clear', style: TextStyle(fontSize: 13.0, fontWeight: FontWeight.w600)),
+                        child: const Text('Clear',
+                            style: TextStyle(
+                            fontFamily: 'Roboto',
+                                fontSize: 13.0,
+                                fontWeight: FontWeight.w500)),
                       ),
                     ],
                   ),

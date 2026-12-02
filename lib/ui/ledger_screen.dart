@@ -204,8 +204,8 @@ class _LedgerScreenState extends State<LedgerScreen> {
                       return const JournalEntriesScreen();
                     case 3:
                       return const BankTransactionsScreen();
-                    case 4:
-                      return const KfzSteuerrechnerScreen();
+                    /*case 4:
+                      return const KfzSteuerrechnerScreen();*/
                     default:
                       return _buildQuickExpenseAndAccountsTab(context);
                   }

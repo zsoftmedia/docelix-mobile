@@ -16,7 +16,7 @@ class LedgerController extends GetxController {
     'General Ledger',
     'Journal Entries',
     'Bank Transactions',
-    'KFZ-Steuerrechner',
+   // 'KFZ-Steuerrechner',
   ];
 
   // ACCOUNTS LIST STATE
