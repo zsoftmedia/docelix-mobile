@@ -17,6 +17,7 @@ class GeneralLedgerScreen extends StatelessWidget {
       backgroundColor: colorsList.backgroundColor,
       body: SafeArea(
         child: ResponsivePage(
+          maxWidth: rs.isPhone ? null : double.infinity,
           padding: EdgeInsets.zero,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,17 +40,20 @@ class GeneralLedgerScreen extends StatelessWidget {
                           Text(
                             'General Ledger',
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               color: const Color(0xFF0A2342),
-                              fontSize: rs.sp(22),
-                              fontWeight: FontWeight.bold,
+                              fontSize: rs.sp(16),
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                           SizedBox(height: rs.s(2)),
                           Text(
                             'Track, review, and organize your journal entries.',
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               color: const Color(0xFF64748B),
                               fontSize: rs.sp(12),
+                              fontWeight: FontWeight.normal,
                             ),
                           ),
                         ],
@@ -69,6 +73,7 @@ class GeneralLedgerScreen extends StatelessWidget {
                         child: Text(
                           '${controller.totalJournalEntriesCount.value > 0 ? controller.totalJournalEntriesCount.value : controller.journalEntries.length} entries',
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             color: const Color(0xFF2563EB),
                             fontSize: rs.sp(11),
                             fontWeight: FontWeight.w600,
@@ -83,7 +88,7 @@ class GeneralLedgerScreen extends StatelessWidget {
               SizedBox(height: rs.s(14)),
 
               // ======================================================
-              // 2. SEARCH BAR (MATCHING REQUESTED UI DESIGN)
+              // 2. SEARCH BAR
               // ======================================================
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: rs.pagePaddingH),
@@ -117,14 +122,18 @@ class GeneralLedgerScreen extends StatelessWidget {
                             controller.searchQuery.value = val;
                           },
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             color: const Color(0xFF0A2342),
                             fontSize: rs.sp(13),
+                            fontWeight: FontWeight.normal,
                           ),
                           decoration: const InputDecoration(
                             hintText: 'Search here',
                             hintStyle: TextStyle(
+                              fontFamily: 'Roboto',
                               color: Color(0xFF94A3B8),
                               fontSize: 13,
+                              fontWeight: FontWeight.normal,
                             ),
                             border: InputBorder.none,
                             isDense: true,
@@ -180,8 +189,10 @@ class GeneralLedgerScreen extends StatelessWidget {
                                   ? 'No matching journal entries found.'
                                   : 'No journal entries available.',
                               style: TextStyle(
+                                fontFamily: 'Roboto',
                                 color: colorsList.textHintColor,
                                 fontSize: rs.sp(15),
+                                fontWeight: FontWeight.normal,
                               ),
                             ),
                           ),
@@ -232,7 +243,7 @@ class GeneralLedgerScreen extends StatelessWidget {
                         crossAxisSpacing: rs.s(12),
                         mainAxisSpacing: rs.s(12),
                         childAspectRatio: rs.isTablet
-                            ? (rs.isLandscape ? 1.75 : 1.35)
+                            ? (rs.isLandscape ? 2.10 : 1.95)
                             : (rs.isLandscape ? 2.6 : 1.8),
                       ),
                       itemCount: entries.length,
@@ -304,15 +315,12 @@ class GeneralLedgerScreen extends StatelessWidget {
         ],
       ),
       child: Material(
-        color: Colors.transparent,
+        color: colorsList.colorWhite,
         borderRadius: BorderRadius.circular(16),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
-          /*onTap: () {
-            Get.toNamed('/JournalEntryDetailsScreen', arguments: entry);
-          },*/
           child: Padding(
-            padding: EdgeInsets.all(isTab ? 10 : rs.s(16)),
+            padding: EdgeInsets.all(isTab ? 12 : rs.s(16)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -324,8 +332,9 @@ class GeneralLedgerScreen extends StatelessWidget {
                       child: Text(
                         entry.entryDate.isNotEmpty ? entry.entryDate : '—',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: isTab ? 12.5 : rs.sp(13),
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w500,
                           color: const Color(0xFF64748B),
                         ),
                       ),
@@ -340,8 +349,9 @@ class GeneralLedgerScreen extends StatelessWidget {
                         child: Text(
                           paymentStatus,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: isTab ? 10.5 : rs.sp(11),
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w500,
                             color: payText,
                           ),
                         ),
@@ -361,8 +371,9 @@ class GeneralLedgerScreen extends StatelessWidget {
                         child: Text(
                           reconStatus,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: isTab ? 10.5 : rs.sp(11),
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w500,
                             color: isNotReconciled ? const Color(0xFFDC2626) : const Color(0xFF64748B),
                           ),
                         ),
@@ -372,7 +383,7 @@ class GeneralLedgerScreen extends StatelessWidget {
                 ),
 
                 Padding(
-                  padding: EdgeInsets.symmetric(vertical: isTab ? 4 : 10),
+                  padding: EdgeInsets.symmetric(vertical: isTab ? 6 : 10),
                   child: const Divider(height: 1, color: Color(0xFFF1F5F9)),
                 ),
 
@@ -382,8 +393,9 @@ class GeneralLedgerScreen extends StatelessWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: isTab ? 13.5 : rs.sp(15),
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.w600,
                     color: const Color(0xFF0A2342),
                   ),
                 ),
@@ -391,19 +403,36 @@ class GeneralLedgerScreen extends StatelessWidget {
                 const SizedBox(height: 6),
 
                 Text(
-                  '${entry.lines.length} lines · Source: ${entry.sourceType.replaceAll('_', ' ')}',
+                  '${entry.lines.length} line${entry.lines.length == 1 ? '' : 's'} · Source: ${entry.sourceType.replaceAll('_', ' ')}',
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: isTab ? 11.5 : rs.sp(11.5),
+                    fontWeight: FontWeight.normal,
                     color: const Color(0xFF64748B),
                   ),
                 ),
 
+                if (entry.lines.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    entry.lines.map((l) => l.account?.displayLabel ?? '').where((s) => s.isNotEmpty).take(2).join(', '),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: isTab ? 11 : rs.sp(11),
+                      fontWeight: FontWeight.normal,
+                      color: const Color(0xFF94A3B8),
+                    ),
+                  ),
+                ],
+
                 Padding(
-                  padding: EdgeInsets.symmetric(vertical: isTab ? 8 : 10),
+                  padding: EdgeInsets.symmetric(vertical: isTab ? 6 : 10),
                   child: const Divider(height: 1, color: Color(0xFFF1F5F9)),
                 ),
 
-                // 3. BOTTOM AMOUNTS & ACTION ROW (DEBIT | CREDIT | RECONCILE)
+                // 3. BOTTOM AMOUNTS & ACTION ROW (DEBIT / CREDIT | ENTRY ID / RECONCILE)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -413,18 +442,20 @@ class GeneralLedgerScreen extends StatelessWidget {
                         Text(
                           'DEBIT / CREDIT',
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: isTab ? 9.5 : rs.sp(10),
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w500,
                             color: const Color(0xFF94A3B8),
                             letterSpacing: 0.5,
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          controller.formatMoney(entry.totalDebit),
+                          controller.formatMoney(entry.totalDebit > 0 ? entry.totalDebit : entry.totalCredit),
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: isTab ? 13.5 : rs.sp(14),
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: const Color(0xFF0A2342),
                           ),
                         ),
@@ -433,24 +464,33 @@ class GeneralLedgerScreen extends StatelessWidget {
 
                     if (isNotReconciled)
                       OutlinedButton(
-                        onPressed: () {
-                          // Action button matching web table
-                        },
+                        onPressed: () {},
                         style: OutlinedButton.styleFrom(
                           foregroundColor: const Color(0xFF2563EB),
                           side: const BorderSide(color: Color(0xFFBFDBFE)),
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
                         ),
-                        child: const Text('Reconcile', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                        child: const Text(
+                          'Reconcile',
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       )
                     else
                       Text(
                         'Entry #${entry.id}',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: isTab ? 11 : rs.sp(11),
+                          fontWeight: FontWeight.normal,
                           color: const Color(0xFF94A3B8),
                         ),
                       ),

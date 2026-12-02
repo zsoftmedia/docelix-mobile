@@ -25,6 +25,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
       backgroundColor: colorsList.backgroundColor,
       body: SafeArea(
         child: ResponsivePage(
+          maxWidth: rs.isPhone ? null : double.infinity,
           padding: EdgeInsets.zero,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,7 +44,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                       'Bank & Cash',
                       style: TextStyle(
                         color: const Color(0xFF0A2342),
-                        fontSize: rs.sp(22.0),
+                        fontSize: rs.sp(16),
                         fontWeight: FontWeight.bold,
                       ),
                     ),

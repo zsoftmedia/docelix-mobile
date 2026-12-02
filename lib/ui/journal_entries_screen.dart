@@ -18,6 +18,7 @@ class JournalEntriesScreen extends StatelessWidget {
       backgroundColor: colorsList.backgroundColor,
       body: SafeArea(
         child: ResponsivePage(
+          maxWidth: rs.isPhone ? null : double.infinity,
           padding: EdgeInsets.zero,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -41,7 +42,7 @@ class JournalEntriesScreen extends StatelessWidget {
                             'Journal Entries',
                             style: TextStyle(
                               color: const Color(0xFF0A2342),
-                              fontSize: rs.sp(22),
+                              fontSize: rs.sp(16),
                               fontWeight: FontWeight.bold,
                             ),
                           ),

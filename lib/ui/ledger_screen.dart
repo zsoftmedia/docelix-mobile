@@ -63,9 +63,10 @@ class _LedgerScreenState extends State<LedgerScreen> {
                         'Ledger',
                         textAlign: TextAlign.center,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           color: const Color(0xFF0A2342),
                           fontSize: rs.sp(18),
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -80,7 +81,11 @@ class _LedgerScreenState extends State<LedgerScreen> {
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
                       icon: const Icon(Icons.upload_file_outlined, size: 14, color: Color(0xFF475569)),
-                      label: const Text('Import', style: TextStyle(fontSize: 12, color: Color(0xFF475569))),
+                      label: const Text('Import', style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 12,
+                          fontWeight: FontWeight.normal,
+                          color: Color(0xFF475569))),
                     ),
                   ],
                 ),
@@ -97,17 +102,20 @@ class _LedgerScreenState extends State<LedgerScreen> {
                     Text(
                       'Ledger',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         color: const Color(0xFF0A2342),
                         fontSize: rs.sp(22),
-                        fontWeight: FontWeight.bold,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     SizedBox(height: rs.s(2)),
                     Text(
                       'Double-entry bookkeeping foundation for this company.',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         color: const Color(0xFF64748B),
                         fontSize: rs.sp(12),
+                        fontWeight: FontWeight.normal,
                       ),
                     ),
                   ],
@@ -160,12 +168,13 @@ class _LedgerScreenState extends State<LedgerScreen> {
                                 child: Text(
                                   tabLabel,
                                   style: TextStyle(
+                                    fontFamily: 'Roboto',
                                     color: isSelected
                                         ? Colors.white
                                         : const Color(0xFF64748B),
                                     fontSize: rs.sp(12),
                                     fontWeight: isSelected
-                                        ? FontWeight.w600
+                                        ? FontWeight.w500
                                         : FontWeight.normal,
                                   ),
                                 ),
@@ -190,25 +199,13 @@ class _LedgerScreenState extends State<LedgerScreen> {
                     case 0:
                       return _buildQuickExpenseAndAccountsTab(context);
                     case 1:
-                      return Padding(
-                        padding: EdgeInsets.symmetric(horizontal: rs.pagePaddingH),
-                        child: const GeneralLedgerScreen(),
-                      );
+                      return const GeneralLedgerScreen();
                     case 2:
-                      return Padding(
-                        padding: EdgeInsets.symmetric(horizontal: rs.pagePaddingH),
-                        child: const JournalEntriesScreen(),
-                      );
+                      return const JournalEntriesScreen();
                     case 3:
-                      return Padding(
-                        padding: EdgeInsets.symmetric(horizontal: rs.pagePaddingH),
-                        child: const BankTransactionsScreen(),
-                      );
+                      return const BankTransactionsScreen();
                     case 4:
-                      return Padding(
-                        padding: EdgeInsets.symmetric(horizontal: rs.pagePaddingH),
-                        child: const KfzSteuerrechnerScreen(),
-                      );
+                      return const KfzSteuerrechnerScreen();
                     default:
                       return _buildQuickExpenseAndAccountsTab(context);
                   }
@@ -254,12 +251,21 @@ class _LedgerScreenState extends State<LedgerScreen> {
               children: [
                 const Text(
                   'Quick Expense Entry',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                  style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      color: Color(0xFF0A2342)),
                 ),
                 const SizedBox(height: 4),
                 const Text(
                   'Supplier invoices, receipts and other expenses are recorded in Purchases: upload the document, check the draft, then post it to the ledger.',
-                  style: TextStyle(fontSize: 12, color: Color(0xFF64748B), height: 1.4),
+                  style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 12,
+                      fontWeight: FontWeight.normal,
+                      color: Color(0xFF64748B),
+                      height: 1.4),
                 ),
                 const SizedBox(height: 14),
                 Row(
@@ -276,7 +282,11 @@ class _LedgerScreenState extends State<LedgerScreen> {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       ),
                       icon: const Icon(Icons.upload_file_rounded, size: 16),
-                      label: const Text('Upload a document', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                      label: const Text('Upload a document',
+                          style: TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500)),
                     ),
                     const SizedBox(width: 8),
                     OutlinedButton.icon(
@@ -290,7 +300,11 @@ class _LedgerScreenState extends State<LedgerScreen> {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       ),
                       icon: const Icon(Icons.edit_outlined, size: 16),
-                      label: const Text('Enter manually', style: TextStyle(fontSize: 13)),
+                      label: const Text('Enter manually',
+                          style: TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500)),
                     ),
                   ],
                 ),
@@ -300,7 +314,7 @@ class _LedgerScreenState extends State<LedgerScreen> {
 
           const SizedBox(height: 16),
 
-          // FILTER CONTROLS BAR (SEARCH + TYPES + STATUSES) [SCREENSHOTS 1, 2, 3]
+          // FILTER CONTROLS BAR (SEARCH + TYPES + STATUSES)
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
@@ -313,10 +327,18 @@ class _LedgerScreenState extends State<LedgerScreen> {
                 // SEARCH BAR
                 TextField(
                   onChanged: controller.onSearchChanged,
-                  style: const TextStyle(fontSize: 13, color: Color(0xFF0A2342)),
+                  style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 13,
+                      fontWeight: FontWeight.normal,
+                      color: Color(0xFF0A2342)),
                   decoration: InputDecoration(
                     hintText: 'Search code, name or group...',
-                    hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
+                    hintStyle: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        fontWeight: FontWeight.normal,
+                        color: Color(0xFF94A3B8)),
                     prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF94A3B8)),
                     isDense: true,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -340,7 +362,7 @@ class _LedgerScreenState extends State<LedgerScreen> {
                 // ROW DROPDOWNS: TYPES & STATUSES & ADD ACCOUNT
                 Row(
                   children: [
-                    // TYPES DROPDOWN (SCREENSHOT 2)
+                    // TYPES DROPDOWN
                     Expanded(
                       flex: 4,
                       child: Container(
@@ -360,7 +382,12 @@ class _LedgerScreenState extends State<LedgerScreen> {
                               items: LedgerController.accountTypeOptions.map((typeOpt) {
                                 return DropdownMenuItem<String>(
                                   value: typeOpt,
-                                  child: Text(typeOpt, style: const TextStyle(fontSize: 12, color: Color(0xFF0A2342))),
+                                  child: Text(typeOpt,
+                                      style: const TextStyle(
+                                          fontFamily: 'Roboto',
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.normal,
+                                          color: Color(0xFF0A2342))),
                                 );
                               }).toList(),
                               onChanged: (val) {
@@ -374,7 +401,7 @@ class _LedgerScreenState extends State<LedgerScreen> {
 
                     const SizedBox(width: 8),
 
-                    // STATUSES DROPDOWN (SCREENSHOT 3)
+                    // STATUSES DROPDOWN
                     Expanded(
                       flex: 4,
                       child: Container(
@@ -394,7 +421,12 @@ class _LedgerScreenState extends State<LedgerScreen> {
                               items: LedgerController.statusOptions.map((stOpt) {
                                 return DropdownMenuItem<String>(
                                   value: stOpt,
-                                  child: Text(stOpt, style: const TextStyle(fontSize: 12, color: Color(0xFF0A2342))),
+                                  child: Text(stOpt,
+                                      style: const TextStyle(
+                                          fontFamily: 'Roboto',
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.normal,
+                                          color: Color(0xFF0A2342))),
                                 );
                               }).toList(),
                               onChanged: (val) {
@@ -411,13 +443,10 @@ class _LedgerScreenState extends State<LedgerScreen> {
                     // ADD ACCOUNT BUTTON
                     ElevatedButton(
                       onPressed: () {
-                       // Get.to(() => const AddLedgerAccountScreen());
-
                         Get.toNamed(
                           '/AddLedgerAccountScreen',
                           arguments: 'Add Ledger Account Screen',
                         );
-
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFF063C70),
@@ -426,7 +455,11 @@ class _LedgerScreenState extends State<LedgerScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       ),
-                      child: const Text('+ Add', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                      child: const Text('+ Add',
+                          style: TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500)),
                     ),
                   ],
                 ),
@@ -442,7 +475,11 @@ class _LedgerScreenState extends State<LedgerScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
               child: Text(
                 '${controller.filteredAccounts.length} accounts',
-                style: const TextStyle(fontSize: 12, color: Color(0xFF64748B), fontWeight: FontWeight.w500),
+                style: const TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 12,
+                    color: Color(0xFF64748B),
+                    fontWeight: FontWeight.w500),
               ),
             ),
           ),
@@ -475,7 +512,12 @@ class _LedgerScreenState extends State<LedgerScreen> {
                   children: [
                     Icon(Icons.search_off_rounded, size: 36, color: Color(0xFF94A3B8)),
                     SizedBox(height: 8),
-                    Text('No accounts found.', style: TextStyle(fontSize: 14, color: Color(0xFF64748B))),
+                    Text('No accounts found.',
+                        style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 14,
+                            fontWeight: FontWeight.normal,
+                            color: Color(0xFF64748B))),
                   ],
                 ),
               );
@@ -544,7 +586,7 @@ class _LedgerScreenState extends State<LedgerScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          // TOP ROW: CODE + NAME + SYSTEM BADGE + STATUS + ACTIONS MENU (SCREENSHOT 4)
+          // TOP ROW: CODE + NAME + SYSTEM BADGE + STATUS + ACTIONS MENU
           Row(
             children: [
               Container(
@@ -555,7 +597,11 @@ class _LedgerScreenState extends State<LedgerScreen> {
                 ),
                 child: Text(
                   account.code,
-                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                  style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: Color(0xFF0A2342)),
                 ),
               ),
               const SizedBox(width: 8),
@@ -567,7 +613,11 @@ class _LedgerScreenState extends State<LedgerScreen> {
                         account.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: isTab ? 13 : 14, fontWeight: FontWeight.bold, color: const Color(0xFF0A2342)),
+                        style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: isTab ? 13 : 14,
+                            fontWeight: FontWeight.w500,
+                            color: const Color(0xFF0A2342)),
                       ),
                     ),
                     if (account.isSystem) ...[
@@ -579,7 +629,12 @@ class _LedgerScreenState extends State<LedgerScreen> {
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: const Color(0xFFE2E8F0)),
                         ),
-                        child: const Text('System', style: TextStyle(fontSize: 10, color: Color(0xFF64748B))),
+                        child: const Text('System',
+                            style: TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: 10,
+                                fontWeight: FontWeight.normal,
+                                color: Color(0xFF64748B))),
                       ),
                     ],
                   ],
@@ -607,8 +662,9 @@ class _LedgerScreenState extends State<LedgerScreen> {
                     Text(
                       account.isActive ? 'Active' : 'Inactive',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: isTab ? 9.5 : 10,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w500,
                         color: account.isActive ? const Color(0xFF059669) : const Color(0xFF64748B),
                       ),
                     ),
@@ -630,7 +686,11 @@ class _LedgerScreenState extends State<LedgerScreen> {
               '${account.mainHead?.toUpperCase() ?? ''} · ${account.subhead ?? ''}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: isTab ? 10.5 : 11, color: const Color(0xFF64748B)),
+              style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: isTab ? 10.5 : 11,
+                  fontWeight: FontWeight.normal,
+                  color: const Color(0xFF64748B)),
             ),
           ],
 
@@ -645,11 +705,19 @@ class _LedgerScreenState extends State<LedgerScreen> {
             children: [
               Text(
                 'Type: ${account.displayType}',
-                style: const TextStyle(fontSize: 12, color: Color(0xFF475569), fontWeight: FontWeight.w500),
+                style: const TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 12,
+                    color: Color(0xFF475569),
+                    fontWeight: FontWeight.w500),
               ),
               Text(
                 'Normal side: ${account.displayNormalSide}',
-                style: const TextStyle(fontSize: 12, color: Color(0xFF475569), fontWeight: FontWeight.w500),
+                style: const TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 12,
+                    color: Color(0xFF475569),
+                    fontWeight: FontWeight.w500),
               ),
             ],
           ),
@@ -683,7 +751,11 @@ class _LedgerScreenState extends State<LedgerScreen> {
                           '${account.code} - ${account.name}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                          style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
+                              color: Color(0xFF0A2342)),
                         ),
                       ),
                       IconButton(
@@ -696,7 +768,11 @@ class _LedgerScreenState extends State<LedgerScreen> {
                 const Divider(height: 1, color: Color(0xFFF1F5F9)),
                 ListTile(
                   leading: const Icon(Icons.edit_outlined, color: Color(0xFF0A2342)),
-                  title: const Text('Edit account', style: TextStyle(fontSize: 14)),
+                  title: const Text('Edit account',
+                      style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500)),
                   onTap: () {
                     Navigator.pop(ctx);
                     Get.to(() => const EditLedgerAccountScreen(), arguments: account);
@@ -706,13 +782,20 @@ class _LedgerScreenState extends State<LedgerScreen> {
                   leading: const Icon(Icons.power_settings_new_rounded, color: Color(0xFF0A2342)),
                   title: Text(
                     account.isActive ? 'Deactivate' : 'Activate',
-                    style: const TextStyle(fontSize: 14),
+                    style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500),
                   ),
                   subtitle: Text(
                     account.isActive
                         ? 'Hide from account pickers; history stays.'
                         : 'Show in account pickers.',
-                    style: const TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+                    style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 11,
+                        fontWeight: FontWeight.normal,
+                        color: Color(0xFF64748B)),
                   ),
                   onTap: () {
                     Navigator.pop(ctx);
@@ -727,7 +810,9 @@ class _LedgerScreenState extends State<LedgerScreen> {
                   title: Text(
                     'Delete account',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 14,
+                      fontWeight: FontWeight.w500,
                       color: account.isSystem ? const Color(0xFF94A3B8) : const Color(0xFFDC2626),
                     ),
                   ),
@@ -735,7 +820,11 @@ class _LedgerScreenState extends State<LedgerScreen> {
                     account.isSystem
                         ? 'Standard chart accounts are protected.'
                         : 'Remove this custom account.',
-                    style: const TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
+                    style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 11,
+                        fontWeight: FontWeight.normal,
+                        color: Color(0xFF94A3B8)),
                   ),
                   onTap: () {
                     Navigator.pop(ctx);
@@ -762,12 +851,24 @@ class _LedgerScreenState extends State<LedgerScreen> {
     Get.dialog(
       AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('Delete Account', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF0A2342))),
-        content: Text('Are you sure you want to delete "${account.code} - ${account.name}"? This action cannot be undone.'),
+        title: const Text('Delete Account',
+            style: TextStyle(
+                fontFamily: 'Roboto',
+                fontWeight: FontWeight.w500,
+                color: Color(0xFF0A2342))),
+        content: Text('Are you sure you want to delete "${account.code} - ${account.name}"? This action cannot be undone.',
+            style: const TextStyle(
+                fontFamily: 'Roboto',
+                fontSize: 13,
+                fontWeight: FontWeight.normal)),
         actions: [
           TextButton(
             onPressed: () => Get.back(),
-            child: const Text('Cancel', style: TextStyle(color: Color(0xFF64748B))),
+            child: const Text('Cancel',
+                style: TextStyle(
+                    fontFamily: 'Roboto',
+                    color: Color(0xFF64748B),
+                    fontWeight: FontWeight.w500)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -779,7 +880,10 @@ class _LedgerScreenState extends State<LedgerScreen> {
               foregroundColor: Colors.white,
               elevation: 0,
             ),
-            child: const Text('Delete'),
+            child: const Text('Delete',
+                style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontWeight: FontWeight.w500)),
           ),
         ],
       ),
