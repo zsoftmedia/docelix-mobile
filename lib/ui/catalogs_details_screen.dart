@@ -1,7 +1,6 @@
 import 'package:docelix_mobileapp/controllers/catalogs_details_controller.dart';
 import 'package:docelix_mobileapp/core/responsive/responsive.dart';
 import 'package:docelix_mobileapp/models/catalog_model.dart';
-import 'package:docelix_mobileapp/utils/colors_list.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -16,47 +15,60 @@ class _CatalogsDetailsScreenState extends State<CatalogsDetailsScreen> {
   final CatalogsDetailsController controller =
       Get.put(CatalogsDetailsController());
 
+  static const Color _navyText = Color(0xFF0A2342);
+  static const Color _secondaryText = Color(0xFF64748B);
+  static const Color _cardBorder = Color(0xFFE2E8F0);
+
   @override
   Widget build(BuildContext context) {
     final rs = context.rs;
     final isTab = rs.isTablet;
 
     return Scaffold(
-      backgroundColor: colorsList.backgroundColor,
+      backgroundColor: const Color(0xFFF8FAFC),
 
       // ==========================================================
-      // APP BAR
+      // APP BAR (POLISHED DESIGN WITH CIRCULAR BACK BUTTON)
       // ==========================================================
-
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFFF8FAFC),
         elevation: 0,
-        surfaceTintColor: Colors.white,
-        leading: IconButton(
-          onPressed: () => Get.back(),
-          icon: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: colorsList.iconColor,
-            size: 20,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+        leading: Container(
+          margin: const EdgeInsets.all(8),
+          decoration: const BoxDecoration(
+            color: Color(0xFFEFF6FF),
+            shape: BoxShape.circle,
+          ),
+          child: IconButton(
+            onPressed: Get.back,
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              size: 18,
+              color: _navyText,
+            ),
           ),
         ),
         title: Obx(() {
           final artNum = controller.item.value?.articleNumber ?? '';
           return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
+              Text(
                 'Stock Addition Details',
                 style: TextStyle(
-                  color: colorsList.textColor,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
+                  fontFamily: 'Roboto',
+                  color: _navyText,
+                  fontSize: rs.sp(17),
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               Text(
                 artNum.isNotEmpty ? '#$artNum' : 'Stock Item',
                 style: const TextStyle(
-                  color: colorsList.textHintColor,
+                  fontFamily: 'Roboto',
+                  color: _secondaryText,
                   fontSize: 12,
                   fontWeight: FontWeight.normal,
                 ),
@@ -67,9 +79,8 @@ class _CatalogsDetailsScreenState extends State<CatalogsDetailsScreen> {
       ),
 
       // ==========================================================
-      // BODY
+      // BODY (RESPONSIVE FULL WIDTH)
       // ==========================================================
-
       body: Obx(() {
         final item = controller.item.value;
 
@@ -78,8 +89,10 @@ class _CatalogsDetailsScreenState extends State<CatalogsDetailsScreen> {
             child: Text(
               'Stock information not available.',
               style: TextStyle(
-                color: colorsList.textHintColor,
+                fontFamily: 'Roboto',
+                color: _secondaryText,
                 fontSize: 15,
+                fontWeight: FontWeight.normal,
               ),
             ),
           );
@@ -96,34 +109,36 @@ class _CatalogsDetailsScreenState extends State<CatalogsDetailsScreen> {
           child: Column(
             children: [
               Expanded(
-                child: SingleChildScrollView(
-                  physics: const BouncingScrollPhysics(),
-                  padding: EdgeInsets.symmetric(
-                    horizontal: rs.pagePaddingH,
-                    vertical: rs.s(16),
+                child: ResponsivePage(
+                  maxWidth: rs.isPhone ? null : double.infinity,
+                  padding: EdgeInsets.fromLTRB(
+                    rs.isPhone ? rs.pagePaddingH : 16.0,
+                    rs.s(8),
+                    rs.isPhone ? rs.pagePaddingH : 16.0,
+                    rs.s(32),
                   ),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(maxWidth: rs.sheetMaxWidth),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // ====================================================
-                          // 1. HEADER CARD
-                          // ====================================================
-                          _buildHeaderCard(context, item, isService, typeColor, typeLabel),
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // ====================================================
+                        // 1. HEADER CARD
+                        // ====================================================
+                        _buildHeaderCard(context, item, isService, typeColor, typeLabel),
 
-                          const SizedBox(height: 14),
+                        const SizedBox(height: 16),
 
-                          // ====================================================
-                          // 2. ITEM DETAILS CARD
-                          // ====================================================
-                          _sectionTitle('Stock Details', isTab),
-                          const SizedBox(height: 8),
+                        // ====================================================
+                        // 2. STOCK DETAILS CARD
+                        // ====================================================
+                        _sectionTitle('Stock Details', isTab),
+                        const SizedBox(height: 8),
 
-                          _buildStockDetailsCard(context, item, isService, typeLabel),
-                        ],
-                      ),
+                        _buildStockDetailsCard(context, item, isService, typeLabel),
+
+                        const SizedBox(height: 80),
+                      ],
                     ),
                   ),
                 ),
@@ -132,90 +147,95 @@ class _CatalogsDetailsScreenState extends State<CatalogsDetailsScreen> {
               // ==========================================================
               // BOTTOM ACTIONS BAR (EDIT & DELETE)
               // ==========================================================
-
               Container(
                 width: double.infinity,
                 padding: EdgeInsets.fromLTRB(
-                  rs.pagePaddingH,
+                  rs.isPhone ? rs.pagePaddingH : 16.0,
                   12,
-                  rs.pagePaddingH,
+                  rs.isPhone ? rs.pagePaddingH : 16.0,
                   16,
                 ),
                 decoration: const BoxDecoration(
                   color: Colors.white,
                   border: Border(
-                    top: BorderSide(color: Color(0xFFE5EAF0)),
+                    top: BorderSide(color: _cardBorder),
                   ),
                 ),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: rs.sheetMaxWidth),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: OutlinedButton.icon(
-                            onPressed: () async {
-                              final result = await Get.toNamed(
-                                '/EditCatalogsScreen',
-                                arguments: item,
-                              );
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () async {
+                          final result = await Get.toNamed(
+                            '/EditCatalogsScreen',
+                            arguments: item,
+                          );
 
-                              if (result == true) {
-                                Get.back(result: true);
-                              }
-                            },
-                            icon: const Icon(Icons.edit_outlined, size: 18),
-                            label: const Text(
-                              'Edit Item',
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: colorsList.textColor,
-                              side: const BorderSide(color: Color(0xFFD0D5DD)),
-                              padding: const EdgeInsets.symmetric(vertical: 12),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                            ),
+                          if (result == true) {
+                            Get.back(result: true);
+                          }
+                        },
+                        icon: const Icon(Icons.edit_outlined, size: 18),
+                        label: const Text(
+                          'Edit Item',
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-
-                        const SizedBox(width: 12),
-
-                        Expanded(
-                          child: Obx(
-                            () => ElevatedButton.icon(
-                              onPressed: controller.isDeleting.value
-                                  ? null
-                                  : controller.deleteCatalogItem,
-                              icon: const Icon(Icons.delete_outline_rounded, size: 18),
-                              label: Text(
-                                controller.isDeleting.value
-                                    ? 'Deleting...'
-                                    : 'Delete Stock',
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFFDC2626),
-                                foregroundColor: Colors.white,
-                                elevation: 0,
-                                padding: const EdgeInsets.symmetric(vertical: 12),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                              ),
-                            ),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: _navyText,
+                          side: const BorderSide(color: Color(0xFFD0D5DD)),
+                          padding: EdgeInsets.symmetric(vertical: rs.isPhone ? 12 : 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                      ],
+                      ),
                     ),
-                  ),
+
+                    const SizedBox(width: 12),
+
+                    Expanded(
+                      child: Obx(
+                        () => ElevatedButton.icon(
+                          onPressed: controller.isDeleting.value
+                              ? null
+                              : controller.deleteCatalogItem,
+                          icon: controller.isDeleting.value
+                              ? const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : const Icon(Icons.delete_outline_rounded, size: 18),
+                          label: Text(
+                            controller.isDeleting.value
+                                ? 'Deleting...'
+                                : 'Delete Stock',
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFDC2626),
+                            foregroundColor: Colors.white,
+                            elevation: 0,
+                            padding: EdgeInsets.symmetric(vertical: rs.isPhone ? 12 : 14),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -228,7 +248,6 @@ class _CatalogsDetailsScreenState extends State<CatalogsDetailsScreen> {
   // ================================================================
   // 1. HEADER CARD
   // ================================================================
-
   Widget _buildHeaderCard(
     BuildContext context,
     CatalogModel item,
@@ -241,14 +260,20 @@ class _CatalogsDetailsScreenState extends State<CatalogsDetailsScreen> {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(isTab ? 16 : rs.s(16)),
+      padding: EdgeInsets.all(isTab ? 18 : rs.s(16)),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE4EAF1)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _cardBorder),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
             width: 44,
@@ -273,17 +298,20 @@ class _CatalogsDetailsScreenState extends State<CatalogsDetailsScreen> {
                 Text(
                   item.articleName ?? 'Unnamed Item',
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: isTab ? 18 : rs.sp(18),
-                    fontWeight: FontWeight.bold,
-                    color: colorsList.textColor,
+                    fontWeight: FontWeight.w500,
+                    color: _navyText,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   'Code: ${item.articleNumber ?? '—'}',
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: isTab ? 13 : rs.sp(13),
-                    color: colorsList.textHintColor,
+                    fontWeight: FontWeight.normal,
+                    color: _secondaryText,
                   ),
                 ),
               ],
@@ -301,9 +329,10 @@ class _CatalogsDetailsScreenState extends State<CatalogsDetailsScreen> {
             child: Text(
               typeLabel,
               style: TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: isTab ? 11 : rs.sp(11),
                 color: typeColor,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ),
@@ -315,7 +344,6 @@ class _CatalogsDetailsScreenState extends State<CatalogsDetailsScreen> {
   // ================================================================
   // 2. STOCK DETAILS CARD
   // ================================================================
-
   Widget _buildStockDetailsCard(
     BuildContext context,
     CatalogModel item,
@@ -327,11 +355,18 @@ class _CatalogsDetailsScreenState extends State<CatalogsDetailsScreen> {
 
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(isTab ? 16 : rs.s(16)),
+      padding: EdgeInsets.all(isTab ? 18 : rs.s(16)),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFE4EAF1)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _cardBorder),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         children: [
@@ -399,14 +434,14 @@ class _CatalogsDetailsScreenState extends State<CatalogsDetailsScreen> {
   // ================================================================
   // HELPER WIDGETS
   // ================================================================
-
   Widget _sectionTitle(String title, bool isTab) {
     return Text(
       title,
       style: TextStyle(
-        color: colorsList.textColor,
+        fontFamily: 'Roboto',
+        color: _navyText,
         fontSize: isTab ? 15 : 16,
-        fontWeight: FontWeight.bold,
+        fontWeight: FontWeight.w500,
       ),
     );
   }
@@ -435,8 +470,10 @@ class _CatalogsDetailsScreenState extends State<CatalogsDetailsScreen> {
           Text(
             label,
             style: TextStyle(
+              fontFamily: 'Roboto',
               fontSize: isTab ? 13 : rs.sp(13),
-              color: colorsList.textHintColor,
+              fontWeight: FontWeight.normal,
+              color: _secondaryText,
             ),
           ),
           const SizedBox(width: 12),
@@ -447,9 +484,10 @@ class _CatalogsDetailsScreenState extends State<CatalogsDetailsScreen> {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: isTab ? 13 : rs.sp(13),
-                fontWeight: FontWeight.bold,
-                color: colorsList.textColor,
+                fontWeight: FontWeight.w500,
+                color: _navyText,
               ),
             ),
           ),
