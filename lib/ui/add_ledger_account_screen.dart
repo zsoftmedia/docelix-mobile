@@ -14,11 +14,13 @@ class AddLedgerAccountScreen extends StatefulWidget {
 class _AddLedgerAccountScreenState extends State<AddLedgerAccountScreen> {
   final AddLedgerAccountController controller = Get.put(AddLedgerAccountController());
 
+  static const Color _navyText = Color(0xFF0A2342);
+
   void _showAccountTypeSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor: colorsList.colorWhite,
       builder: (ctx) {
         return ResponsiveSheetBody(
           padding: EdgeInsets.zero,
@@ -40,8 +42,9 @@ class _AddLedgerAccountScreenState extends State<AddLedgerAccountScreen> {
                         const Text(
                           'Account type',
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: 18,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: Color(0xFF0A2342),
                           ),
                         ),
@@ -63,8 +66,9 @@ class _AddLedgerAccountScreenState extends State<AddLedgerAccountScreen> {
                         title: Text(
                           opt,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: 14,
-                            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                            fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
                             color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
                           ),
                         ),
@@ -114,8 +118,9 @@ class _AddLedgerAccountScreenState extends State<AddLedgerAccountScreen> {
                         const Text(
                           'Normal side',
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: 18,
-                            fontWeight: FontWeight.bold,
+                            fontWeight: FontWeight.w600,
                             color: Color(0xFF0A2342),
                           ),
                         ),
@@ -137,8 +142,9 @@ class _AddLedgerAccountScreenState extends State<AddLedgerAccountScreen> {
                         title: Text(
                           opt,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: 14,
-                            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                            fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
                             color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
                           ),
                         ),
@@ -164,293 +170,365 @@ class _AddLedgerAccountScreenState extends State<AddLedgerAccountScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final rs = context.rs;
+
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: colorsList.backgroundColor,
+
+      // ============================================================
+      // APP BAR (POLISHED DESIGN WITH CIRCULAR BACK BUTTON)
+      // ============================================================
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFFF8FAFC),
         elevation: 0,
-        title: const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+        leading: Container(
+          margin: const EdgeInsets.all(8),
+          decoration: const BoxDecoration(
+            color: Color(0xFFEFF6FF),
+            shape: BoxShape.circle,
+          ),
+          child: IconButton(
+            onPressed: Get.back,
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              size: 18,
+              color: colorsList.textColor,
+            ),
+          ),
+        ),
+        title: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               'Add ledger account',
               style: TextStyle(
-                color: Color(0xFF0A2342),
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontFamily: 'Roboto',
+                color: colorsList.textColor,
+                fontSize: rs.sp(17),
+                fontWeight: FontWeight.w600,
               ),
             ),
-            SizedBox(height: 2),
-            Text(
-              'Create a custom account without disturbing the seeded chart.',
+            const Text(
+              'Create a custom account',
               style: TextStyle(
+                fontFamily: 'Roboto',
                 color: Color(0xFF64748B),
-                fontSize: 12,
+                fontSize: 11.5,
                 fontWeight: FontWeight.normal,
               ),
             ),
           ],
         ),
-        centerTitle: false,
-        actions: [
-          IconButton(
-            onPressed: () => Get.back(),
-            icon: const Icon(
-              Icons.close_rounded,
-              color: Color(0xFF64748B),
-              size: 22,
-            ),
-          ),
-          const SizedBox(width: 8),
-        ],
       ),
+
+      // ============================================================
+      // BODY (RESPONSIVE FULL WIDTH)
+      // ============================================================
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // ======================================================
-              // ROW 1: CODE & ACCOUNT TYPE
-              // ======================================================
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: 4,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const _FieldLabel(text: 'Code'),
-                        const SizedBox(height: 6),
-                        TextFormField(
-                          controller: controller.codeController,
-                          decoration: _inputDecoration('1200'),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    flex: 5,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const _FieldLabel(text: 'Account type'),
-                        const SizedBox(height: 6),
-                        Obx(
-                          () => InkWell(
-                            onTap: () => _showAccountTypeSheet(context),
-                            borderRadius: BorderRadius.circular(10),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(color: colorsList.borderColor),
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    controller.selectedAccountType.value,
-                                    style: const TextStyle(fontSize: 14, color: Color(0xFF0A2342)),
-                                  ),
-                                  const Icon(Icons.keyboard_arrow_down_rounded, color: Color(0xFF64748B)),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 16),
-
-              // ======================================================
-              // ROW 2: ACCOUNT NAME
-              // ======================================================
-              const _FieldLabel(text: 'Account name'),
-              const SizedBox(height: 6),
-              TextFormField(
-                controller: controller.nameController,
-                decoration: _inputDecoration('Customer deposits'),
-              ),
-
-              const SizedBox(height: 16),
-
-              // ======================================================
-              // ROW 3: GERMAN NAME & ARABIC NAME
-              // ======================================================
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const _FieldLabel(text: 'German name (optional)'),
-                        const SizedBox(height: 6),
-                        TextFormField(
-                          controller: controller.germanNameController,
-                          decoration: _inputDecoration('Erhaltene Anzahlungen'),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const _FieldLabel(text: 'Arabic name (optional)'),
-                        const SizedBox(height: 6),
-                        TextFormField(
-                          controller: controller.arabicNameController,
-                          textDirection: TextDirection.rtl,
-                          decoration: _inputDecoration('دفعات العملاء المقدمة'),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 16),
-
-              // ======================================================
-              // ROW 4: NORMAL SIDE & CURRENCY
-              // ======================================================
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const _FieldLabel(text: 'Normal side'),
-                        const SizedBox(height: 6),
-                        Obx(
-                          () => InkWell(
-                            onTap: () => _showNormalSideSheet(context),
-                            borderRadius: BorderRadius.circular(10),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(10),
-                                border: Border.all(color: colorsList.borderColor),
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    controller.selectedNormalSide.value,
-                                    style: const TextStyle(fontSize: 14, color: Color(0xFF0A2342)),
-                                  ),
-                                  const Icon(Icons.keyboard_arrow_down_rounded, color: Color(0xFF64748B)),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const _FieldLabel(text: 'Currency'),
-                        const SizedBox(height: 6),
-                        TextFormField(
-                          controller: controller.currencyController,
-                          decoration: _inputDecoration('EUR'),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 16),
-
-              // ======================================================
-              // CHECKBOX: ACCOUNT IS ACTIVE
-              // ======================================================
-              Obx(
-                () => CheckboxListTile(
-                  value: controller.isActive.value,
-                  onChanged: (val) => controller.isActive.value = val ?? false,
-                  contentPadding: EdgeInsets.zero,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  activeColor: const Color(0xFF063C70),
-                  title: const Text(
-                    'Account is active',
-                    style: TextStyle(fontSize: 14, color: Color(0xFF0A2342), fontWeight: FontWeight.w500),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 24),
-
-              // ======================================================
-              // BOTTOM ACTION BUTTONS (CANCEL & CREATE ACCOUNT)
-              // ======================================================
-              Obx(() {
-                final isSubmitting = controller.isSubmitting.value;
-
-                return Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
+        child: ResponsivePage(
+          maxWidth: rs.isPhone ? null : double.infinity,
+          padding: EdgeInsets.zero,
+          child: SingleChildScrollView(
+            padding: EdgeInsets.symmetric(
+              horizontal: rs.isPhone ? rs.pagePaddingH : 20.0,
+              vertical: 16.0,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // ======================================================
+                // ROW 1: CODE & ACCOUNT TYPE
+                // ======================================================
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    OutlinedButton(
-                      onPressed: isSubmitting ? null : () => Get.back(),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF334155),
-                        side: const BorderSide(color: Color(0xFFCBD5E1)),
-                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      child: const Text('Cancel'),
-                    ),
-                    const SizedBox(width: 10),
-                    ElevatedButton(
-                      onPressed: isSubmitting ? null : controller.createAccount,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF063C70),
-                        foregroundColor: Colors.white,
-                        elevation: 0,
-                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      child: isSubmitting
-                          ? const SizedBox(
-                              width: 18,
-                              height: 18,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                          : const Text(
-                              'Create account',
-                              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                    Expanded(
+                      flex: 4,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const _FieldLabel(text: 'Code'),
+                          const SizedBox(height: 6),
+                          TextFormField(
+                            controller: controller.codeController,
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 12,
+                              color: Color(0xFF0A2342),
                             ),
+                            decoration: _inputDecoration('1200'),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      flex: 5,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const _FieldLabel(text: 'Account type'),
+                          const SizedBox(height: 6),
+                          Obx(
+                            () => InkWell(
+                              onTap: () => _showAccountTypeSheet(context),
+                              borderRadius: BorderRadius.circular(10),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(color: colorsList.borderColor),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      controller.selectedAccountType.value,
+                                      style: const TextStyle(
+                                        fontFamily: 'Roboto',
+                                        fontSize: 12,
+                                        color: Color(0xFF0A2342),
+                                      ),
+                                    ),
+                                    const Icon(Icons.keyboard_arrow_down_rounded, color: Color(0xFF64748B)),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
-                );
-              }),
+                ),
 
-              const SizedBox(height: 16),
-            ],
+                const SizedBox(height: 16),
+
+                // ======================================================
+                // ROW 2: ACCOUNT NAME
+                // ======================================================
+                const _FieldLabel(text: 'Account name'),
+                const SizedBox(height: 6),
+                TextFormField(
+                  controller: controller.nameController,
+                  style: const TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 12,
+                    color: Color(0xFF0A2342),
+                  ),
+                  decoration: _inputDecoration('Customer deposits'),
+                ),
+
+                const SizedBox(height: 16),
+
+                // ======================================================
+                // ROW 3: GERMAN NAME & ARABIC NAME
+                // ======================================================
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const _FieldLabel(text: 'German name (optional)'),
+                          const SizedBox(height: 6),
+                          TextFormField(
+                            controller: controller.germanNameController,
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 12,
+                              color: Color(0xFF0A2342),
+                            ),
+                            decoration: _inputDecoration('Erhaltene Anzahlungen'),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const _FieldLabel(text: 'Arabic name (optional)'),
+                          const SizedBox(height: 6),
+                          TextFormField(
+                            controller: controller.arabicNameController,
+                            textDirection: TextDirection.rtl,
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 12,
+                              color: Color(0xFF0A2342),
+                            ),
+                            decoration: _inputDecoration('دفعات العملاء المقدمة'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 16),
+
+                // ======================================================
+                // ROW 4: NORMAL SIDE & CURRENCY
+                // ======================================================
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const _FieldLabel(text: 'Normal side'),
+                          const SizedBox(height: 6),
+                          Obx(
+                            () => InkWell(
+                              onTap: () => _showNormalSideSheet(context),
+                              borderRadius: BorderRadius.circular(10),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(color: colorsList.borderColor),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      controller.selectedNormalSide.value,
+                                      style: const TextStyle(
+                                        fontFamily: 'Roboto',
+                                        fontSize: 12,
+                                        color: Color(0xFF0A2342),
+                                      ),
+                                    ),
+                                    const Icon(Icons.keyboard_arrow_down_rounded, color: Color(0xFF64748B)),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const _FieldLabel(text: 'Currency'),
+                          const SizedBox(height: 6),
+                          TextFormField(
+                            controller: controller.currencyController,
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 12,
+                              color: Color(0xFF0A2342),
+                            ),
+                            decoration: _inputDecoration('EUR'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 16),
+
+                // ======================================================
+                // CHECKBOX: ACCOUNT IS ACTIVE
+                // ======================================================
+                Obx(
+                  () => CheckboxListTile(
+                    value: controller.isActive.value,
+                    onChanged: (val) => controller.isActive.value = val ?? false,
+                    contentPadding: EdgeInsets.zero,
+                    controlAffinity: ListTileControlAffinity.leading,
+                    activeColor: const Color(0xFF063C70),
+                    title: const Text(
+                      'Account is active',
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 12,
+                        color: Color(0xFF0A2342),
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 28),
+
+                // ======================================================
+                // BOTTOM ACTION BUTTONS (CANCEL & CREATE ACCOUNT)
+                // ======================================================
+                Obx(() {
+                  final isSubmitting = controller.isSubmitting.value;
+
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      OutlinedButton(
+                        onPressed: isSubmitting ? null : () => Get.back(),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: const Color(0xFF334155),
+                          side: const BorderSide(color: Color(0xFFCBD5E1)),
+                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        child: const Text(
+                          'Cancel',
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      ElevatedButton(
+                        onPressed: isSubmitting ? null : controller.createAccount,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF063C70),
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        child: isSubmitting
+                            ? const SizedBox(
+                                width: 18,
+                                height: 18,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : const Text(
+                                'Create account',
+                                style: TextStyle(
+                                  fontFamily: 'Roboto',
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 12,
+                                ),
+                              ),
+                      ),
+                    ],
+                  );
+                }),
+
+                const SizedBox(height: 16),
+              ],
+            ),
           ),
         ),
       ),
@@ -460,7 +538,12 @@ class _AddLedgerAccountScreenState extends State<AddLedgerAccountScreen> {
   InputDecoration _inputDecoration(String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(color: Color(0xFF94A3B8), fontSize: 13),
+      hintStyle: const TextStyle(
+        fontFamily: 'Roboto',
+        color: Color(0xFF94A3B8),
+        fontSize: 12,
+        fontWeight: FontWeight.normal,
+      ),
       isDense: true,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(
@@ -489,7 +572,8 @@ class _FieldLabel extends StatelessWidget {
     return Text(
       text,
       style: const TextStyle(
-        fontSize: 13,
+        fontFamily: 'Roboto',
+        fontSize: 12,
         color: Color(0xFF475569),
         fontWeight: FontWeight.w500,
       ),

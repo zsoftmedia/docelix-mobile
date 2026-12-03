@@ -121,7 +121,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                                     color: isSelected
                                         ? Colors.white
                                         : const Color(0xFF64748B),
-                                    fontSize: rs.sp(13.0),
+                                    fontSize: rs.sp(12),
                                     fontWeight: isSelected
                                         ? FontWeight.w500
                                         : FontWeight.normal,
@@ -174,7 +174,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                           style: TextStyle(
                             fontFamily: 'Roboto',
                             color: const Color(0xFF0A2342),
-                            fontSize: rs.sp(13.0),
+                            fontSize: rs.sp(12),
                             fontWeight: FontWeight.normal,
                           ),
                           decoration: const InputDecoration(
@@ -182,7 +182,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                             hintStyle: TextStyle(
                               fontFamily: 'Roboto',
                               color: Color(0xFF94A3B8),
-                              fontSize: 13.0,
+                              fontSize: 12,
                               fontWeight: FontWeight.normal,
                             ),
                             border: InputBorder.none,
@@ -264,7 +264,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                 style: TextStyle(
                   fontFamily: 'Roboto',
                   color: colorsList.textHintColor,
-                  fontSize: rs.sp(15.0),
+                  fontSize: rs.sp(15),
                   fontWeight: FontWeight.normal,
                 ),
               ),
@@ -388,7 +388,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontFamily: 'Roboto',
-                          fontSize: isTab ? 14.0 : rs.sp(15.0),
+                          fontSize: isTab ? 12 : rs.sp(12),
                           fontWeight: FontWeight.w500,
                           color: const Color(0xFF0A2342),
                         ),
@@ -398,7 +398,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                         'Period: ${statement.periodText}',
                         style: TextStyle(
                           fontFamily: 'Roboto',
-                          fontSize: isTab ? 11.5 : rs.sp(11.5),
+                          fontSize: isTab ? 12 : rs.sp(12),
                           fontWeight: FontWeight.normal,
                           color: const Color(0xFF64748B),
                         ),
@@ -417,7 +417,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                     statusStr,
                     style: TextStyle(
                       fontFamily: 'Roboto',
-                      fontSize: isTab ? 11.0 : rs.sp(11.0),
+                      fontSize: isTab ? 12 : rs.sp(12),
                       fontWeight: FontWeight.w500,
                       color: const Color(0xFF2563EB),
                     ),
@@ -436,7 +436,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                   'Imported: ${controller.formatDateUI(statement.createdAt)}',
                   style: TextStyle(
                     fontFamily: 'Roboto',
-                    fontSize: isTab ? 11.0 : rs.sp(11.0),
+                    fontSize: isTab ? 12 : rs.sp(12),
                     fontWeight: FontWeight.normal,
                     color: const Color(0xFF94A3B8),
                   ),
@@ -487,7 +487,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                 style: TextStyle(
                   fontFamily: 'Roboto',
                   color: colorsList.textHintColor,
-                  fontSize: rs.sp(15.0),
+                  fontSize: rs.sp(12),
                   fontWeight: FontWeight.normal,
                 ),
               ),
@@ -614,7 +614,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                     controller.formatDateUI(transaction.bookingDate),
                     style: TextStyle(
                       fontFamily: 'Roboto',
-                      fontSize: isTab ? 13.0 : rs.sp(13.0),
+                      fontSize: isTab ? 12 : rs.sp(12),
                       fontWeight: FontWeight.w600,
                       color: const Color(0xFF64748B),
                     ),
@@ -664,7 +664,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontFamily: 'Roboto',
-                fontSize: isTab ? 14.0 : rs.sp(15.0),
+                fontSize: isTab ? 12 : rs.sp(12),
                 fontWeight: FontWeight.w500,
                 color: const Color(0xFF0A2342),
               ),
@@ -678,7 +678,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontFamily: 'Roboto',
-                fontSize: isTab ? 12.0 : rs.sp(12.0),
+                fontSize: isTab ? 12 : rs.sp(12),
                 fontWeight: FontWeight.normal,
                 color: const Color(0xFF475569),
               ),
@@ -692,7 +692,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontFamily: 'Roboto',
-                fontSize: isTab ? 11.0 : rs.sp(11.0),
+                fontSize: isTab ? 11 : rs.sp(11.0),
                 fontWeight: FontWeight.normal,
                 color: const Color(0xFF94A3B8),
               ),
@@ -874,7 +874,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                               controller.formatCurrency(transaction.amount, transaction.currency),
                               style: TextStyle(
                                 fontFamily: 'Roboto',
-                                fontSize: 12.5,
+                                fontSize: 12,
                                 fontWeight: FontWeight.w500,
                                 color: transaction.isPositive ? const Color(0xFF059669) : const Color(0xFFDC2626),
                               ),
@@ -889,7 +889,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                               'Text: ',
                               style: TextStyle(
                                   fontFamily: 'Roboto',
-                                  fontSize: 12.5,
+                                  fontSize: 12,
                                   color: Color(0xFF64748B),
                                   fontWeight: FontWeight.w500),
                             ),
@@ -900,7 +900,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
                                     fontFamily: 'Roboto',
-                                    fontSize: 12.5,
+                                    fontSize: 12,
                                     fontWeight: FontWeight.normal,
                                     color: Color(0xFF0A2342)),
                               ),
@@ -917,7 +917,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                     'Counter account',
                     style: TextStyle(
                       fontFamily: 'Roboto',
-                      fontSize: 13.0,
+                      fontSize: 13,
                       fontWeight: FontWeight.w500,
                       color: Color(0xFF334155),
                     ),
@@ -964,7 +964,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
                                 fontFamily: 'Roboto',
-                                fontSize: 13.0,
+                                fontSize: 13,
                                 fontWeight: FontWeight.normal,
                                 color: Color(0xFF0A2342)),
                           ),
@@ -984,7 +984,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                     'Note (optional)',
                     style: TextStyle(
                       fontFamily: 'Roboto',
-                      fontSize: 13.0,
+                      fontSize: 13,
                       fontWeight: FontWeight.w500,
                       color: Color(0xFF334155),
                     ),
@@ -997,7 +997,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                       hintText: 'Memo for audit trail',
                       hintStyle: const TextStyle(
                           fontFamily: 'Roboto',
-                          fontSize: 12.5,
+                          fontSize: 12,
                           fontWeight: FontWeight.normal,
                           color: Color(0xFF94A3B8)),
                       isDense: true,
@@ -1046,7 +1046,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                             'Posting preview:',
                             style: TextStyle(
                               fontFamily: 'Roboto',
-                              fontSize: 12.5,
+                              fontSize: 12,
                               fontWeight: FontWeight.w500,
                               color: Color(0xFF1E40AF),
                             ),
@@ -1056,7 +1056,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                             previewText,
                             style: const TextStyle(
                               fontFamily: 'Roboto',
-                              fontSize: 12.5,
+                              fontSize: 12,
                               fontWeight: FontWeight.normal,
                               color: Color(0xFF1E3A8A),
                             ),
@@ -1089,7 +1089,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                             isSubmitting ? 'Posting...' : 'Post and match',
                             style: const TextStyle(
                                 fontFamily: 'Roboto',
-                                fontSize: 13.0,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w500),
                           ),
                           style: ElevatedButton.styleFrom(
@@ -1117,7 +1117,7 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                         child: const Text('Clear',
                             style: TextStyle(
                             fontFamily: 'Roboto',
-                                fontSize: 13.0,
+                                fontSize: 13,
                                 fontWeight: FontWeight.w500)),
                       ),
                     ],

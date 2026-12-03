@@ -102,7 +102,7 @@ class _AccountsReceivableScreenState extends State<AccountsReceivableScreen> {
                             style: TextStyle(
                               fontFamily: 'Roboto',
                               color: const Color(0xFF0A2342),
-                              fontSize: rs.sp(20),
+                              fontSize: rs.sp(16),
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -181,7 +181,7 @@ class _AccountsReceivableScreenState extends State<AccountsReceivableScreen> {
                           style: TextStyle(
                             fontFamily: 'Roboto',
                             color: const Color(0xFF0A2342),
-                            fontSize: rs.sp(13),
+                            fontSize: rs.sp(12),
                             fontWeight: FontWeight.normal,
                           ),
                           decoration: const InputDecoration(
@@ -189,7 +189,7 @@ class _AccountsReceivableScreenState extends State<AccountsReceivableScreen> {
                             hintStyle: TextStyle(
                               fontFamily: 'Roboto',
                               color: Color(0xFF94A3B8),
-                              fontSize: 13,
+                              fontSize: 12,
                               fontWeight: FontWeight.normal,
                             ),
                             border: InputBorder.none,
@@ -244,7 +244,7 @@ class _AccountsReceivableScreenState extends State<AccountsReceivableScreen> {
                               style: TextStyle(
                                 fontFamily: 'Roboto',
                                 color: colorsList.textHintColor,
-                                fontSize: rs.sp(15),
+                                fontSize: rs.sp(12),
                                 fontWeight: FontWeight.normal,
                               ),
                             ),
@@ -295,7 +295,7 @@ class _AccountsReceivableScreenState extends State<AccountsReceivableScreen> {
                         crossAxisSpacing: rs.s(12),
                         mainAxisSpacing: rs.s(12),
                         childAspectRatio: rs.isTablet
-                            ? (rs.isLandscape ? 1.70 : 1.30)
+                            ? (rs.isLandscape ? 1.70 : 2.10)
                             : (rs.isLandscape ? 2.6 : 1.8),
                       ),
                       itemCount: invoices.length,
