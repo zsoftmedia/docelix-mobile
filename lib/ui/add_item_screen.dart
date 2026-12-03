@@ -11,6 +11,8 @@ class AddItemScreen extends StatelessWidget {
 
   final AddItemController controller = Get.put(AddItemController());
 
+  static const Color _navyText = Color(0xFF0A2342);
+
   Widget _pairOrStack({
     required BuildContext context,
     required Widget left,
@@ -43,28 +45,44 @@ class AddItemScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: colorsList.backgroundColor,
+
+      // ============================================================
+      // APP BAR (POLISHED DESIGN WITH CIRCULAR BACK BUTTON)
+      // ============================================================
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFFF8FAFC),
         elevation: 0,
-        surfaceTintColor: Colors.white,
-        leading: IconButton(
-          onPressed: controller.previousStep,
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: colorsList.colorBackArrow,
-            size: rs.s(20),
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+        leading: Container(
+          margin: const EdgeInsets.all(8),
+          decoration: const BoxDecoration(
+            color: Color(0xFFEFF6FF),
+            shape: BoxShape.circle,
+          ),
+          child: IconButton(
+            onPressed: controller.previousStep,
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              size: 18,
+              color: _navyText,
+            ),
           ),
         ),
         title: Text(
           'Add Item',
           style: TextStyle(
-            color: colorsList.textColor,
-            fontSize: rs.sp(20),
-            fontWeight: FontWeight.normal,
+            fontFamily: 'Roboto',
+            color: _navyText,
+            fontSize: rs.sp(18),
+            fontWeight: FontWeight.w600,
           ),
         ),
-        centerTitle: false,
       ),
+
+      // ============================================================
+      // BODY (RESPONSIVE FULL WIDTH)
+      // ============================================================
       body: SafeArea(
         child: Column(
           children: [
@@ -73,6 +91,7 @@ class AddItemScreen extends StatelessWidget {
                 final step = controller.currentStep.value;
 
                 return ResponsivePage(
+                  maxWidth: rs.isPhone ? null : double.infinity,
                   padding: EdgeInsets.all(rs.s(18)),
                   child: SingleChildScrollView(
                     child: Column(
@@ -150,10 +169,11 @@ class AddItemScreen extends StatelessWidget {
                         textAlign: TextAlign.center,
                         maxLines: 2,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: rs.sp(11),
-                          fontWeight: isActive
-                              ? FontWeight.w700
-                              : FontWeight.w500,
+                          fontWeight: isActive || isCompleted
+                              ? FontWeight.w500
+                              : FontWeight.normal,
                           color: isActive || isCompleted
                               ? colorsList.colorButton
                               : colorsList.textHintColor,
@@ -210,16 +230,19 @@ class AddItemScreen extends StatelessWidget {
         Text(
           headings[step],
           style: TextStyle(
-            fontSize: rs.sp(21),
-            fontWeight: FontWeight.w700,
+            fontFamily: 'Roboto',
+            fontSize: rs.sp(16),
+            fontWeight: FontWeight.w500,
             color: colorsList.textColor,
           ),
         ),
-        SizedBox(height: rs.s(5)),
+        SizedBox(height: rs.s(4)),
         Text(
           descriptions[step],
           style: TextStyle(
-            fontSize: rs.sp(13),
+            fontFamily: 'Roboto',
+            fontSize: rs.sp(12),
+            fontWeight: FontWeight.normal,
             color: colorsList.textHintColor,
           ),
         ),
@@ -255,8 +278,9 @@ class AddItemScreen extends StatelessWidget {
                 child: Text(
                   title,
                   style: const TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 16,
-                  //  fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w500,
                     color: colorsList.textColor,
                   ),
                 ),
@@ -277,15 +301,16 @@ class AddItemScreen extends StatelessWidget {
         text: TextSpan(
           text: label,
           style: const TextStyle(
+            fontFamily: 'Roboto',
             color: colorsList.textColor,
-            fontSize: 14,
-           // fontWeight: FontWeight.w600,
+            fontSize: 13,
+            fontWeight: FontWeight.w500,
           ),
           children: [
             if (required)
               const TextSpan(
                 text: ' *',
-                style: TextStyle(color: Colors.red),
+                style: TextStyle(fontFamily: 'Roboto', color: Colors.red),
               ),
           ],
         ),
@@ -348,8 +373,10 @@ class AddItemScreen extends StatelessWidget {
         Text(
           'Shown in item suggestions and can be copied into offers/invoices.',
           style: TextStyle(
+            fontFamily: 'Roboto',
             color: colorsList.textHintColor,
             fontSize: context.sp(12),
+            fontWeight: FontWeight.normal,
           ),
         ),
       ],
@@ -393,9 +420,10 @@ class AddItemScreen extends StatelessWidget {
                     child: Text(
                       selected,
                       style: const TextStyle(
-                        fontSize: 16,
+                        fontFamily: 'Roboto',
+                        fontSize: 15,
                         color: Color(0xFF4b4f57),
-                        fontWeight: FontWeight.w500,
+                        fontWeight: FontWeight.normal,
                       ),
                     ),
                   ),
@@ -444,12 +472,14 @@ class AddItemScreen extends StatelessWidget {
             title: Text(
               'Track stock in store',
               style: TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: context.sp(14),
+                fontWeight: FontWeight.normal,
                 color: colorsList.textColor,
               ),
             ),
             value: controller.trackStock.value,
-            activeThumbColor: colorsList.colorButton,
+            activeTrackColor: colorsList.colorButton,
             onChanged: controller.toggleStock,
           ),
         ),
@@ -482,8 +512,10 @@ class AddItemScreen extends StatelessWidget {
               Text(
                 'Configure the minimum stock quantity for low-stock alerts.',
                 style: TextStyle(
+                  fontFamily: 'Roboto',
                   color: colorsList.textHintColor,
                   fontSize: context.sp(12),
+                  fontWeight: FontWeight.normal,
                 ),
               ),
             ],
@@ -530,8 +562,9 @@ class AddItemScreen extends StatelessWidget {
                     child: Text(
                       'Select Measurement Unit',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 18,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w500,
                         color: colorsList.textColor,
                       ),
                     ),
@@ -562,8 +595,10 @@ class AddItemScreen extends StatelessWidget {
                       child: Text(
                         'No matching units found.',
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           color: colorsList.textHintColor,
                           fontSize: 14,
+                          fontWeight: FontWeight.normal,
                         ),
                       ),
                     );
@@ -589,10 +624,11 @@ class AddItemScreen extends StatelessWidget {
                         title: Text(
                           unitLabel,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: 15,
                             fontWeight: isSelected
-                                ? FontWeight.w700
-                                : FontWeight.w500,
+                                ? FontWeight.w500
+                                : FontWeight.normal,
                             color: isSelected
                                 ? colorsList.colorButton
                                 : colorsList.textColor,
@@ -696,7 +732,9 @@ class AddItemScreen extends StatelessWidget {
             child: Text(
               'Prices are entered as net amounts. VAT and discount are stored separately.',
               style: TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: 12,
+                fontWeight: FontWeight.normal,
                 color: colorsList.textHintColor,
               ),
             ),
@@ -715,7 +753,7 @@ class AddItemScreen extends StatelessWidget {
       return Align(
         alignment: Alignment.bottomCenter,
         child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: rs.contentMaxWidth),
+          constraints: const BoxConstraints(maxWidth: double.infinity),
           child: Container(
             padding: EdgeInsets.fromLTRB(rs.s(18), rs.s(12), rs.s(18), rs.s(16)),
             decoration: BoxDecoration(
@@ -740,7 +778,14 @@ class AddItemScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(rs.s(12)),
                         ),
                       ),
-                      child: const Text('Previous'),
+                      child: const Text(
+                        'Previous',
+                        style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                     ),
                   ),
                   SizedBox(width: rs.s(12)),

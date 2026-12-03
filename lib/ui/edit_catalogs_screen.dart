@@ -1,5 +1,6 @@
 import 'package:docelix_mobileapp/components/app_textfield.dart';
 import 'package:docelix_mobileapp/controllers/edit_catalogs_controller.dart';
+import 'package:docelix_mobileapp/core/responsive/responsive.dart';
 import 'package:docelix_mobileapp/utils/colors_list.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -14,74 +15,123 @@ class EditCatalogsScreen extends StatefulWidget {
 class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
   final EditCatalogsController controller = Get.put(EditCatalogsController());
 
+  static const Color _navyText = Color(0xFF0A2342);
+
   @override
   Widget build(BuildContext context) {
+    final rs = context.rs;
+
     return Scaffold(
       backgroundColor: colorsList.backgroundColor,
+
+      // ============================================================
+      // APP BAR (POLISHED DESIGN WITH CIRCULAR BACK BUTTON)
+      // ============================================================
       appBar: AppBar(
+        backgroundColor: const Color(0xFFF8FAFC),
         elevation: 0,
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
-        leading: IconButton(
-          onPressed: Get.back,
-          icon: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            size: 19,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+        leading: Container(
+          margin: const EdgeInsets.all(8),
+          decoration: const BoxDecoration(
+            color: Color(0xFFEFF6FF),
+            shape: BoxShape.circle,
+          ),
+          child: IconButton(
+            onPressed: Get.back,
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              size: 18,
+              color: _navyText,
+            ),
           ),
         ),
-        title: const Text(
+        title: Text(
           'Edit Item',
           style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.normal,
-            color: colorsList.textColor,
+            fontFamily: 'Roboto',
+            color: _navyText,
+            fontSize: rs.sp(18),
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
-      body: Obx(() {
-        final currentStep = controller.currentStep.value;
 
-        return Stepper(
-          type: StepperType.horizontal,
-          currentStep: currentStep,
-          onStepTapped: (step) {
-            if (controller.validateStep(currentStep)) {
-              controller.currentStep.value = step;
-            }
-          },
-          onStepContinue: () {
-            if (controller.currentStep.value < 2) {
-              controller.nextStep();
-            } else {
-              controller.saveItem();
-            }
-          },
-          onStepCancel: controller.previousStep,
-          elevation: 0,
-          margin: EdgeInsets.zero,
-          controlsBuilder: _buildControls,
-          steps: [
-            Step(
-              title: const Text('Basic', style: TextStyle(fontSize: 11)),
-              isActive: currentStep >= 0,
-              state: currentStep > 0 ? StepState.complete : StepState.indexed,
-              content: _basicInfoStep(),
-            ),
-            Step(
-              title: const Text('Unit & Qty', style: TextStyle(fontSize: 11)),
-              isActive: currentStep >= 1,
-              state: currentStep > 1 ? StepState.complete : StepState.indexed,
-              content: _unitQuantityStep(),
-            ),
-            Step(
-              title: const Text('Pricing', style: TextStyle(fontSize: 11)),
-              isActive: currentStep >= 2,
-              state: StepState.indexed,
-              content: _pricingStep(),
-            ),
-          ],
-        );
-      }),
+      // ============================================================
+      // BODY (RESPONSIVE FULL WIDTH)
+      // ============================================================
+      body: SafeArea(
+        child: ResponsivePage(
+          maxWidth: rs.isPhone ? null : double.infinity,
+          padding: EdgeInsets.zero,
+          child: Obx(() {
+            final currentStep = controller.currentStep.value;
+
+            return Stepper(
+              type: StepperType.horizontal,
+              currentStep: currentStep,
+              onStepTapped: (step) {
+                if (controller.validateStep(currentStep)) {
+                  controller.currentStep.value = step;
+                }
+              },
+              onStepContinue: () {
+                if (controller.currentStep.value < 2) {
+                  controller.nextStep();
+                } else {
+                  controller.saveItem();
+                }
+              },
+              onStepCancel: controller.previousStep,
+              elevation: 0,
+              margin: EdgeInsets.zero,
+              controlsBuilder: _buildControls,
+              steps: [
+                Step(
+                  title: const Text(
+                    'Basic',
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 11,
+                      fontWeight: FontWeight.normal,
+                    ),
+                  ),
+                  isActive: currentStep >= 0,
+                  state: currentStep > 0 ? StepState.complete : StepState.indexed,
+                  content: _basicInfoStep(),
+                ),
+                Step(
+                  title: const Text(
+                    'Unit & Qty',
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 11,
+                      fontWeight: FontWeight.normal,
+                    ),
+                  ),
+                  isActive: currentStep >= 1,
+                  state: currentStep > 1 ? StepState.complete : StepState.indexed,
+                  content: _unitQuantityStep(),
+                ),
+                Step(
+                  title: const Text(
+                    'Pricing',
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 11,
+                      fontWeight: FontWeight.normal,
+                    ),
+                  ),
+                  isActive: currentStep >= 2,
+                  state: StepState.indexed,
+                  content: _pricingStep(),
+                ),
+              ],
+            );
+          }),
+        ),
+      ),
     );
   }
 
@@ -90,7 +140,7 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
     final isLastStep = controller.currentStep.value == 2;
 
     return Padding(
-      padding: const EdgeInsets.only(top: 24, bottom: 8),
+      padding: const EdgeInsets.only(top: 24, bottom: 16),
       child: Row(
         children: [
           if (!isFirstStep) ...[
@@ -98,7 +148,7 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
               child: OutlinedButton(
                 onPressed: details.onStepCancel,
                 style: OutlinedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(50),
+                  minimumSize: const Size.fromHeight(48),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
@@ -107,6 +157,7 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
                 child: const Text(
                   'Back',
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                   ),
@@ -122,7 +173,7 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
               return ElevatedButton(
                 onPressed: isLoading ? null : details.onStepContinue,
                 style: ElevatedButton.styleFrom(
-                  minimumSize: const Size.fromHeight(50),
+                  minimumSize: const Size.fromHeight(48),
                   backgroundColor: colorsList.colorButton,
                   foregroundColor: Colors.white,
                   disabledBackgroundColor: Colors.grey.shade400,
@@ -132,20 +183,21 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
                 ),
                 child: isLoading
                     ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: Colors.white,
-                  ),
-                )
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
                     : Text(
-                  isLastStep ? 'Save Changes' : 'Next',
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+                        isLastStep ? 'Save Changes' : 'Next',
+                        style: const TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
               );
             }),
           ),
@@ -177,7 +229,7 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
         ),
         const SizedBox(height: 12),
         Obx(
-              () => AppTextField(
+          () => AppTextField(
             isDropdown: true,
             hintText: 'Item type',
             prefixIcon: Icons.category_outlined,
@@ -246,7 +298,9 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
                     child: Text(
                       selectedUnitLabel,
                       style: const TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 14,
+                        fontWeight: FontWeight.normal,
                         color: colorsList.textColor,
                       ),
                     ),
@@ -273,7 +327,7 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
         const SizedBox(height: 16),
 
         Obx(
-              () => _switchRow(
+          () => _switchRow(
             title: 'Track Stock Quantity',
             value: controller.trackStock.value,
             onChanged: controller.toggleStock,
@@ -293,7 +347,7 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
                 hintText: 'Current stock quantity',
                 prefixIcon: Icons.inventory_outlined,
                 keyboardType:
-                const TextInputType.numberWithOptions(decimal: true),
+                    const TextInputType.numberWithOptions(decimal: true),
               ),
               const SizedBox(height: 12),
               AppTextField(
@@ -301,7 +355,7 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
                 hintText: 'Minimum stock alert level',
                 prefixIcon: Icons.warning_amber_rounded,
                 keyboardType:
-                const TextInputType.numberWithOptions(decimal: true),
+                    const TextInputType.numberWithOptions(decimal: true),
               ),
             ],
           );
@@ -366,8 +420,9 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
     return Text(
       title,
       style: const TextStyle(
+        fontFamily: 'Roboto',
         fontSize: 18,
-        fontWeight: FontWeight.normal,
+        fontWeight: FontWeight.w500,
         color: colorsList.textColor,
       ),
     );
@@ -391,7 +446,9 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
             child: Text(
               title,
               style: const TextStyle(
+                fontFamily: 'Roboto',
                 fontSize: 14,
+                fontWeight: FontWeight.normal,
                 color: colorsList.textColor,
               ),
             ),
@@ -437,8 +494,9 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
                   child: Text(
                     'Select Unit',
                     style: TextStyle(
+                      fontFamily: 'Roboto',
                       fontSize: 18,
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w500,
                       color: colorsList.textColor,
                     ),
                   ),
@@ -471,8 +529,10 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
                     child: Text(
                       'No matching units found.',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         color: colorsList.textHintColor,
                         fontSize: 14,
+                        fontWeight: FontWeight.normal,
                       ),
                     ),
                   );
@@ -498,9 +558,10 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
                       title: Text(
                         unitLabel,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: 15,
                           fontWeight:
-                          isSelected ? FontWeight.w700 : FontWeight.w500,
+                              isSelected ? FontWeight.w500 : FontWeight.normal,
                           color: isSelected
                               ? colorsList.primaryColor
                               : colorsList.textColor,
@@ -508,10 +569,10 @@ class _EditCatalogsScreenState extends State<EditCatalogsScreen> {
                       ),
                       trailing: isSelected
                           ? const Icon(
-                        Icons.check_circle_rounded,
-                        color: colorsList.primaryColor,
-                        size: 22,
-                      )
+                              Icons.check_circle_rounded,
+                              color: colorsList.primaryColor,
+                              size: 22,
+                            )
                           : null,
                       onTap: () {
                         controller.selectUnit(unitLabel);
