@@ -172,7 +172,7 @@ class _VehiclesScreenState extends State<VehiclesScreen> {
                                   crossAxisSpacing: rs.s(12),
                                   mainAxisSpacing: rs.s(12),
                                   childAspectRatio: rs.isTablet
-                                      ? (rs.isLandscape ? 1.75 : 1.35)
+                                      ? (rs.isLandscape ? 1.75 : 1.82)
                                       : (rs.isLandscape ? 2.6 : 1.8),
                                 ),
                                 itemCount: controller.filteredVehicles.length,

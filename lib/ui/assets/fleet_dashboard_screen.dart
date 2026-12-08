@@ -5,11 +5,6 @@ import 'package:docelix_mobileapp/utils/colors_list.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-double _designWidth(BuildContext context) {
-  final rs = context.rs;
-  return rs.isPhone ? rs.width : ResponsiveBreakpoints.designWidth * rs.scale;
-}
-
 class FleetDashboardScreen extends StatefulWidget {
   const FleetDashboardScreen({super.key});
 
@@ -19,6 +14,8 @@ class FleetDashboardScreen extends StatefulWidget {
 
 class _FleetDashboardScreenState extends State<FleetDashboardScreen> {
   late final VehiclesController controller;
+
+  static const Color _navyText = Color(0xFF0A2342);
 
   @override
   void initState() {
@@ -31,32 +28,48 @@ class _FleetDashboardScreenState extends State<FleetDashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
+    final rs = context.rs;
 
     return Scaffold(
       backgroundColor: colorsList.backgroundColor,
+
+      // ==========================================================
+      // APP BAR (POLISHED DESIGN WITH CIRCULAR BACK BUTTON)
+      // ==========================================================
       appBar: AppBar(
-        backgroundColor: colorsList.colorWhite,
+        backgroundColor: const Color(0xFFF8FAFC),
         elevation: 0,
-        surfaceTintColor: colorsList.colorWhite,
-        leading: IconButton(
-          onPressed: Get.back,
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: colorsList.iconColor,
-            size: width * 0.045,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+        leading: Container(
+          margin: const EdgeInsets.all(8),
+          decoration: const BoxDecoration(
+            color: Color(0xFFEFF6FF),
+            shape: BoxShape.circle,
+          ),
+          child: IconButton(
+            onPressed: Get.back,
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              size: 18,
+              color: _navyText,
+            ),
           ),
         ),
         title: Text(
           'Fleet Dashboard',
           style: TextStyle(
-            color: colorsList.primaryText,
-            fontSize: width.fontSizeW(0.045),
-            fontWeight: FontWeight.normal,
+            fontFamily: 'Roboto',
+            color: _navyText,
+            fontSize: rs.sp(18),
+            fontWeight: FontWeight.w600,
           ),
         ),
-        centerTitle: false,
       ),
+
+      // ==========================================================
+      // BODY (RESPONSIVE FULL WIDTH)
+      // ==========================================================
       body: Obx(() {
         if (controller.isLoadingDashboard.value &&
             controller.dashboard.value == null) {
@@ -67,27 +80,24 @@ class _FleetDashboardScreenState extends State<FleetDashboardScreen> {
 
         return RefreshIndicator(
           onRefresh: controller.loadDashboard,
-          child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            children: [
-              ResponsivePage(
-                padding: EdgeInsets.fromLTRB(
-                  context.rs.pagePaddingH,
-                  width * 0.04,
-                  context.rs.pagePaddingH,
-                  width * 0.08,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: ResponsivePage(
+            maxWidth: rs.isPhone ? null : double.infinity,
+            padding: EdgeInsets.zero,
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: EdgeInsets.all(rs.pagePaddingH),
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     LayoutBuilder(
                       builder: (context, constraints) {
-                        final columns = context.rs.kpiColumns;
-                        final gap = width * 0.03;
+                        final columns = rs.isPhone ? 2 : 4;
+                        const double gap = 12.0;
                         final itemWidth =
                             (constraints.maxWidth - gap * (columns - 1)) /
                             columns;
-                        final itemHeight = itemWidth / 1.22;
+
                         final cards = <Widget>[
                           _KpiCard(
                             title: 'Total Vehicles',
@@ -122,41 +132,48 @@ class _FleetDashboardScreenState extends State<FleetDashboardScreen> {
                             for (final card in cards)
                               SizedBox(
                                 width: itemWidth,
-                                height: itemHeight,
                                 child: card,
                               ),
                           ],
                         );
                       },
                     ),
-                    SizedBox(height: width * 0.04),
+                    const SizedBox(height: 16),
                     Container(
                       width: double.infinity,
-                      padding: EdgeInsets.all(width * 0.04),
+                      padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: colorsList.borderColor),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.02),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          const Text(
                             'Expense Breakdown',
                             style: TextStyle(
-                              color: colorsList.primaryText,
-                              fontSize: width.fontSizeW(0.038),
-                              fontWeight: FontWeight.normal,
+                              fontFamily: 'Roboto',
+                              color: _navyText,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
-                          SizedBox(height: width * 0.035),
+                          const SizedBox(height: 14),
                           _ExpenseRow(
                             label: 'Fuel Costs',
                             value: controller.formatMoney(data.totalFuelCost),
                           ),
-                          Divider(
-                            height: width * 0.06,
-                            color: colorsList.borderColor,
+                          const Divider(
+                            height: 20,
+                            color: Color(0xFFF1F5F9),
                           ),
                           _ExpenseRow(
                             label: 'Maintenance & Services',
@@ -164,9 +181,9 @@ class _FleetDashboardScreenState extends State<FleetDashboardScreen> {
                               data.totalServiceCost,
                             ),
                           ),
-                          Divider(
-                            height: width * 0.06,
-                            color: colorsList.borderColor,
+                          const Divider(
+                            height: 20,
+                            color: Color(0xFFF1F5F9),
                           ),
                           _ExpenseRow(
                             label: 'Insurance Policies',
@@ -179,8 +196,8 @@ class _FleetDashboardScreenState extends State<FleetDashboardScreen> {
                     ),
                   ],
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       }),
@@ -205,29 +222,39 @@ class _KpiCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Container(
-      padding: EdgeInsets.all(width * 0.03),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colorsList.borderColor),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Container(
-            width: width * 0.09,
-            height: width * 0.09,
-            decoration: BoxDecoration(
-              color: iconColor.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: iconColor, size: width * 0.045),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: iconColor.withValues(alpha: 0.12),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, color: iconColor, size: 18),
+              ),
+            ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 10),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -235,21 +262,23 @@ class _KpiCard extends StatelessWidget {
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: colorsList.secondaryText,
-                  fontSize: width.fontSizeW(0.027),
-                  fontWeight: FontWeight.normal,
+                style: const TextStyle(
+                  fontFamily: 'Roboto',
+                  color: Color(0xFF64748B),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: 4),
               Text(
                 value,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: colorsList.primaryText,
-                  fontSize: width.fontSizeW(0.040),
-                  fontWeight: FontWeight.normal,
+                style: const TextStyle(
+                  fontFamily: 'Roboto',
+                  color: Color(0xFF0A2342),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
               if (subtitle != null) ...[
@@ -258,9 +287,10 @@ class _KpiCard extends StatelessWidget {
                   subtitle!,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: colorsList.mutedTextColor,
-                    fontSize: width.fontSizeW(0.024),
+                  style: const TextStyle(
+                    fontFamily: 'Roboto',
+                    color: Color(0xFF94A3B8),
+                    fontSize: 12,
                     fontWeight: FontWeight.normal,
                   ),
                 ),
@@ -281,26 +311,26 @@ class _ExpenseRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Row(
       children: [
         Expanded(
           child: Text(
             label,
-            style: TextStyle(
-              color: colorsList.secondaryText,
-              fontSize: width.fontSizeW(0.032),
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              color: Color(0xFF64748B),
+              fontSize: 12,
               fontWeight: FontWeight.normal,
             ),
           ),
         ),
         Text(
           value,
-          style: TextStyle(
-            color: colorsList.primaryText,
-            fontSize: width.fontSizeW(0.033),
-            fontWeight: FontWeight.normal,
+          style: const TextStyle(
+            fontFamily: 'Roboto',
+            color: Color(0xFF0A2342),
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
           ),
         ),
       ],
