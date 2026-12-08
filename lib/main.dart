@@ -19,7 +19,7 @@ import 'package:docelix_mobileapp/ui/assets/vehicles_screen.dart';
 import 'package:docelix_mobileapp/ui/inventory_ui/catalogs_details_screen.dart';
 import 'package:docelix_mobileapp/ui/create_adjust_stock_screen.dart';
 import 'package:docelix_mobileapp/ui/inventory_ui/edit_catalogs_screen.dart';
-import 'package:docelix_mobileapp/ui/accounts_payable_details_screen.dart';
+import 'package:docelix_mobileapp/ui/dashboard_ui/accounts_payable_details_screen.dart';
 import 'package:docelix_mobileapp/ui/inventory_ui/catalogs_screen.dart';
 import 'package:docelix_mobileapp/ui/create_purchase_invoice_manual_screen.dart';
 import 'package:docelix_mobileapp/ui/review_purchase_invoice_screen.dart';
