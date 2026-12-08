@@ -11,6 +11,8 @@ class AddCustomerScreen extends StatelessWidget {
 
   final AddClientController controller = Get.put(AddClientController());
 
+  static const Color _navyText = Color(0xFF0A2342);
+
   Widget _fieldBlock({
     required BuildContext context,
     required String label,
@@ -58,31 +60,48 @@ class AddCustomerScreen extends StatelessWidget {
     final rs = context.rs;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: colorsList.backgroundColor,
+
+      // ============================================================
+      // APP BAR (POLISHED DESIGN WITH CIRCULAR BACK BUTTON)
+      // ============================================================
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFFF8FAFC),
         elevation: 0,
-        surfaceTintColor: Colors.white,
-        leading: IconButton(
-          onPressed: Get.back,
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: colorsList.colorBackArrow,
-            size: rs.s(20),
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+        leading: Container(
+          margin: const EdgeInsets.all(8),
+          decoration: const BoxDecoration(
+            color: Color(0xFFEFF6FF),
+            shape: BoxShape.circle,
+          ),
+          child: IconButton(
+            onPressed: Get.back,
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              size: 18,
+              color: _navyText,
+            ),
           ),
         ),
         title: Text(
           'Add Customer',
           style: TextStyle(
-            color: colorsList.textColor,
-            fontSize: rs.sp(20),
-            fontWeight: FontWeight.w700,
+            fontFamily: 'Roboto',
+            color: _navyText,
+            fontSize: rs.sp(18),
+            fontWeight: FontWeight.w600,
           ),
         ),
-        centerTitle: false,
       ),
+
+      // ============================================================
+      // BODY (RESPONSIVE FULL WIDTH)
+      // ============================================================
       body: SafeArea(
         child: ResponsivePage(
+          maxWidth: rs.isPhone ? null : double.infinity,
           padding: EdgeInsets.symmetric(
             horizontal: rs.isPhone ? rs.wp(0.07) : rs.s(24),
             vertical: rs.s(15),
@@ -94,11 +113,13 @@ class AddCustomerScreen extends StatelessWidget {
                 Text(
                   'Create a new customer and manage their information.',
                   style: TextStyle(
-                    fontSize: rs.sp(16),
+                    fontFamily: 'Roboto',
+                    fontSize: rs.sp(14),
+                    fontWeight: FontWeight.normal,
                     color: colorsList.textHintColor,
                   ),
                 ),
-                SizedBox(height: rs.s(30)),
+                SizedBox(height: rs.s(24)),
                 _sectionTitle(
                   context,
                   icon: Icons.business_outlined,
@@ -126,7 +147,7 @@ class AddCustomerScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: rs.s(30)),
+                SizedBox(height: rs.s(28)),
                 _sectionTitle(
                   context,
                   icon: Icons.receipt_long_outlined,
@@ -159,7 +180,7 @@ class AddCustomerScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: rs.s(30)),
+                SizedBox(height: rs.s(28)),
                 _sectionTitle(
                   context,
                   icon: Icons.account_balance_outlined,
@@ -187,7 +208,7 @@ class AddCustomerScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: rs.s(30)),
+                SizedBox(height: rs.s(28)),
                 _sectionTitle(
                   context,
                   icon: Icons.contact_mail_outlined,
@@ -217,7 +238,7 @@ class AddCustomerScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: rs.s(30)),
+                SizedBox(height: rs.s(28)),
                 _sectionTitle(
                   context,
                   icon: Icons.location_on_outlined,
@@ -286,7 +307,7 @@ class AddCustomerScreen extends StatelessWidget {
                   () => AppButton(
                     text: 'Save Customer',
                     icon: Icons.person_add_alt_1_rounded,
-                    height: rs.s(52),
+                    height: rs.s(50),
                     backgroundColor: colorsList.colorButton,
                     foregroundColor: Colors.white,
                     isLoading: controller.isLoading.value,
@@ -312,14 +333,17 @@ class AddCustomerScreen extends StatelessWidget {
         Icon(
           icon,
           color: colorsList.iconColor,
-          size: context.s(22),
+          size: context.s(20),
         ),
-        SizedBox(width: context.s(10)),
+        SizedBox(width: context.s(8)),
         Text(
           title,
           style: TextStyle(
-            color: colorsList.textColor,
-            fontSize: context.sp(16),
+            fontFamily: 'Roboto',
+            color: _navyText,
+            fontSize: context.sp(14),
+            fontWeight: FontWeight.w500,
+            letterSpacing: 0.5,
           ),
         ),
       ],
@@ -330,8 +354,10 @@ class AddCustomerScreen extends StatelessWidget {
     return Text(
       text,
       style: TextStyle(
-        color: colorsList.textColor,
-        fontSize: context.sp(14),
+        fontFamily: 'Roboto',
+        color: const Color(0xFF475569),
+        fontSize: context.sp(13),
+        fontWeight: FontWeight.w500,
       ),
     );
   }

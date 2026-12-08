@@ -92,7 +92,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
                               fontFamily: 'Roboto',
                               color: _navyText,
                               fontSize: rs.sp(22),
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                           SizedBox(height: rs.s(2)),
@@ -125,7 +125,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
                             fontFamily: 'Roboto',
                             color: const Color(0xFF2563EB),
                             fontSize: rs.sp(11),
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ),
@@ -326,7 +326,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
           style: TextStyle(
             fontFamily: 'Roboto',
             fontSize: rs.sp(15),
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w500,
           ),
         ),
       ),
@@ -358,7 +358,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
                         style: const TextStyle(
                           fontFamily: 'Roboto',
                           fontSize: 16,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           color: _navyText,
                         ),
                       ),
@@ -486,7 +486,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
                         style: TextStyle(
                           fontFamily: 'Roboto',
                           fontSize: isTab ? 15 : 16,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                           color: const Color(0xFF2563EB),
                         ),
                       ),
@@ -503,7 +503,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
                             style: TextStyle(
                               fontFamily: 'Roboto',
                               fontSize: isTab ? 15 : rs.sp(16),
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               color: _navyText,
                             ),
                           ),
