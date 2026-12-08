@@ -45,13 +45,13 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen>
     final initial = arg is VehicleModel
         ? arg
         : const VehicleModel(
-            id: 0,
-            companyId: 0,
-            name: 'Vehicle',
-            vehicleType: 'car',
-            status: 'active',
-            currentKm: 0,
-          );
+      id: 0,
+      companyId: 0,
+      name: 'Vehicle',
+      vehicleType: 'car',
+      status: 'active',
+      currentKm: 0,
+    );
 
     _tag = 'vehicle_${initial.id}';
     controller = Get.put(
@@ -88,7 +88,7 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen>
           ),
         ),
         title: Obx(
-          () => Column(
+              () => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
@@ -117,24 +117,24 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen>
         centerTitle: false,
         actions: [
           Obx(
-            () => controller.isLoading.value
+                () => controller.isLoading.value
                 ? Padding(
-                    padding: EdgeInsets.only(right: width * 0.04),
-                    child: SizedBox(
-                      width: width * 0.05,
-                      height: width * 0.05,
-                      child: const CircularProgressIndicator(strokeWidth: 2),
-                    ),
-                  )
+              padding: EdgeInsets.only(right: width * 0.04),
+              child: SizedBox(
+                width: width * 0.05,
+                height: width * 0.05,
+                child: const CircularProgressIndicator(strokeWidth: 2),
+              ),
+            )
                 : IconButton(
-                    tooltip: 'Refresh',
-                    onPressed: controller.refreshAll,
-                    icon: Icon(
-                      Icons.refresh_rounded,
-                      color: colorsList.iconColor,
-                      size: width * 0.055,
-                    ),
-                  ),
+              tooltip: 'Refresh',
+              onPressed: controller.refreshAll,
+              icon: Icon(
+                Icons.refresh_rounded,
+                color: colorsList.iconColor,
+                size: width * 0.055,
+              ),
+            ),
           ),
         ],
       ),
@@ -438,9 +438,9 @@ class _DriversTab extends StatelessWidget {
   }
 
   Future<void> _confirmDelete(
-    BuildContext context,
-    VehicleDriverAssignment assignment,
-  ) async
+      BuildContext context,
+      VehicleDriverAssignment assignment,
+      ) async
   {
     final name = assignment.driverName?.trim().isNotEmpty == true
         ? assignment.driverName!
@@ -730,7 +730,7 @@ class _AssignDriverSheetState extends State<_AssignDriverSheet> {
     final width = _designWidth(context);
     final bottomInset =
         MediaQuery.of(context).viewInsets.bottom +
-        MediaQuery.of(context).padding.bottom;
+            MediaQuery.of(context).padding.bottom;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -804,124 +804,124 @@ class _AssignDriverSheetState extends State<_AssignDriverSheet> {
                 ),
                 child: _createNew
                     ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text.rich(
-                            TextSpan(
-                              text: 'Driver Name',
-                              style: TextStyle(
-                                color: colorsList.secondaryText,
-                                fontSize: width.fontSizeW(0.03),
-                                fontWeight: FontWeight.normal,
-                              ),
-                              children: const [
-                                TextSpan(
-                                  text: '*',
-                                  style: TextStyle(color: Color(0xFFDC2626)),
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(height: width * 0.02),
-                          TextFormField(
-                            controller: _nameController,
-                            textCapitalization: TextCapitalization.words,
-                            decoration: InputDecoration(
-                              hintText: 'e.g. John Doe',
-                              hintStyle: TextStyle(
-                                color: colorsList.mutedTextColor,
-                              ),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(10),
-                                borderSide: BorderSide(
-                                  color: colorsList.borderColor,
-                                ),
-                              ),
-                              contentPadding: EdgeInsets.symmetric(
-                                horizontal: width * 0.035,
-                                vertical: width * 0.03,
-                              ),
-                            ),
-                            validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
-                                return 'Driver name is required';
-                              }
-                              return null;
-                            },
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text.rich(
+                      TextSpan(
+                        text: 'Driver Name',
+                        style: TextStyle(
+                          color: colorsList.secondaryText,
+                          fontSize: width.fontSizeW(0.03),
+                          fontWeight: FontWeight.normal,
+                        ),
+                        children: const [
+                          TextSpan(
+                            text: '*',
+                            style: TextStyle(color: Color(0xFFDC2626)),
                           ),
                         ],
-                      )
-                    : Obx(() {
-                        final assignedIds = widget
-                            .controller
-                            .vehicle
-                            .value
-                            .vehicleDriverAssignments
-                            .map((a) => a.driverId)
-                            .whereType<int>()
-                            .toSet();
-                        final companyDrivers = widget.controller.drivers;
-
-                        if (widget.controller.isLoadingDrivers.value &&
-                            companyDrivers.isEmpty) {
-                          return const Padding(
-                            padding: EdgeInsets.all(24),
-                            child: Center(child: CircularProgressIndicator()),
-                          );
-                        }
-
-                        if (companyDrivers.isEmpty) {
-                          return Text(
-                            'No drivers in the company yet. Create a new one.',
-                            style: TextStyle(
-                              color: colorsList.secondaryText,
-                              fontSize: width.fontSizeW(0.032),
-                            ),
-                          );
-                        }
-
-                        return DropdownButtonFormField<int>(
-                          initialValue:
-                              companyDrivers.any(
-                                (d) => d.id == _selectedDriverId,
-                              )
-                              ? _selectedDriverId
-                              : null,
-                          decoration: InputDecoration(
-                            labelText: 'Driver',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(10),
-                              borderSide: BorderSide(
-                                color: colorsList.borderColor,
-                              ),
-                            ),
+                      ),
+                    ),
+                    SizedBox(height: width * 0.02),
+                    TextFormField(
+                      controller: _nameController,
+                      textCapitalization: TextCapitalization.words,
+                      decoration: InputDecoration(
+                        hintText: 'e.g. John Doe',
+                        hintStyle: TextStyle(
+                          color: colorsList.mutedTextColor,
+                        ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: BorderSide(
+                            color: colorsList.borderColor,
                           ),
-                          items: companyDrivers.map((d) {
-                            final alreadyOnVehicle = assignedIds.contains(d.id);
-                            return DropdownMenuItem<int>(
-                              value: d.id,
-                              enabled: !alreadyOnVehicle,
-                              child: Text(
-                                alreadyOnVehicle
-                                    ? '${d.name} (already assigned)'
-                                    : d.name,
-                              ),
-                            );
-                          }).toList(),
-                          onChanged: (value) {
-                            if (value != null && assignedIds.contains(value)) {
-                              return;
-                            }
-                            setState(() => _selectedDriverId = value);
-                          },
-                        );
-                      }),
+                        ),
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: width * 0.035,
+                          vertical: width * 0.03,
+                        ),
+                      ),
+                      validator: (value) {
+                        if (value == null || value.trim().isEmpty) {
+                          return 'Driver name is required';
+                        }
+                        return null;
+                      },
+                    ),
+                  ],
+                )
+                    : Obx(() {
+                  final assignedIds = widget
+                      .controller
+                      .vehicle
+                      .value
+                      .vehicleDriverAssignments
+                      .map((a) => a.driverId)
+                      .whereType<int>()
+                      .toSet();
+                  final companyDrivers = widget.controller.drivers;
+
+                  if (widget.controller.isLoadingDrivers.value &&
+                      companyDrivers.isEmpty) {
+                    return const Padding(
+                      padding: EdgeInsets.all(24),
+                      child: Center(child: CircularProgressIndicator()),
+                    );
+                  }
+
+                  if (companyDrivers.isEmpty) {
+                    return Text(
+                      'No drivers in the company yet. Create a new one.',
+                      style: TextStyle(
+                        color: colorsList.secondaryText,
+                        fontSize: width.fontSizeW(0.032),
+                      ),
+                    );
+                  }
+
+                  return DropdownButtonFormField<int>(
+                    initialValue:
+                    companyDrivers.any(
+                          (d) => d.id == _selectedDriverId,
+                    )
+                        ? _selectedDriverId
+                        : null,
+                    decoration: InputDecoration(
+                      labelText: 'Driver',
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide(
+                          color: colorsList.borderColor,
+                        ),
+                      ),
+                    ),
+                    items: companyDrivers.map((d) {
+                      final alreadyOnVehicle = assignedIds.contains(d.id);
+                      return DropdownMenuItem<int>(
+                        value: d.id,
+                        enabled: !alreadyOnVehicle,
+                        child: Text(
+                          alreadyOnVehicle
+                              ? '${d.name} (already assigned)'
+                              : d.name,
+                        ),
+                      );
+                    }).toList(),
+                    onChanged: (value) {
+                      if (value != null && assignedIds.contains(value)) {
+                        return;
+                      }
+                      setState(() => _selectedDriverId = value);
+                    },
+                  );
+                }),
               ),
               SizedBox(height: width * 0.025),
               SwitchListTile.adaptive(
@@ -970,18 +970,18 @@ class _AssignDriverSheetState extends State<_AssignDriverSheet> {
                       ),
                       child: _isSubmitting
                           ? SizedBox(
-                              width: width * 0.05,
-                              height: width * 0.05,
-                              child: const CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
+                        width: width * 0.05,
+                        height: width * 0.05,
+                        child: const CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
                           : const Text(
-                              'Assign Driver',
-                              style: TextStyle(
-                                  fontWeight: FontWeight.normal),
-                            ),
+                        'Assign Driver',
+                        style: TextStyle(
+                            fontWeight: FontWeight.normal),
+                      ),
                     ),
                   ),
                 ],
@@ -1282,11 +1282,11 @@ class _TripsTab extends StatelessWidget {
       final trips = controller.trips;
       final totalDistance = trips.fold<double>(
         0,
-        (sum, trip) => sum + (trip.distanceKm ?? 0),
+            (sum, trip) => sum + (trip.distanceKm ?? 0),
       );
       final totalDuration = trips.fold<int>(
         0,
-        (sum, trip) => sum + (trip.durationMinutes ?? 0),
+            (sum, trip) => sum + (trip.durationMinutes ?? 0),
       );
 
       return RefreshIndicator(
@@ -1710,9 +1710,9 @@ class _AddTripSheetState extends State<_AddTripSheet> {
 
     if (widget.controller.tripPurposeController.text.trim().isEmpty) {
       widget.controller.tripPurposeController.text =
-          widget.controller.tripType.value == 'Private'
-              ? 'Private Trip'
-              : 'Business Trip';
+      widget.controller.tripType.value == 'Private'
+          ? 'Private Trip'
+          : 'Business Trip';
     }
 
     if (!(_formKey.currentState?.validate() ?? false)) {
@@ -1756,7 +1756,7 @@ class _AddTripSheetState extends State<_AddTripSheet> {
     final width = _designWidth(context);
     final bottomInset =
         MediaQuery.of(context).viewInsets.bottom +
-        MediaQuery.of(context).padding.bottom;
+            MediaQuery.of(context).padding.bottom;
 
     final String vehicleLabel =
         '${widget.controller.vehicle.value.name} · ${widget.controller.vehicle.value.plateNumber ?? 'No Plate'}';
@@ -2060,7 +2060,7 @@ class _AddTripSheetState extends State<_AddTripSheet> {
                     _FieldLabel(text: 'Trip type'),
                     const SizedBox(height: 6),
                     Obx(
-                      () => Container(
+                          () => Container(
                         padding: const EdgeInsets.all(4),
                         decoration: BoxDecoration(
                           color: const Color(0xFFF1F5F9),
@@ -2080,12 +2080,12 @@ class _AddTripSheetState extends State<_AddTripSheet> {
                                     borderRadius: BorderRadius.circular(8),
                                     boxShadow: widget.controller.tripType.value == 'Business'
                                         ? [
-                                            BoxShadow(
-                                              color: Colors.black.withValues(alpha: 0.04),
-                                              blurRadius: 4,
-                                              offset: const Offset(0, 2),
-                                            ),
-                                          ]
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.04),
+                                        blurRadius: 4,
+                                        offset: const Offset(0, 2),
+                                      ),
+                                    ]
                                         : null,
                                   ),
                                   child: Row(
@@ -2125,12 +2125,12 @@ class _AddTripSheetState extends State<_AddTripSheet> {
                                     borderRadius: BorderRadius.circular(8),
                                     boxShadow: widget.controller.tripType.value == 'Private'
                                         ? [
-                                            BoxShadow(
-                                              color: Colors.black.withValues(alpha: 0.04),
-                                              blurRadius: 4,
-                                              offset: const Offset(0, 2),
-                                            ),
-                                          ]
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.04),
+                                        blurRadius: 4,
+                                        offset: const Offset(0, 2),
+                                      ),
+                                    ]
                                         : null,
                                   ),
                                   child: Row(
@@ -2864,17 +2864,17 @@ class _AddTripSheetState extends State<_AddTripSheet> {
                       ),
                       child: _isSubmitting
                           ? SizedBox(
-                              width: width * 0.05,
-                              height: width * 0.05,
-                              child: const CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
+                        width: width * 0.05,
+                        height: width * 0.05,
+                        child: const CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
                           : const Text(
-                              'Save Trip',
-                              style: TextStyle(fontWeight: FontWeight.normal),
-                            ),
+                        'Save Trip',
+                        style: TextStyle(fontWeight: FontWeight.normal),
+                      ),
                     ),
                   ),
                 ],
@@ -3036,9 +3036,9 @@ class _FuelTab extends StatelessWidget {
   }
 
   Future<void> _confirmDeleteFuelLog(
-    BuildContext context,
-    VehicleFuelLog log,
-  ) async {
+      BuildContext context,
+      VehicleFuelLog log,
+      ) async {
     final bool? confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => ResponsiveDialogBody(
@@ -3342,7 +3342,7 @@ class _LogFuelSheetState extends State<_LogFuelSheet> {
     final width = _designWidth(context);
     final bottomInset =
         MediaQuery.of(context).viewInsets.bottom +
-        MediaQuery.of(context).padding.bottom;
+            MediaQuery.of(context).padding.bottom;
     final dateLabel =
         '${_date.day.toString().padLeft(2, '0')}/${_date.month.toString().padLeft(2, '0')}/${_date.year}';
     final currency = widget.controller.currencySymbol.trim();
@@ -3430,13 +3430,13 @@ class _LogFuelSheetState extends State<_LogFuelSheet> {
                             : _pickReceiptSource,
                         icon: uploading
                             ? SizedBox(
-                                width: width * 0.04,
-                                height: width * 0.04,
-                                child: const CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: Colors.white,
-                                ),
-                              )
+                          width: width * 0.04,
+                          height: width * 0.04,
+                          child: const CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
                             : const Icon(Icons.photo_camera_outlined),
                         label: Text(
                           uploading
@@ -3574,8 +3574,8 @@ class _LogFuelSheetState extends State<_LogFuelSheet> {
                   Expanded(
                     child: OutlinedButton(
                       onPressed:
-                          _isSubmitting ||
-                              widget.controller.isUploadingFuelReceipt.value
+                      _isSubmitting ||
+                          widget.controller.isUploadingFuelReceipt.value
                           ? null
                           : () => _close(),
                       style: OutlinedButton.styleFrom(
@@ -3593,8 +3593,8 @@ class _LogFuelSheetState extends State<_LogFuelSheet> {
                   Expanded(
                     child: ElevatedButton(
                       onPressed:
-                          _isSubmitting ||
-                              widget.controller.isUploadingFuelReceipt.value
+                      _isSubmitting ||
+                          widget.controller.isUploadingFuelReceipt.value
                           ? null
                           : _saveManual,
                       style: ElevatedButton.styleFrom(
@@ -3608,18 +3608,18 @@ class _LogFuelSheetState extends State<_LogFuelSheet> {
                       ),
                       child: _isSubmitting
                           ? SizedBox(
-                              width: width * 0.05,
-                              height: width * 0.05,
-                              child: const CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
+                        width: width * 0.05,
+                        height: width * 0.05,
+                        child: const CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
                           : const Text(
-                              'Save Manually',
-                              style: TextStyle(
-                                  fontWeight: FontWeight.normal),
-                            ),
+                        'Save Manually',
+                        style: TextStyle(
+                            fontWeight: FontWeight.normal),
+                      ),
                     ),
                   ),
                 ],
@@ -3670,9 +3670,9 @@ class _ServicesTab extends StatelessWidget {
   }
 
   Future<void> _confirmDeleteService(
-    BuildContext context,
-    VehicleServiceLog service,
-  ) async {
+      BuildContext context,
+      VehicleServiceLog service,
+      ) async {
     final bool? confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => ResponsiveDialogBody(
@@ -3908,7 +3908,7 @@ class _LogServiceSheetState extends State<_LogServiceSheet> {
     final width = _designWidth(context);
     final bottomInset =
         MediaQuery.of(context).viewInsets.bottom +
-        MediaQuery.of(context).padding.bottom;
+            MediaQuery.of(context).padding.bottom;
     final dateLabel =
         '${_date.day.toString().padLeft(2, '0')}/${_date.month.toString().padLeft(2, '0')}/${_date.year}';
     final currency = widget.controller.currencySymbol.trim();
@@ -4076,18 +4076,18 @@ class _LogServiceSheetState extends State<_LogServiceSheet> {
                       ),
                       child: _isSubmitting
                           ? SizedBox(
-                              width: width * 0.05,
-                              height: width * 0.05,
-                              child: const CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
+                        width: width * 0.05,
+                        height: width * 0.05,
+                        child: const CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Colors.white,
+                        ),
+                      )
                           : const Text(
-                              'Save',
-                              style: TextStyle(
-                                  fontWeight: FontWeight.normal),
-                            ),
+                        'Save',
+                        style: TextStyle(
+                            fontWeight: FontWeight.normal),
+                      ),
                     ),
                   ),
                 ],
@@ -4138,9 +4138,9 @@ class _InsuranceTab extends StatelessWidget {
   }
 
   Future<void> _confirmDeleteInsurance(
-    BuildContext context,
-    VehicleInsurance policy,
-  ) async {
+      BuildContext context,
+      VehicleInsurance policy,
+      ) async {
     final bool? confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => ResponsiveDialogBody(
@@ -4383,7 +4383,7 @@ class _LogInsuranceSheetState extends State<_LogInsuranceSheet> {
     final width = _designWidth(context);
     final bottomInset =
         MediaQuery.of(context).viewInsets.bottom +
-        MediaQuery.of(context).padding.bottom;
+            MediaQuery.of(context).padding.bottom;
     final currency = widget.controller.currencySymbol.trim();
 
     return Padding(
@@ -4440,7 +4440,7 @@ class _LogInsuranceSheetState extends State<_LogInsuranceSheet> {
                       textCapitalization: TextCapitalization.words,
                       decoration: _sheetInputDecoration(width),
                       validator: (v) =>
-                          (v == null || v.trim().isEmpty) ? 'Required' : null,
+                      (v == null || v.trim().isEmpty) ? 'Required' : null,
                     ),
                     SizedBox(height: width * 0.03),
                     _FieldLabel(text: 'Policy Number'),
@@ -4528,9 +4528,9 @@ class _DocumentsTab extends StatelessWidget {
   }
 
   Future<void> _confirmDeleteDocument(
-    BuildContext context,
-    VehicleDocument doc,
-  ) async {
+      BuildContext context,
+      VehicleDocument doc,
+      ) async {
     final bool? confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => ResponsiveDialogBody(
@@ -4600,7 +4600,7 @@ class _DocumentsTab extends StatelessWidget {
     }
 
     Get.to(
-      () => Scaffold(
+          () => Scaffold(
         backgroundColor: colorsList.backgroundColor,
         appBar: AppBar(
           backgroundColor: colorsList.colorWhite,
@@ -4636,26 +4636,26 @@ class _DocumentsTab extends StatelessWidget {
         ),
         body: isPdf
             ? SfPdfViewer.network(
-                fullUrl,
-                onDocumentLoadFailed: (details) {
-                  debugPrint('PDF Load Error: ${details.description}');
-                },
-              )
+          fullUrl,
+          onDocumentLoadFailed: (details) {
+            debugPrint('PDF Load Error: ${details.description}');
+          },
+        )
             : InteractiveViewer(
-                child: Center(
-                  child: Image.network(
-                    fullUrl,
-                    fit: BoxFit.contain,
-                    loadingBuilder: (context, child, progress) {
-                      if (progress == null) return child;
-                      return const Center(
-                        child: CircularProgressIndicator(),
-                      );
-                    },
-                    errorBuilder: (_, __, ___) => _UrlFallback(url: fullUrl),
-                  ),
-                ),
-              ),
+          child: Center(
+            child: Image.network(
+              fullUrl,
+              fit: BoxFit.contain,
+              loadingBuilder: (context, child, progress) {
+                if (progress == null) return child;
+                return const Center(
+                  child: CircularProgressIndicator(),
+                );
+              },
+              errorBuilder: (_, __, ___) => _UrlFallback(url: fullUrl),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -4832,7 +4832,7 @@ class _UploadDocumentSheetState extends State<_UploadDocumentSheet> {
     final width = _designWidth(context);
     final bottomInset =
         MediaQuery.of(context).viewInsets.bottom +
-        MediaQuery.of(context).padding.bottom;
+            MediaQuery.of(context).padding.bottom;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -4888,7 +4888,7 @@ class _UploadDocumentSheetState extends State<_UploadDocumentSheet> {
                       textCapitalization: TextCapitalization.words,
                       decoration: _sheetInputDecoration(width),
                       validator: (v) =>
-                          (v == null || v.trim().isEmpty) ? 'Required' : null,
+                      (v == null || v.trim().isEmpty) ? 'Required' : null,
                     ),
                     SizedBox(height: width * 0.03),
                     _FieldLabel(text: 'Document Type'),
@@ -4899,10 +4899,10 @@ class _UploadDocumentSheetState extends State<_UploadDocumentSheet> {
                       items: vehicleDocumentTypes
                           .map(
                             (type) => DropdownMenuItem(
-                              value: type,
-                              child: Text(type),
-                            ),
-                          )
+                          value: type,
+                          child: Text(type),
+                        ),
+                      )
                           .toList(),
                       onChanged: (value) {
                         if (value != null) {
@@ -5047,17 +5047,17 @@ class _SheetActions extends StatelessWidget {
             ),
             child: isSubmitting
                 ? SizedBox(
-                    width: width * 0.05,
-                    height: width * 0.05,
-                    child: const CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
-                  )
+              width: width * 0.05,
+              height: width * 0.05,
+              child: const CircularProgressIndicator(
+                strokeWidth: 2,
+                color: Colors.white,
+              ),
+            )
                 : Text(
-                    saveLabel,
-                    style: const TextStyle(fontWeight: FontWeight.normal),
-                  ),
+              saveLabel,
+              style: const TextStyle(fontWeight: FontWeight.normal),
+            ),
           ),
         ),
       ],
