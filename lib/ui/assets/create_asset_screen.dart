@@ -7,48 +7,56 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
-/// Phone: real screen width. Tablet+: design width scaled (keeps proportions
-/// consistent instead of stretching with the viewport).
-double _designWidth(BuildContext context) {
-  final rs = context.rs;
-  return rs.isPhone ? rs.width : ResponsiveBreakpoints.designWidth * rs.scale;
-}
-
 class CreateAssetScreen extends StatelessWidget {
   const CreateAssetScreen({super.key});
+
+  static const Color _navyText = Color(0xFF0A2342);
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(CreateAssetController());
-    final width = _designWidth(context);
+    final rs = context.rs;
 
-    // Do not Get.delete here — disposing TextEditingControllers while the
-    // route is still exiting causes "used after being disposed" + red screen.
-    // FixedAssetsScreen deletes the controller after Get.toNamed returns.
     return Scaffold(
       backgroundColor: colorsList.backgroundColor,
+
+      // ==========================================================
+      // APP BAR (POLISHED DESIGN WITH CIRCULAR BACK BUTTON)
+      // ==========================================================
       appBar: AppBar(
-        backgroundColor: colorsList.colorWhite,
+        backgroundColor: const Color(0xFFF8FAFC),
         elevation: 0,
-        surfaceTintColor: colorsList.colorWhite,
-        leading: IconButton(
-          onPressed: Get.back,
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: colorsList.iconColor,
-            size: width * 0.045,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+        leading: Container(
+          margin: const EdgeInsets.all(8),
+          decoration: const BoxDecoration(
+            color: Color(0xFFEFF6FF),
+            shape: BoxShape.circle,
+          ),
+          child: IconButton(
+            onPressed: Get.back,
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              size: 18,
+              color: _navyText,
+            ),
           ),
         ),
         title: Text(
           'Add New Asset',
           style: TextStyle(
-            color: colorsList.primaryText,
-            fontSize: width.fontSizeW(0.045),
-            fontWeight: FontWeight.normal,
+            fontFamily: 'Roboto',
+            color: _navyText,
+            fontSize: rs.sp(18),
+            fontWeight: FontWeight.w600,
           ),
         ),
-        centerTitle: false,
       ),
+
+      // ==========================================================
+      // BODY (RESPONSIVE FULL WIDTH)
+      // ==========================================================
       body: Obx(() {
         if (controller.isLoadingMeta.value &&
             controller.categories.isEmpty &&
@@ -57,23 +65,22 @@ class CreateAssetScreen extends StatelessWidget {
         }
 
         return ResponsivePage(
+          maxWidth: rs.isPhone ? null : double.infinity,
           padding: EdgeInsets.zero,
           child: Form(
             key: controller.formKey,
             child: ListView(
-              padding: EdgeInsets.fromLTRB(
-                width * 0.045,
-                width * 0.04,
-                width * 0.045,
-                width * 0.08,
+              padding: EdgeInsets.symmetric(
+                horizontal: rs.pagePaddingH,
+                vertical: rs.s(16),
               ),
               children: [
                 _SectionCard(
                   title: 'General Information',
                   children: [
-                    _FieldLabel(text: 'Asset Name', required: true),
+                    const _FieldLabel(text: 'Asset Name', required: true),
                     _NameField(controller: controller),
-                    SizedBox(height: width * 0.035),
+                    const SizedBox(height: 14),
                     Row(
                       children: [
                         Expanded(
@@ -87,7 +94,7 @@ class CreateAssetScreen extends StatelessWidget {
                                 items: [
                                   const DropdownMenuItem<int?>(
                                     value: null,
-                                    child: Text('None'),
+                                    child: Text('None', style: TextStyle(fontFamily: 'Roboto', fontSize: 13)),
                                   ),
                                   ...controller.categories.map(
                                     (category) => DropdownMenuItem<int?>(
@@ -95,6 +102,7 @@ class CreateAssetScreen extends StatelessWidget {
                                       child: Text(
                                         category.name,
                                         overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(fontFamily: 'Roboto', fontSize: 13),
                                       ),
                                     ),
                                   ),
@@ -105,7 +113,7 @@ class CreateAssetScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        SizedBox(width: width * 0.03),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -117,7 +125,7 @@ class CreateAssetScreen extends StatelessWidget {
                                     .map(
                                       (status) => DropdownMenuItem<String>(
                                         value: status,
-                                        child: Text(status),
+                                        child: Text(status, style: const TextStyle(fontFamily: 'Roboto', fontSize: 13)),
                                       ),
                                     )
                                     .toList(),
@@ -132,23 +140,25 @@ class CreateAssetScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(height: width * 0.035),
+                    const SizedBox(height: 14),
                     const _FieldLabel(text: 'Asset Number'),
                     _InputField(
                       controller: controller.assetNumberController,
                       hint: 'e.g. AST-2026-0001',
                     ),
-                    SizedBox(height: width * 0.01),
-                    Text(
+                    const SizedBox(height: 4),
+                    const Text(
                       'Leave blank to auto-generate',
                       style: TextStyle(
-                        color: colorsList.mutedTextColor,
-                        fontSize: width.fontSizeW(0.026),
+                        fontFamily: 'Roboto',
+                        color: Color(0xFF94A3B8),
+                        fontSize: 11,
+                        fontWeight: FontWeight.normal,
                       ),
                     ),
                   ],
                 ),
-                SizedBox(height: width * 0.035),
+                const SizedBox(height: 16),
                 _SectionCard(
                   title: 'Financial Details',
                   children: [
@@ -165,7 +175,7 @@ class CreateAssetScreen extends StatelessWidget {
                               InkWell(
                                 onTap: () =>
                                     controller.pickPurchaseDate(context),
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(10),
                                 child: InputDecorator(
                                   decoration: _inputDecoration(),
                                   child: Row(
@@ -175,17 +185,18 @@ class CreateAssetScreen extends StatelessWidget {
                                           DateFormat('dd/MM/yyyy').format(
                                             controller.purchaseDate.value,
                                           ),
-                                          style: TextStyle(
-                                            color: colorsList.primaryText,
+                                          style: const TextStyle(
+                                            fontFamily: 'Roboto',
+                                            color: _navyText,
                                             fontWeight: FontWeight.normal,
-                                            fontSize: width.fontSizeW(0.033),
+                                            fontSize: 13,
                                           ),
                                         ),
                                       ),
-                                      Icon(
+                                      const Icon(
                                         Icons.calendar_today_outlined,
-                                        size: width * 0.04,
-                                        color: colorsList.secondaryText,
+                                        size: 16,
+                                        color: Color(0xFF64748B),
                                       ),
                                     ],
                                   ),
@@ -194,7 +205,7 @@ class CreateAssetScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        SizedBox(width: width * 0.03),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -231,10 +242,10 @@ class CreateAssetScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(height: width * 0.035),
+                    const SizedBox(height: 14),
                     const _FieldLabel(text: 'Ledger Account', required: true),
                     _LedgerAccountField(controller: controller),
-                    SizedBox(height: width * 0.035),
+                    const SizedBox(height: 14),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -259,18 +270,20 @@ class CreateAssetScreen extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              SizedBox(height: width * 0.01),
-                              Text(
+                              const SizedBox(height: 4),
+                              const Text(
                                 'Defaults to purchase price if left empty',
                                 style: TextStyle(
-                                  color: colorsList.mutedTextColor,
-                                  fontSize: width.fontSizeW(0.024),
+                                  fontFamily: 'Roboto',
+                                  color: Color(0xFF94A3B8),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.normal,
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        SizedBox(width: width * 0.03),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -284,12 +297,14 @@ class CreateAssetScreen extends StatelessWidget {
                                   FilteringTextInputFormatter.digitsOnly,
                                 ],
                               ),
-                              SizedBox(height: width * 0.01),
-                              Text(
+                              const SizedBox(height: 4),
+                              const Text(
                                 'Official recommendation from Depreciation Engine',
                                 style: TextStyle(
-                                  color: colorsList.mutedTextColor,
-                                  fontSize: width.fontSizeW(0.024),
+                                  fontFamily: 'Roboto',
+                                  color: Color(0xFF94A3B8),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.normal,
                                 ),
                               ),
                             ],
@@ -297,7 +312,7 @@ class CreateAssetScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(height: width * 0.035),
+                    const SizedBox(height: 14),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -319,18 +334,20 @@ class CreateAssetScreen extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              SizedBox(height: width * 0.01),
-                              Text(
+                              const SizedBox(height: 4),
+                              const Text(
                                 'Auto-filled from Depreciation Engine',
                                 style: TextStyle(
-                                  color: colorsList.mutedTextColor,
-                                  fontSize: width.fontSizeW(0.024),
+                                  fontFamily: 'Roboto',
+                                  color: Color(0xFF94A3B8),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.normal,
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        SizedBox(width: width * 0.03),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -348,6 +365,7 @@ class CreateAssetScreen extends StatelessWidget {
                                               ? 'Linear (Straight Line)'
                                               : method,
                                           overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(fontFamily: 'Roboto', fontSize: 13),
                                         ),
                                       ),
                                     )
@@ -363,11 +381,11 @@ class CreateAssetScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(height: width * 0.04),
+                    const SizedBox(height: 16),
                     _LiveTaxCard(controller: controller),
                   ],
                 ),
-                SizedBox(height: width * 0.035),
+                const SizedBox(height: 16),
                 _SectionCard(
                   title: 'Additional Details',
                   children: [
@@ -385,7 +403,7 @@ class CreateAssetScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        SizedBox(width: width * 0.03),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -400,7 +418,7 @@ class CreateAssetScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(height: width * 0.035),
+                    const SizedBox(height: 14),
                     Row(
                       children: [
                         Expanded(
@@ -415,7 +433,7 @@ class CreateAssetScreen extends StatelessWidget {
                             ],
                           ),
                         ),
-                        SizedBox(width: width * 0.03),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -427,7 +445,7 @@ class CreateAssetScreen extends StatelessWidget {
                                     .map(
                                       (type) => DropdownMenuItem<String>(
                                         value: type,
-                                        child: Text(type),
+                                        child: Text(type, style: const TextStyle(fontFamily: 'Roboto', fontSize: 13)),
                                       ),
                                     )
                                     .toList(),
@@ -442,7 +460,7 @@ class CreateAssetScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-                    SizedBox(height: width * 0.035),
+                    const SizedBox(height: 14),
                     const _FieldLabel(text: 'Notes'),
                     _InputField(
                       controller: controller.notesController,
@@ -451,7 +469,7 @@ class CreateAssetScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: width * 0.05),
+                const SizedBox(height: 24),
                 Row(
                   children: [
                     Expanded(
@@ -460,16 +478,24 @@ class CreateAssetScreen extends StatelessWidget {
                             ? null
                             : Get.back,
                         style: OutlinedButton.styleFrom(
-                          minimumSize: const Size(0, 50),
-                          side: const BorderSide(color: colorsList.borderColor),
+                          minimumSize: const Size(0, 48),
+                          side: const BorderSide(color: Color(0xFFCBD5E1)),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                        child: const Text('Cancel'),
+                        child: const Text(
+                          'Cancel',
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF334155),
+                          ),
+                        ),
                       ),
                     ),
-                    SizedBox(width: width * 0.03),
+                    const SizedBox(width: 12),
                     Expanded(
                       flex: 2,
                       child: ElevatedButton(
@@ -478,16 +504,15 @@ class CreateAssetScreen extends StatelessWidget {
                             : () async {
                                 final created = await controller.submit();
                                 if (!created) return;
-                                // Pop first; list screen refreshes + shows snackbar.
                                 Get.back(result: true);
                               },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: colorsList.colorButton,
                           foregroundColor: Colors.white,
-                          minimumSize: const Size(0, 50),
+                          minimumSize: const Size(0, 48),
                           elevation: 0,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(10),
                           ),
                         ),
                         child: controller.isSubmitting.value
@@ -501,12 +526,17 @@ class CreateAssetScreen extends StatelessWidget {
                               )
                             : const Text(
                                 'Create Asset',
-                                style: TextStyle(fontWeight: FontWeight.w700),
+                                style: TextStyle(
+                                  fontFamily: 'Roboto',
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                ),
                               ),
                       ),
                     ),
                   ],
                 ),
+                const SizedBox(height: 24),
               ],
             ),
           ),
@@ -523,8 +553,6 @@ class _NameField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Column(
       children: [
         TextFormField(
@@ -539,10 +567,11 @@ class _NameField extends StatelessWidget {
           decoration: _inputDecoration(
             hint: 'Start typing to search AI suggestions',
           ),
-          style: TextStyle(
-            color: colorsList.primaryText,
+          style: const TextStyle(
+            fontFamily: 'Roboto',
+            color: Color(0xFF0A2342),
             fontWeight: FontWeight.normal,
-            fontSize: width.fontSizeW(0.033),
+            fontSize: 13,
           ),
         ),
         Obx(() {
@@ -553,11 +582,11 @@ class _NameField extends StatelessWidget {
 
           return Container(
             width: double.infinity,
-            margin: EdgeInsets.only(top: width * 0.02),
+            margin: const EdgeInsets.only(top: 8),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: colorsList.borderColor),
+              border: Border.all(color: const Color(0xFFE2E8F0)),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.04),
@@ -567,21 +596,22 @@ class _NameField extends StatelessWidget {
               ],
             ),
             child: controller.isSearchingAi.value
-                ? Padding(
-                    padding: EdgeInsets.all(width * 0.035),
+                ? const Padding(
+                    padding: EdgeInsets.all(14),
                     child: Row(
                       children: [
                         Icon(
                           Icons.auto_awesome,
-                          size: width * 0.04,
-                          color: const Color(0xFFF59E0B),
+                          size: 16,
+                          color: Color(0xFFF59E0B),
                         ),
-                        SizedBox(width: width * 0.025),
+                        SizedBox(width: 8),
                         Text(
                           'AI is searching for matches...',
                           style: TextStyle(
-                            color: colorsList.colorButton,
-                            fontSize: width.fontSizeW(0.03),
+                            fontFamily: 'Roboto',
+                            color: Color(0xFF2563EB),
+                            fontSize: 12,
                             fontWeight: FontWeight.normal,
                           ),
                         ),
@@ -614,35 +644,34 @@ class _SuggestionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.035,
-          vertical: width * 0.03,
+        padding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 12,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               suggestion.assetName,
-              style: TextStyle(
-                color: colorsList.primaryText,
-                fontSize: width.fontSizeW(0.032),
-                fontWeight: FontWeight.normal,
+              style: const TextStyle(
+                fontFamily: 'Roboto',
+                color: Color(0xFF0A2342),
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
               ),
             ),
-            SizedBox(height: width * 0.012),
+            const SizedBox(height: 4),
             Row(
               children: [
-                Icon(
+                const Icon(
                   Icons.check_circle,
-                  size: width * 0.035,
-                  color: const Color(0xFF12B886),
+                  size: 14,
+                  color: Color(0xFF12B886),
                 ),
-                SizedBox(width: width * 0.015),
+                const SizedBox(width: 6),
                 Expanded(
                   child: Text(
                     [
@@ -651,9 +680,11 @@ class _SuggestionTile extends StatelessWidget {
                       if (suggestion.usefulLifeYears != null)
                         '${suggestion.usefulLifeYears} Years Useful Life',
                     ].join(' • '),
-                    style: TextStyle(
-                      color: colorsList.secondaryText,
-                      fontSize: width.fontSizeW(0.026),
+                    style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      color: Color(0xFF64748B),
+                      fontSize: 11,
+                      fontWeight: FontWeight.normal,
                     ),
                   ),
                 ),
@@ -673,8 +704,6 @@ class _LiveTaxCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Obx(() {
       final show =
           controller.purchasePrice.value > 0 &&
@@ -685,7 +714,7 @@ class _LiveTaxCard extends StatelessWidget {
 
       return Container(
         width: double.infinity,
-        padding: EdgeInsets.all(width * 0.035),
+        padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: const Color(0xFFEFF6FF),
           borderRadius: BorderRadius.circular(12),
@@ -694,25 +723,26 @@ class _LiveTaxCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            const Row(
               children: [
                 Icon(
                   Icons.calculate_outlined,
-                  size: width * 0.045,
-                  color: colorsList.colorButton,
+                  size: 18,
+                  color: Color(0xFF2563EB),
                 ),
-                SizedBox(width: width * 0.02),
+                SizedBox(width: 8),
                 Text(
                   'Live Tax Return Calculation',
                   style: TextStyle(
-                    color: colorsList.primaryText,
-                    fontSize: width.fontSizeW(0.033),
-                    fontWeight: FontWeight.normal,
+                    fontFamily: 'Roboto',
+                    color: Color(0xFF0A2342),
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
             ),
-            SizedBox(height: width * 0.035),
+            const SizedBox(height: 14),
             Row(
               children: [
                 Expanded(
@@ -733,7 +763,7 @@ class _LiveTaxCard extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: width * 0.03),
+            const SizedBox(height: 12),
             _TaxStat(
               label: 'Remaining Useful Life',
               value: controller.remainingUsefulLife == null
@@ -765,35 +795,37 @@ class _TaxStat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           label,
-          style: TextStyle(
-            color: colorsList.secondaryText,
-            fontSize: width.fontSizeW(0.025),
+          style: const TextStyle(
+            fontFamily: 'Roboto',
+            color: Color(0xFF64748B),
+            fontSize: 11,
             fontWeight: FontWeight.normal,
           ),
         ),
-        SizedBox(height: width * 0.01),
+        const SizedBox(height: 4),
         Text(
           value,
           style: TextStyle(
-            color: valueColor ?? colorsList.primaryText,
-            fontSize: width.fontSizeW(0.038),
-            fontWeight: FontWeight.normal,
+            fontFamily: 'Roboto',
+            color: valueColor ?? const Color(0xFF0A2342),
+            fontSize: 15,
+            fontWeight: FontWeight.w600,
           ),
         ),
         if (subtitle != null) ...[
-          SizedBox(height: width * 0.006),
+          const SizedBox(height: 2),
           Text(
             subtitle!,
-            style: TextStyle(
-              color: colorsList.mutedTextColor,
-              fontSize: width.fontSizeW(0.024),
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              color: Color(0xFF94A3B8),
+              fontSize: 11,
+              fontWeight: FontWeight.normal,
             ),
           ),
         ],
@@ -810,30 +842,36 @@ class _SectionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(width * 0.04),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colorsList.borderColor),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
-            style: TextStyle(
-              color: colorsList.primaryText,
-              fontSize: width.fontSizeW(0.038),
-              fontWeight: FontWeight.normal,
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              color: Color(0xFF0A2342),
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
             ),
           ),
-          SizedBox(height: width * 0.02),
-          const Divider(height: 1, color: colorsList.borderColor),
-          SizedBox(height: width * 0.035),
+          const SizedBox(height: 10),
+          const Divider(height: 1, color: Color(0xFFF1F5F9)),
+          const SizedBox(height: 14),
           ...children,
         ],
       ),
@@ -849,25 +887,25 @@ class _FieldLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Padding(
-      padding: EdgeInsets.only(bottom: width * 0.015),
+      padding: const EdgeInsets.only(bottom: 6),
       child: RichText(
         text: TextSpan(
           text: text,
-          style: TextStyle(
-            color: colorsList.secondaryText,
-            fontSize: width.fontSizeW(0.03),
-            fontWeight: FontWeight.normal,
+          style: const TextStyle(
+            fontFamily: 'Roboto',
+            color: Color(0xFF475569),
+            fontSize: 13,
+            fontWeight: FontWeight.w500,
           ),
           children: [
             if (required)
               const TextSpan(
                 text: ' *',
                 style: TextStyle(
-                  color: Color(0xFFE5484D),
-                  fontWeight: FontWeight.normal,
+                  fontFamily: 'Roboto',
+                  color: Color(0xFFDC2626),
+                  fontWeight: FontWeight.w500,
                 ),
               ),
           ],
@@ -896,8 +934,6 @@ class _InputField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return TextFormField(
       controller: controller,
       keyboardType: keyboardType,
@@ -905,10 +941,11 @@ class _InputField extends StatelessWidget {
       validator: validator,
       maxLines: maxLines,
       decoration: _inputDecoration(hint: hint),
-      style: TextStyle(
-        color: colorsList.primaryText,
+      style: const TextStyle(
+        fontFamily: 'Roboto',
+        color: Color(0xFF0A2342),
         fontWeight: FontWeight.normal,
-        fontSize: width.fontSizeW(0.033),
+        fontSize: 13,
       ),
     );
   }
@@ -931,8 +968,6 @@ class _DropdownField<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return DropdownButtonFormField<T>(
       key: ValueKey(value),
       initialValue: value,
@@ -941,10 +976,11 @@ class _DropdownField<T> extends StatelessWidget {
       onChanged: onChanged,
       validator: validator,
       decoration: _inputDecoration(hint: hint),
-      style: TextStyle(
-        color: colorsList.primaryText,
+      style: const TextStyle(
+        fontFamily: 'Roboto',
+        color: Color(0xFF0A2342),
         fontWeight: FontWeight.normal,
-        fontSize: width.fontSizeW(0.033),
+        fontSize: 13,
       ),
     );
   }
@@ -974,8 +1010,6 @@ class _LedgerAccountField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return FormField<int?>(
       validator: (_) {
         if (controller.selectedAccountId.value == null) {
@@ -999,43 +1033,43 @@ class _LedgerAccountField extends StatelessWidget {
                     field.didChange(controller.selectedAccountId.value);
                     field.validate();
                   },
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(10),
                   child: Ink(
                     width: double.infinity,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.035,
-                      vertical: width * 0.032,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
                     ),
                     decoration: BoxDecoration(
-                      color: colorsList.colorBoxDecoration,
-                      borderRadius: BorderRadius.circular(12),
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: field.hasError
-                            ? const Color(0xFFE5484D)
-                            : colorsList.borderColor.withValues(alpha: 0.0),
-                        width: field.hasError ? 1.2 : 0,
+                            ? const Color(0xFFDC2626)
+                            : colorsList.borderColor,
+                        width: field.hasError ? 1.2 : 1.0,
                       ),
                     ),
                     child: Row(
                       children: [
                         Container(
-                          width: width * 0.1,
-                          height: width * 0.1,
+                          width: 36,
+                          height: 36,
                           decoration: BoxDecoration(
                             color: hasValue
-                                ? colorsList.colorButton.withValues(alpha: 0.12)
-                                : const Color(0xFFE8EEF5),
+                                ? const Color(0xFFEFF6FF)
+                                : const Color(0xFFF8FAFC),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Icon(
                             Icons.account_balance_outlined,
-                            size: width * 0.045,
+                            size: 18,
                             color: hasValue
-                                ? colorsList.colorButton
-                                : colorsList.secondaryText,
+                                ? const Color(0xFF2563EB)
+                                : const Color(0xFF64748B),
                           ),
                         ),
-                        SizedBox(width: width * 0.03),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1043,42 +1077,43 @@ class _LedgerAccountField extends StatelessWidget {
                               if (hasValue && account.code.isNotEmpty) ...[
                                 Text(
                                   account.code,
-                                  style: TextStyle(
-                                    color: colorsList.colorButton,
-                                    fontSize: width.fontSizeW(0.026),
-                                    fontWeight: FontWeight.normal,
-                                    letterSpacing: 0.2,
+                                  style: const TextStyle(
+                                    fontFamily: 'Roboto',
+                                    color: Color(0xFF2563EB),
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                                SizedBox(height: width * 0.006),
+                                const SizedBox(height: 2),
                                 Text(
                                   account.name.isNotEmpty
                                       ? account.name
                                       : account.displayLabel,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    color: colorsList.primaryText,
-                                    fontSize: width.fontSizeW(0.033),
+                                  style: const TextStyle(
+                                    fontFamily: 'Roboto',
+                                    color: Color(0xFF0A2342),
+                                    fontSize: 13,
                                     fontWeight: FontWeight.normal,
                                   ),
                                 ),
                               ] else
-                                Text(
+                                const Text(
                                   'Select ledger account',
                                   style: TextStyle(
-                                    color: colorsList.mutedTextColor,
-                                    fontSize: width.fontSizeW(0.033),
+                                    fontFamily: 'Roboto',
+                                    color: Color(0xFF94A3B8),
+                                    fontSize: 13,
                                     fontWeight: FontWeight.normal,
                                   ),
                                 ),
                             ],
                           ),
                         ),
-                        Icon(
+                        const Icon(
                           Icons.keyboard_arrow_down_rounded,
-                          color: colorsList.secondaryText,
-                          size: width * 0.055,
+                          color: Color(0xFF64748B),
                         ),
                       ],
                     ),
@@ -1086,14 +1121,16 @@ class _LedgerAccountField extends StatelessWidget {
                 ),
               ),
               if (field.hasError) ...[
-                SizedBox(height: width * 0.015),
+                const SizedBox(height: 4),
                 Padding(
-                  padding: EdgeInsets.only(left: width * 0.01),
+                  padding: const EdgeInsets.only(left: 4),
                   child: Text(
                     field.errorText ?? '',
-                    style: TextStyle(
-                      color: const Color(0xFFE5484D),
-                      fontSize: width.fontSizeW(0.026),
+                    style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      color: Color(0xFFDC2626),
+                      fontSize: 11,
+                      fontWeight: FontWeight.normal,
                     ),
                   ),
                 ),
@@ -1139,7 +1176,6 @@ class _LedgerAccountSheetState extends State<_LedgerAccountSheet> {
   @override
   Widget build(BuildContext context) {
     final rs = context.rs;
-    final width = _designWidth(context);
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     final accounts = _filtered;
 
@@ -1156,7 +1192,7 @@ class _LedgerAccountSheetState extends State<_LedgerAccountSheet> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(height: width * 0.03),
+              const SizedBox(height: 12),
               Container(
                 width: 40,
                 height: 4,
@@ -1166,32 +1202,30 @@ class _LedgerAccountSheetState extends State<_LedgerAccountSheet> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.fromLTRB(
-                  width * 0.045,
-                  width * 0.04,
-                  width * 0.045,
-                  width * 0.02,
-                ),
+                padding: const EdgeInsets.fromLTRB(18, 14, 18, 8),
                 child: Row(
                   children: [
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
+                          const Text(
                             'Ledger Account',
                             style: TextStyle(
-                              color: colorsList.primaryText,
-                              fontSize: width.fontSizeW(0.042),
-                              fontWeight: FontWeight.normal,
+                              fontFamily: 'Roboto',
+                              color: Color(0xFF0A2342),
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
-                          SizedBox(height: width * 0.008),
+                          const SizedBox(height: 2),
                           Text(
                             '${widget.accounts.length} account${widget.accounts.length == 1 ? '' : 's'} available',
-                            style: TextStyle(
-                              color: colorsList.secondaryText,
-                              fontSize: width.fontSizeW(0.028),
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              color: Color(0xFF64748B),
+                              fontSize: 12,
+                              fontWeight: FontWeight.normal,
                             ),
                           ),
                         ],
@@ -1199,36 +1233,42 @@ class _LedgerAccountSheetState extends State<_LedgerAccountSheet> {
                     ),
                     IconButton(
                       onPressed: () => Navigator.pop(context),
-                      icon: Icon(
+                      icon: const Icon(
                         Icons.close_rounded,
-                        color: colorsList.secondaryText,
-                        size: width * 0.055,
+                        color: Color(0xFF64748B),
                       ),
                     ),
                   ],
                 ),
               ),
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: width * 0.045),
+                padding: const EdgeInsets.symmetric(horizontal: 18),
                 child: Container(
                   decoration: BoxDecoration(
-                    color: colorsList.colorBoxDecoration,
-                    borderRadius: BorderRadius.circular(12),
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: const Color(0xFFE2E8F0)),
                   ),
                   child: TextField(
                     controller: _searchController,
                     autofocus: widget.accounts.length > 8,
                     onChanged: (value) => setState(() => _query = value),
+                    style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 13,
+                      color: Color(0xFF0A2342),
+                    ),
                     decoration: InputDecoration(
                       hintText: 'Search by code or name...',
-                      hintStyle: TextStyle(
-                        color: colorsList.mutedTextColor,
-                        fontSize: width.fontSizeW(0.032),
+                      hintStyle: const TextStyle(
+                        fontFamily: 'Roboto',
+                        color: Color(0xFF94A3B8),
+                        fontSize: 13,
                       ),
-                      prefixIcon: Icon(
+                      prefixIcon: const Icon(
                         Icons.search_rounded,
-                        color: colorsList.secondaryText,
-                        size: width * 0.05,
+                        color: Color(0xFF94A3B8),
+                        size: 20,
                       ),
                       suffixIcon: _query.isEmpty
                           ? null
@@ -1237,42 +1277,41 @@ class _LedgerAccountSheetState extends State<_LedgerAccountSheet> {
                                 _searchController.clear();
                                 setState(() => _query = '');
                               },
-                              icon: Icon(
+                              icon: const Icon(
                                 Icons.clear_rounded,
-                                size: width * 0.045,
-                                color: colorsList.secondaryText,
+                                size: 18,
+                                color: Color(0xFF94A3B8),
                               ),
                             ),
                       border: InputBorder.none,
-                      contentPadding: EdgeInsets.symmetric(
-                        vertical: width * 0.032,
-                      ),
+                      isDense: true,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                     ),
                   ),
                 ),
               ),
-              SizedBox(height: width * 0.02),
+              const SizedBox(height: 10),
               Flexible(
                 child: accounts.isEmpty
-                    ? Padding(
-                        padding: EdgeInsets.all(width * 0.08),
+                    ? const Padding(
+                        padding: EdgeInsets.all(32),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
                               Icons.search_off_rounded,
-                              size: width * 0.12,
-                              color: colorsList.mutedTextColor,
+                              size: 40,
+                              color: Color(0xFF94A3B8),
                             ),
-                            SizedBox(height: width * 0.03),
+                            SizedBox(height: 12),
                             Text(
-                              _query.isEmpty
-                                  ? 'No ledger accounts loaded'
-                                  : 'No accounts match “$_query”',
+                              'No matching ledger accounts',
                               textAlign: TextAlign.center,
                               style: TextStyle(
-                                color: colorsList.secondaryText,
-                                fontSize: width.fontSizeW(0.032),
+                                fontFamily: 'Roboto',
+                                color: Color(0xFF64748B),
+                                fontSize: 14,
+                                fontWeight: FontWeight.normal,
                               ),
                             ),
                           ],
@@ -1281,14 +1320,13 @@ class _LedgerAccountSheetState extends State<_LedgerAccountSheet> {
                     : ListView.separated(
                         shrinkWrap: true,
                         padding: EdgeInsets.fromLTRB(
-                          width * 0.045,
-                          width * 0.01,
-                          width * 0.045,
-                          width * 0.05 + MediaQuery.paddingOf(context).bottom,
+                          18,
+                          4,
+                          18,
+                          16 + MediaQuery.paddingOf(context).bottom,
                         ),
                         itemCount: accounts.length,
-                        separatorBuilder: (_, __) =>
-                            SizedBox(height: width * 0.02),
+                        separatorBuilder: (context, index) => const SizedBox(height: 8),
                         itemBuilder: (context, index) {
                           final account = accounts[index];
                           final selected = account.id == widget.selectedId;
@@ -1297,44 +1335,32 @@ class _LedgerAccountSheetState extends State<_LedgerAccountSheet> {
                             color: Colors.transparent,
                             child: InkWell(
                               onTap: () => Navigator.pop(context, account.id),
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(12),
                               child: Ink(
-                                padding: EdgeInsets.all(width * 0.035),
+                                padding: const EdgeInsets.all(12),
                                 decoration: BoxDecoration(
                                   color: selected
-                                      ? colorsList.colorButton.withValues(
-                                          alpha: 0.08,
-                                        )
-                                      : colorsList.colorBoxDecoration,
-                                  borderRadius: BorderRadius.circular(14),
+                                      ? const Color(0xFFEFF6FF)
+                                      : Colors.white,
+                                  borderRadius: BorderRadius.circular(12),
                                   border: Border.all(
                                     color: selected
-                                        ? colorsList.colorButton.withValues(
-                                            alpha: 0.35,
-                                          )
-                                        : colorsList.borderColor,
+                                        ? const Color(0xFFBFDBFE)
+                                        : const Color(0xFFE2E8F0),
                                   ),
                                 ),
                                 child: Row(
                                   children: [
                                     Container(
-                                      constraints: BoxConstraints(
-                                        minWidth: width * 0.14,
-                                      ),
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: width * 0.02,
-                                        vertical: width * 0.014,
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 4,
                                       ),
                                       decoration: BoxDecoration(
                                         color: selected
-                                            ? colorsList.colorButton
-                                            : Colors.white,
-                                        borderRadius: BorderRadius.circular(8),
-                                        border: Border.all(
-                                          color: selected
-                                              ? colorsList.colorButton
-                                              : colorsList.borderColor,
-                                        ),
+                                            ? const Color(0xFF2563EB)
+                                            : const Color(0xFFF1F5F9),
+                                        borderRadius: BorderRadius.circular(6),
                                       ),
                                       alignment: Alignment.center,
                                       child: Text(
@@ -1342,15 +1368,16 @@ class _LedgerAccountSheetState extends State<_LedgerAccountSheet> {
                                             ? account.code
                                             : '#${account.id}',
                                         style: TextStyle(
+                                          fontFamily: 'Roboto',
                                           color: selected
                                               ? Colors.white
-                                              : colorsList.colorButton,
-                                          fontSize: width.fontSizeW(0.026),
-                                          fontWeight: FontWeight.normal,
+                                              : const Color(0xFF0A2342),
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w600,
                                         ),
                                       ),
                                     ),
-                                    SizedBox(width: width * 0.03),
+                                    const SizedBox(width: 12),
                                     Expanded(
                                       child: Text(
                                         account.name.isNotEmpty
@@ -1358,18 +1385,19 @@ class _LedgerAccountSheetState extends State<_LedgerAccountSheet> {
                                             : account.displayLabel,
                                         maxLines: 2,
                                         overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          color: colorsList.primaryText,
-                                          fontSize: width.fontSizeW(0.033),
+                                        style: const TextStyle(
+                                          fontFamily: 'Roboto',
+                                          color: Color(0xFF0A2342),
+                                          fontSize: 13,
                                           fontWeight: FontWeight.normal,
                                         ),
                                       ),
                                     ),
                                     if (selected)
-                                      Icon(
+                                      const Icon(
                                         Icons.check_circle_rounded,
-                                        color: colorsList.colorButton,
-                                        size: width * 0.055,
+                                        color: Color(0xFF2563EB),
+                                        size: 20,
                                       ),
                                   ],
                                 ),
@@ -1391,27 +1419,30 @@ InputDecoration _inputDecoration({String? hint}) {
   return InputDecoration(
     hintText: hint,
     hintStyle: const TextStyle(
-      color: colorsList.mutedTextColor,
+      fontFamily: 'Roboto',
+      color: Color(0xFF94A3B8),
+      fontSize: 13,
       fontWeight: FontWeight.normal,
     ),
     filled: true,
-    fillColor: colorsList.colorBoxDecoration,
-    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+    fillColor: Colors.white,
+    isDense: true,
+    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
     border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: BorderSide.none,
+      borderRadius: BorderRadius.circular(10),
+      borderSide: const BorderSide(color: colorsList.borderColor),
     ),
     enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: BorderSide.none,
+      borderRadius: BorderRadius.circular(10),
+      borderSide: const BorderSide(color: colorsList.borderColor),
     ),
     focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: colorsList.colorButton, width: 1.4),
+      borderRadius: BorderRadius.circular(10),
+      borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.2),
     ),
     errorBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(12),
-      borderSide: const BorderSide(color: Color(0xFFE5484D)),
+      borderRadius: BorderRadius.circular(10),
+      borderSide: const BorderSide(color: Color(0xFFDC2626)),
     ),
   );
 }

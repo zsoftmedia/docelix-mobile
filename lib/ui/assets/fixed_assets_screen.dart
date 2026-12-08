@@ -219,32 +219,39 @@ class _SearchAndFilterBar extends StatelessWidget {
                 ),
               ],
             ),
-            child: TextField(
-              controller: controller.searchController,
-              onChanged: controller.search,
-              style: TextStyle(
-                fontFamily: 'Roboto',
-                color: const Color(0xFF0A2342),
-                fontSize: rs.sp(13),
-                fontWeight: FontWeight.normal,
-              ),
-              decoration: const InputDecoration(
-                hintText: 'Search by name or number...',
-                hintStyle: TextStyle(
-                  fontFamily: 'Roboto',
-                  color: Color(0xFF94A3B8),
-                  fontSize: 13,
-                  fontWeight: FontWeight.normal,
-                ),
-                prefixIcon: Icon(
+            child: Row(
+              children: [
+                const Icon(
                   Icons.search_rounded,
                   color: Color(0xFF94A3B8),
                   size: 20,
                 ),
-                border: InputBorder.none,
-                isDense: true,
-                contentPadding: EdgeInsets.zero,
-              ),
+                SizedBox(width: rs.s(10)),
+                Expanded(
+                  child: TextField(
+                    controller: controller.searchController,
+                    onChanged: controller.search,
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      color: const Color(0xFF0A2342),
+                      fontSize: rs.sp(13),
+                      fontWeight: FontWeight.normal,
+                    ),
+                    decoration: const InputDecoration(
+                      hintText: 'Search by name or number...',
+                      hintStyle: TextStyle(
+                        fontFamily: 'Roboto',
+                        color: Color(0xFF94A3B8),
+                        fontSize: 13,
+                        fontWeight: FontWeight.normal,
+                      ),
+                      border: InputBorder.none,
+                      isDense: true,
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -289,7 +296,7 @@ class _SearchAndFilterBar extends StatelessWidget {
   void _openFilters(BuildContext context) {
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.transparent,
+      backgroundColor: Colors.white,
       isScrollControlled: true,
       useSafeArea: false,
       builder: (context) {
@@ -696,7 +703,7 @@ class _AssetCard extends StatelessWidget {
         ],
       ),
       child: Material(
-        color: Colors.transparent,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(16),
         child: InkWell(
           onTap: onTap,
