@@ -1,19 +1,12 @@
 import 'package:docelix_mobileapp/components/app_snackbar.dart';
-import 'package:docelix_mobileapp/core/responsive/responsive.dart';
 import 'package:docelix_mobileapp/controllers/asset_details_controller.dart';
 import 'package:docelix_mobileapp/controllers/general_ledger_controller.dart';
+import 'package:docelix_mobileapp/core/responsive/responsive.dart';
 import 'package:docelix_mobileapp/models/asset_model.dart';
 import 'package:docelix_mobileapp/utils/colors_list.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
-
-/// Phone: real screen width. Tablet+: design width scaled (keeps proportions
-/// consistent instead of stretching with the viewport).
-double _designWidth(BuildContext context) {
-  final rs = context.rs;
-  return rs.isPhone ? rs.width : ResponsiveBreakpoints.designWidth * rs.scale;
-}
 
 class AssetDetailsScreen extends StatefulWidget {
   const AssetDetailsScreen({super.key});
@@ -26,6 +19,9 @@ class _AssetDetailsScreenState extends State<AssetDetailsScreen>
     with SingleTickerProviderStateMixin {
   late final AssetDetailsController controller;
   late final TabController tabController;
+
+  static const Color _navyText = Color(0xFF0A2342);
+  static const Color _secondaryText = Color(0xFF64748B);
 
   static const _tabs = [
     'Overview',
@@ -69,120 +65,125 @@ class _AssetDetailsScreenState extends State<AssetDetailsScreen>
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
+    final rs = context.rs;
 
     return Scaffold(
       backgroundColor: colorsList.backgroundColor,
+
+      // ==========================================================
+      // APP BAR (POLISHED DESIGN WITH CIRCULAR BACK BUTTON)
+      // ==========================================================
       appBar: AppBar(
-        backgroundColor: colorsList.colorWhite,
+        backgroundColor: const Color(0xFFF8FAFC),
         elevation: 0,
         scrolledUnderElevation: 0,
-        surfaceTintColor: colorsList.colorWhite,
-        leading: IconButton(
-          onPressed: Get.back,
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: colorsList.iconColor,
-            size: width * 0.055,
+        centerTitle: true,
+        leading: Container(
+          margin: const EdgeInsets.all(8),
+          decoration: const BoxDecoration(
+            color: Color(0xFFEFF6FF),
+            shape: BoxShape.circle,
+          ),
+          child: IconButton(
+            onPressed: Get.back,
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              size: 18,
+              color: _navyText,
+            ),
           ),
         ),
         title: Obx(
           () => Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
               Text(
                 controller.asset.value.name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: colorsList.primaryText,
-                  fontSize: width.fontSizeW(0.055),
-                  fontWeight: FontWeight.normal,
+                  fontFamily: 'Roboto',
+                  color: _navyText,
+                  fontSize: rs.sp(17),
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               if ((controller.asset.value.assetNumber ?? '').isNotEmpty)
                 Text(
                   controller.asset.value.assetNumber!,
-                  style: TextStyle(
-                    color: colorsList.secondaryText,
-                    fontSize: width.fontSizeW(0.026),
+                  style: const TextStyle(
+                    fontFamily: 'Roboto',
+                    color: _secondaryText,
+                    fontSize: 12,
                     fontWeight: FontWeight.normal,
                   ),
                 ),
             ],
           ),
         ),
-        centerTitle: false,
-        actions: [
-          /*IconButton(
-            onPressed: () {
-              AppSnackbar.info(
-                  title: 'Coming soon',
-                  message: 'Edit asset will be available in a later update.');
-            },
-            icon: Icon(
-              Icons.edit_outlined,
-              color: colorsList.colorButton,
-              size: width * 0.055,
-            ),
-          ),*/
-        ],
       ),
+
+      // ==========================================================
+      // BODY (RESPONSIVE FULL WIDTH)
+      // ==========================================================
       body: ResponsivePage(
+        maxWidth: rs.isPhone ? null : double.infinity,
         padding: EdgeInsets.zero,
         child: Column(
-        children: [
-          Container(
-            width: double.infinity,
-            color: colorsList.colorWhite,
-            padding: EdgeInsets.fromLTRB(
-              width * 0.04,
-              0,
-              width * 0.04,
-              width * 0.03,
-            ),
-            child: _SummaryCard(controller: controller),
-          ),
-          Container(
-            color: colorsList.colorWhite,
-            child: TabBar(
-              controller: tabController,
-              isScrollable: true,
-              tabAlignment: TabAlignment.start,
-              padding: EdgeInsets.symmetric(horizontal: width * 0.02),
-              labelPadding: EdgeInsets.symmetric(horizontal: width * 0.035),
-              labelColor: colorsList.colorButton,
-              unselectedLabelColor: colorsList.mutedTextColor,
-              indicatorColor: colorsList.colorButton,
-              indicatorWeight: 2.5,
-              indicatorSize: TabBarIndicatorSize.label,
-              dividerColor: colorsList.borderColor,
-              labelStyle: TextStyle(
-                fontSize: width.fontSizeW(0.032),
-                fontWeight: FontWeight.normal,
+          children: [
+            Container(
+              width: double.infinity,
+              color: const Color(0xFFF8FAFC),
+              padding: EdgeInsets.fromLTRB(
+                rs.pagePaddingH,
+                rs.s(8),
+                rs.pagePaddingH,
+                rs.s(12),
               ),
-              unselectedLabelStyle: TextStyle(
-                fontSize: width.fontSizeW(0.032),
-                fontWeight: FontWeight.normal,
+              child: _SummaryCard(controller: controller),
+            ),
+            Container(
+              color: Colors.white,
+              child: TabBar(
+                controller: tabController,
+                isScrollable: true,
+                tabAlignment: TabAlignment.start,
+                padding: EdgeInsets.symmetric(horizontal: rs.s(8)),
+                labelPadding: const EdgeInsets.symmetric(horizontal: 16),
+                labelColor: colorsList.colorButton,
+                unselectedLabelColor: const Color(0xFF64748B),
+                indicatorColor: colorsList.colorButton,
+                indicatorWeight: 2.5,
+                indicatorSize: TabBarIndicatorSize.label,
+                dividerColor: const Color(0xFFE2E8F0),
+                labelStyle: const TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
+                unselectedLabelStyle: const TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 12,
+                  fontWeight: FontWeight.normal,
+                ),
+                tabs: _tabs.map((t) => Tab(height: 40, text: t)).toList(),
               ),
-              tabs: _tabs.map((t) => Tab(height: 40, text: t)).toList(),
             ),
-          ),
-          Expanded(
-            child: TabBarView(
-              controller: tabController,
-              children: [
-                _OverviewTab(controller: controller),
-                _AccountingTab(controller: controller),
-                _DepreciationTab(controller: controller),
-                _JournalEntriesTab(controller: controller),
-                _DocumentsTab(controller: controller),
-                _HistoryTab(controller: controller),
-              ],
+            Expanded(
+              child: TabBarView(
+                controller: tabController,
+                children: [
+                  _OverviewTab(controller: controller),
+                  _AccountingTab(controller: controller),
+                  _DepreciationTab(controller: controller),
+                  _JournalEntriesTab(controller: controller),
+                  _DocumentsTab(controller: controller),
+                  _HistoryTab(controller: controller),
+                ],
+              ),
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
       ),
     );
   }
@@ -195,38 +196,46 @@ class _SummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
+    final rs = context.rs;
+    final isTab = rs.isTablet;
 
     return Obx(() {
       final asset = controller.asset.value;
       final statusColor = _statusColor(asset.status);
 
       return Container(
-        padding: EdgeInsets.all(width * 0.035),
+        padding: EdgeInsets.all(isTab ? 16 : rs.s(16)),
         decoration: BoxDecoration(
-          color: colorsList.colorBoxDecoration.withValues(alpha: 0.55),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: colorsList.borderColor),
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: const Color(0xFFE2E8F0)),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.02),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         child: Column(
           children: [
             Row(
               children: [
                 Container(
-                  width: width * 0.1,
-                  height: width * 0.1,
+                  width: 44,
+                  height: 44,
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(11),
-                    border: Border.all(color: colorsList.borderColor),
+                    color: const Color(0xFFEFF6FF),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: const Color(0xFFBFDBFE)),
                   ),
-                  child: Icon(
+                  child: const Icon(
                     Icons.inventory_2_outlined,
-                    color: colorsList.colorButton,
-                    size: width * 0.048,
+                    color: Color(0xFF2563EB),
+                    size: 22,
                   ),
                 ),
-                SizedBox(width: width * 0.03),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -234,16 +243,17 @@ class _SummaryCard extends StatelessWidget {
                       Text(
                         asset.categoryName,
                         style: TextStyle(
-                          color: colorsList.secondaryText,
-                          fontSize: width.fontSizeW(0.028),
+                          fontFamily: 'Roboto',
+                          color: const Color(0xFF0A2342),
+                          fontSize: isTab ? 15 : rs.sp(16),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      SizedBox(height: width * 0.008),
+                      const SizedBox(height: 2),
                       Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.022,
-                          vertical: width * 0.007,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
                         ),
                         decoration: BoxDecoration(
                           color: statusColor.withValues(alpha: 0.12),
@@ -252,9 +262,10 @@ class _SummaryCard extends StatelessWidget {
                         child: Text(
                           asset.status,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             color: statusColor,
-                            fontSize: width.fontSizeW(0.024),
-                            fontWeight: FontWeight.normal,
+                            fontSize: isTab ? 10.5 : rs.sp(11),
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ),
@@ -263,16 +274,16 @@ class _SummaryCard extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(height: width * 0.03),
+            const SizedBox(height: 14),
             Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: width * 0.01,
-                vertical: width * 0.02,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 10,
+                vertical: 10,
               ),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: const Color(0xFFF8FAFC),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: colorsList.borderColor),
+                border: Border.all(color: const Color(0xFFE2E8F0)),
               ),
               child: Row(
                 children: [
@@ -284,8 +295,8 @@ class _SummaryCard extends StatelessWidget {
                   ),
                   Container(
                     width: 1,
-                    height: width * 0.08,
-                    color: colorsList.borderColor,
+                    height: 32,
+                    color: const Color(0xFFE2E8F0),
                   ),
                   Expanded(
                     child: _MetricCell(
@@ -295,8 +306,8 @@ class _SummaryCard extends StatelessWidget {
                   ),
                   Container(
                     width: 1,
-                    height: width * 0.08,
-                    color: colorsList.borderColor,
+                    height: 32,
+                    color: const Color(0xFFE2E8F0),
                   ),
                   Expanded(
                     child: _MetricCell(
@@ -324,37 +335,34 @@ class _MetricCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: width * 0.015),
-      child: Column(
-        children: [
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: colorsList.mutedTextColor,
-              fontSize: width.fontSizeW(0.03),
-              fontWeight: FontWeight.normal,
-            ),
+    return Column(
+      children: [
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontFamily: 'Roboto',
+            color: Color(0xFF64748B),
+            fontSize: 11,
+            fontWeight: FontWeight.normal,
           ),
-          SizedBox(height: width * 0.01),
-          Text(
-            value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: colorsList.primaryText,
-              fontSize: width.fontSizeW(0.035),
-              fontWeight: FontWeight.normal,
-            ),
+        ),
+        const SizedBox(height: 3),
+        Text(
+          value,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontFamily: 'Roboto',
+            color: Color(0xFF0A2342),
+            fontSize: 14,
+            fontWeight: FontWeight.w500,
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -366,16 +374,16 @@ class _OverviewTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
+    final rs = context.rs;
 
     return Obx(() {
       final asset = controller.asset.value;
       final fields = <_DetailItem>[
-        _DetailItem('Ownership Type', asset.ownershipType),
         _DetailItem('Supplier', asset.supplierName),
-        _DetailItem('Invoice Reference', asset.invoiceReference),
         _DetailItem('Serial Number', asset.serialNumber),
         _DetailItem('Location', asset.location),
+        _DetailItem('Ownership Type', asset.ownershipType),
+        _DetailItem('Invoice Reference', asset.invoiceReference),
         _DetailItem(
           'Warranty Until',
           asset.warrantyUntil == null || asset.warrantyUntil!.trim().isEmpty
@@ -386,15 +394,10 @@ class _OverviewTab extends StatelessWidget {
       ].where((item) => item.hasValue).toList();
 
       return ListView(
-        padding: EdgeInsets.fromLTRB(
-          width * 0.04,
-          width * 0.035,
-          width * 0.04,
-          width * 0.08,
-        ),
+        padding: EdgeInsets.all(rs.pagePaddingH),
         children: [
           if (fields.isEmpty)
-            _EmptyDetailsCard(message: 'No overview details available.')
+            const _EmptyDetailsCard(message: 'No overview details available.')
           else
             _DetailsPanel(
               children: [
@@ -418,7 +421,7 @@ class _AccountingTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
+    final rs = context.rs;
 
     return Obx(() {
       final asset = controller.asset.value;
@@ -455,15 +458,10 @@ class _AccountingTab extends StatelessWidget {
       ].where((item) => item.hasValue).toList();
 
       return ListView(
-        padding: EdgeInsets.fromLTRB(
-          width * 0.04,
-          width * 0.035,
-          width * 0.04,
-          width * 0.08,
-        ),
+        padding: EdgeInsets.all(rs.pagePaddingH),
         children: [
           if (fullWidth.isEmpty && paired.isEmpty)
-            _EmptyDetailsCard(message: 'No accounting details available.')
+            const _EmptyDetailsCard(message: 'No accounting details available.')
           else
             _DetailsPanel(
               children: [
@@ -490,40 +488,59 @@ class _DepreciationTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
+    final rs = context.rs;
 
     return Obx(() {
       final rows = controller.asset.value.depreciationSchedule;
       final total = rows.fold<double>(0, (sum, row) => sum + row.depreciation);
 
       return ListView(
-        padding: EdgeInsets.all(width * 0.045),
+        padding: EdgeInsets.all(rs.pagePaddingH),
         children: [
           Container(
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: colorsList.borderColor),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: const Color(0xFFE2E8F0)),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.02),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
             ),
             child: Column(
               children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: width * 0.035,
-                    vertical: width * 0.03,
-                  ),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   child: Row(
                     children: [
                       Expanded(
                         flex: 4,
-                        child: Text('YEAR', style: _headerStyle(width)),
+                        child: Text(
+                          'YEAR',
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 10,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF94A3B8),
+                            letterSpacing: 0.5,
+                          ),
+                        ),
                       ),
                       Expanded(
                         flex: 4,
                         child: Text(
                           'DEPRECIATION',
                           textAlign: TextAlign.right,
-                          style: _headerStyle(width),
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 10,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF94A3B8),
+                            letterSpacing: 0.5,
+                          ),
                         ),
                       ),
                       Expanded(
@@ -531,31 +548,36 @@ class _DepreciationTab extends StatelessWidget {
                         child: Text(
                           'ENDING BOOK VALUE',
                           textAlign: TextAlign.right,
-                          style: _headerStyle(width),
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 10,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF94A3B8),
+                            letterSpacing: 0.5,
+                          ),
                         ),
                       ),
                     ],
                   ),
                 ),
-                const Divider(height: 1),
+                const Divider(height: 1, color: Color(0xFFF1F5F9)),
                 if (rows.isEmpty)
-                  Padding(
-                    padding: EdgeInsets.all(width * 0.06),
+                  const Padding(
+                    padding: EdgeInsets.all(24),
                     child: Text(
                       'No depreciation schedule available.',
                       style: TextStyle(
-                        color: colorsList.secondaryText,
-                        fontSize: width.fontSizeW(0.032),
+                        fontFamily: 'Roboto',
+                        color: Color(0xFF64748B),
+                        fontSize: 13,
+                        fontWeight: FontWeight.normal,
                       ),
                     ),
                   )
                 else
                   ...rows.map((row) {
                     return Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.035,
-                        vertical: width * 0.03,
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                       child: Row(
                         children: [
                           Expanded(
@@ -564,32 +586,34 @@ class _DepreciationTab extends StatelessWidget {
                               children: [
                                 Text(
                                   '${row.year}',
-                                  style: TextStyle(
-                                    color: colorsList.primaryText,
-                                    fontSize: width.fontSizeW(0.032),
+                                  style: const TextStyle(
+                                    fontFamily: 'Roboto',
+                                    color: Color(0xFF0A2342),
+                                    fontSize: 13,
                                     fontWeight: FontWeight.normal,
                                   ),
                                 ),
                                 if (row.isCurrent) ...[
-                                  SizedBox(width: width * 0.01),
+                                  const SizedBox(width: 4),
                                   Flexible(
                                     child: Container(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: width * 0.014,
-                                        vertical: width * 0.005,
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 6,
+                                        vertical: 2,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: colorsList.lightBlue,
+                                        color: const Color(0xFFEFF6FF),
                                         borderRadius: BorderRadius.circular(6),
                                       ),
-                                      child: Text(
+                                      child: const Text(
                                         'Current',
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
-                                          color: colorsList.colorButton,
-                                          fontSize: width.fontSizeW(0.022),
-                                          fontWeight: FontWeight.normal,
+                                          fontFamily: 'Roboto',
+                                          color: Color(0xFF2563EB),
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w500,
                                         ),
                                       ),
                                     ),
@@ -603,9 +627,10 @@ class _DepreciationTab extends StatelessWidget {
                             child: Text(
                               '-${controller.formatMoney(row.depreciation)}',
                               textAlign: TextAlign.right,
-                              style: TextStyle(
-                                color: colorsList.primaryText,
-                                fontSize: width.fontSizeW(0.03),
+                              style: const TextStyle(
+                                fontFamily: 'Roboto',
+                                color: Color(0xFF0A2342),
+                                fontSize: 13,
                                 fontWeight: FontWeight.normal,
                               ),
                             ),
@@ -615,10 +640,11 @@ class _DepreciationTab extends StatelessWidget {
                             child: Text(
                               controller.formatMoney(row.endingBookValue),
                               textAlign: TextAlign.right,
-                              style: TextStyle(
-                                color: colorsList.primaryText,
-                                fontSize: width.fontSizeW(0.03),
-                                fontWeight: FontWeight.normal,
+                              style: const TextStyle(
+                                fontFamily: 'Roboto',
+                                color: Color(0xFF0A2342),
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
                           ),
@@ -627,22 +653,21 @@ class _DepreciationTab extends StatelessWidget {
                     );
                   }),
                 if (rows.isNotEmpty) ...[
-                  const Divider(height: 1),
+                  const Divider(height: 1, color: Color(0xFFF1F5F9)),
                   Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.035,
-                      vertical: width * 0.03,
-                    ),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 12),
                     child: Row(
                       children: [
-                        Expanded(
+                        const Expanded(
                           flex: 4,
                           child: Text(
                             'Total',
                             style: TextStyle(
-                              color: colorsList.primaryText,
-                              fontSize: width.fontSizeW(0.032),
-                              fontWeight: FontWeight.normal,
+                              fontFamily: 'Roboto',
+                              color: Color(0xFF0A2342),
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ),
@@ -651,10 +676,11 @@ class _DepreciationTab extends StatelessWidget {
                           child: Text(
                             '-${controller.formatMoney(total)}',
                             textAlign: TextAlign.right,
-                            style: TextStyle(
-                              color: colorsList.primaryText,
-                              fontSize: width.fontSizeW(0.032),
-                              fontWeight: FontWeight.normal,
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              color: Color(0xFF0A2342),
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ),
@@ -670,15 +696,6 @@ class _DepreciationTab extends StatelessWidget {
       );
     });
   }
-
-  TextStyle _headerStyle(double width) {
-    return TextStyle(
-      color: colorsList.mutedTextColor,
-      fontSize: width.fontSizeW(0.022),
-      fontWeight: FontWeight.normal,
-      letterSpacing: 0.3,
-    );
-  }
 }
 
 class _JournalEntriesTab extends StatelessWidget {
@@ -688,7 +705,7 @@ class _JournalEntriesTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
+    final rs = context.rs;
 
     return Obx(() {
       if (controller.isLoadingJournal.value &&
@@ -697,21 +714,23 @@ class _JournalEntriesTab extends StatelessWidget {
       }
 
       if (controller.journalEntries.isEmpty) {
-        return Center(
+        return const Center(
           child: Text(
             'No journal entries for this asset.',
             style: TextStyle(
-              color: colorsList.secondaryText,
-              fontSize: width.fontSizeW(0.034),
+              fontFamily: 'Roboto',
+              color: Color(0xFF64748B),
+              fontSize: 14,
+              fontWeight: FontWeight.normal,
             ),
           ),
         );
       }
 
       return ListView.separated(
-        padding: EdgeInsets.all(width * 0.045),
+        padding: EdgeInsets.all(rs.pagePaddingH),
         itemCount: controller.journalEntries.length,
-        separatorBuilder: (_, _) => SizedBox(height: width * 0.03),
+        separatorBuilder: (_, index) => const SizedBox(height: 12),
         itemBuilder: (context, index) {
           final entry = controller.journalEntries[index];
           return _JournalEntryCard(
@@ -751,14 +770,19 @@ class _JournalEntryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Container(
-      padding: EdgeInsets.all(width * 0.035),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colorsList.borderColor),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -771,54 +795,56 @@ class _JournalEntryCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Wrap(
-                      spacing: width * 0.02,
-                      runSpacing: width * 0.01,
+                      spacing: 8,
+                      runSpacing: 4,
                       crossAxisAlignment: WrapCrossAlignment.center,
                       children: [
                         Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: width * 0.02,
-                            vertical: width * 0.008,
-                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                           decoration: BoxDecoration(
-                            color: colorsList.colorBoxDecoration,
+                            color: const Color(0xFFF1F5F9),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: Text(
                             entry.sourceTypeLabel,
-                            style: TextStyle(
-                              color: colorsList.secondaryText,
-                              fontSize: width.fontSizeW(0.035),
-                              fontWeight: FontWeight.normal,
+                            style: const TextStyle(
+                              fontFamily: 'Roboto',
+                              color: Color(0xFF64748B),
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                         ),
                         Text(
                           entry.status,
-                          style: TextStyle(
-                            color: colorsList.green,
-                            fontSize: width.fontSizeW(0.035),
-                            fontWeight: FontWeight.normal,
+                          style: const TextStyle(
+                            fontFamily: 'Roboto',
+                            color: Color(0xFF16A34A),
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ],
                     ),
-                    SizedBox(height: width * 0.02),
+                    const SizedBox(height: 8),
                     Text(
                       entry.description,
-                      style: TextStyle(
-                        color: colorsList.primaryText,
-                        fontSize: width.fontSizeW(0.035),
-                        fontWeight: FontWeight.normal,
+                      style: const TextStyle(
+                        fontFamily: 'Roboto',
+                        color: Color(0xFF0A2342),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                     if (date.isNotEmpty) ...[
-                      SizedBox(height: width * 0.008),
+                      const SizedBox(height: 4),
                       Text(
                         date,
-                        style: TextStyle(
-                          color: colorsList.secondaryText,
-                          fontSize: width.fontSizeW(0.026),
+                        style: const TextStyle(
+                          fontFamily: 'Roboto',
+                          color: Color(0xFF64748B),
+                          fontSize: 11,
+                          fontWeight: FontWeight.normal,
                         ),
                       ),
                     ],
@@ -830,26 +856,27 @@ class _JournalEntryCard extends StatelessWidget {
                 children: [
                   Text(
                     money(entry.totalAmount),
-                    style: TextStyle(
-                      color: colorsList.primaryText,
-                      fontSize: width.fontSizeW(0.036),
-                      fontWeight: FontWeight.normal,
+                    style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      color: Color(0xFF0A2342),
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
-                  SizedBox(height: width * 0.015),
+                  const SizedBox(height: 8),
                   InkWell(
                     onTap: onOpenLedger,
                     borderRadius: BorderRadius.circular(8),
                     child: Container(
-                      padding: EdgeInsets.all(width * 0.015),
+                      padding: const EdgeInsets.all(6),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: colorsList.borderColor),
+                        border: Border.all(color: const Color(0xFFE2E8F0)),
                       ),
-                      child: Icon(
+                      child: const Icon(
                         Icons.open_in_new_rounded,
-                        size: width * 0.045,
-                        color: colorsList.secondaryText,
+                        size: 16,
+                        color: Color(0xFF64748B),
                       ),
                     ),
                   ),
@@ -858,42 +885,48 @@ class _JournalEntryCard extends StatelessWidget {
             ],
           ),
           if (entry.lines.isNotEmpty) ...[
-            SizedBox(height: width * 0.03),
-            const Divider(height: 1),
-            SizedBox(height: width * 0.02),
+            const SizedBox(height: 10),
+            const Divider(height: 1, color: Color(0xFFF1F5F9)),
+            const SizedBox(height: 8),
             ...entry.lines.map((line) {
               return Padding(
-                padding: EdgeInsets.only(bottom: width * 0.02),
+                padding: const EdgeInsets.only(bottom: 6),
                 child: Row(
                   children: [
                     Expanded(
                       child: Text(
                         line.accountLabel,
-                        style: TextStyle(
-                          color: colorsList.primaryText,
-                          fontSize: width.fontSizeW(0.028),
+                        style: const TextStyle(
+                          fontFamily: 'Roboto',
+                          color: Color(0xFF0A2342),
+                          fontSize: 12,
+                          fontWeight: FontWeight.normal,
                         ),
                       ),
                     ),
                     SizedBox(
-                      width: width * 0.22,
+                      width: 80,
                       child: Text(
                         line.debit > 0 ? money(line.debit) : '',
                         textAlign: TextAlign.right,
-                        style: TextStyle(
-                          color: colorsList.primaryText,
-                          fontSize: width.fontSizeW(0.028),
+                        style: const TextStyle(
+                          fontFamily: 'Roboto',
+                          color: Color(0xFF0A2342),
+                          fontSize: 12,
+                          fontWeight: FontWeight.normal,
                         ),
                       ),
                     ),
                     SizedBox(
-                      width: width * 0.22,
+                      width: 80,
                       child: Text(
                         line.credit > 0 ? money(line.credit) : '',
                         textAlign: TextAlign.right,
-                        style: TextStyle(
-                          color: colorsList.primaryText,
-                          fontSize: width.fontSizeW(0.028),
+                        style: const TextStyle(
+                          fontFamily: 'Roboto',
+                          color: Color(0xFF0A2342),
+                          fontSize: 12,
+                          fontWeight: FontWeight.normal,
                         ),
                       ),
                     ),
@@ -915,31 +948,39 @@ class _DocumentsTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
+    final rs = context.rs;
 
     return Obx(() {
       return ListView(
-        padding: EdgeInsets.all(width * 0.045),
+        padding: EdgeInsets.all(rs.pagePaddingH),
         children: [
           Container(
-            padding: EdgeInsets.all(width * 0.035),
+            padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: colorsList.borderColor),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: const Color(0xFFE2E8F0)),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.02),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                const Text(
                   'Document type',
                   style: TextStyle(
-                    color: colorsList.secondaryText,
-                    fontSize: width.fontSizeW(0.028),
-                    fontWeight: FontWeight.normal,
+                    fontFamily: 'Roboto',
+                    color: Color(0xFF64748B),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
-                SizedBox(height: width * 0.015),
+                const SizedBox(height: 6),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -948,20 +989,19 @@ class _DocumentsTab extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: width * 0.03,
-                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(10),
-                              border: Border.all(color: colorsList.borderColor),
+                              border: Border.all(color: const Color(0xFFE2E8F0)),
                             ),
                             child: DropdownButtonHideUnderline(
                               child: DropdownButton<String>(
                                 isExpanded: true,
                                 value: controller.selectedDocumentType.value,
-                                style: TextStyle(
-                                  color: colorsList.primaryText,
-                                  fontSize: width.fontSizeW(0.032),
+                                style: const TextStyle(
+                                  fontFamily: 'Roboto',
+                                  color: Color(0xFF0A2342),
+                                  fontSize: 13,
                                   fontWeight: FontWeight.normal,
                                 ),
                                 items: AssetDetailsController.documentTypes
@@ -970,9 +1010,10 @@ class _DocumentsTab extends StatelessWidget {
                                         value: type,
                                         child: Text(
                                           type,
-                                          style: TextStyle(
-                                            color: colorsList.primaryText,
-                                            fontSize: width.fontSizeW(0.032),
+                                          style: const TextStyle(
+                                            fontFamily: 'Roboto',
+                                            color: Color(0xFF0A2342),
+                                            fontSize: 13,
                                             fontWeight: FontWeight.normal,
                                           ),
                                         ),
@@ -988,48 +1029,51 @@ class _DocumentsTab extends StatelessWidget {
                               ),
                             ),
                           ),
-                          SizedBox(height: width * 0.015),
-                          Text(
+                          const SizedBox(height: 6),
+                          const Text(
                             'Images, PDF, or any other file.',
                             style: TextStyle(
-                              color: colorsList.mutedTextColor,
-                              fontSize: width.fontSizeW(0.024),
+                              fontFamily: 'Roboto',
+                              color: Color(0xFF94A3B8),
+                              fontSize: 11,
+                              fontWeight: FontWeight.normal,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    SizedBox(width: width * 0.025),
+                    const SizedBox(width: 10),
                     ElevatedButton.icon(
                       onPressed: controller.isUploading.value
                           ? null
                           : controller.uploadDocument,
                       icon: controller.isUploading.value
-                          ? SizedBox(
-                              width: width * 0.04,
-                              height: width * 0.04,
-                              child: const CircularProgressIndicator(
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(
                                 strokeWidth: 2,
                                 color: Colors.white,
                               ),
                             )
-                          : Icon(
+                          : const Icon(
                               Icons.cloud_upload_outlined,
-                              size: width * 0.045,
+                              size: 18,
                             ),
-                      label: Text(
+                      label: const Text(
                         'Upload',
                         style: TextStyle(
-                          fontWeight: FontWeight.normal,
-                          fontSize: width.fontSizeW(0.03),
+                          fontFamily: 'Roboto',
+                          fontWeight: FontWeight.w500,
+                          fontSize: 13,
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: colorsList.colorButton,
                         foregroundColor: Colors.white,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.03,
-                          vertical: width * 0.035,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 12,
                         ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
@@ -1041,7 +1085,7 @@ class _DocumentsTab extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(height: width * 0.035),
+          const SizedBox(height: 14),
           if (controller.isLoadingDocuments.value &&
               controller.documents.isEmpty)
             const Padding(
@@ -1051,35 +1095,28 @@ class _DocumentsTab extends StatelessWidget {
           else if (controller.documents.isEmpty)
             Container(
               width: double.infinity,
-              padding: EdgeInsets.symmetric(vertical: width * 0.12),
+              padding: const EdgeInsets.symmetric(vertical: 40),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(16),
                 border: Border.all(
-                  color: colorsList.borderColor,
-                  style: BorderStyle.solid,
+                  color: const Color(0xFFE2E8F0),
                 ),
               ),
-              child: Column(
+              child: const Column(
                 children: [
-                  Container(
-                    width: width * 0.14,
-                    height: width * 0.14,
-                    decoration: BoxDecoration(
-                      color: colorsList.lightBlue,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      Icons.folder_outlined,
-                      color: colorsList.secondaryText,
-                      size: width * 0.07,
-                    ),
+                  Icon(
+                    Icons.folder_outlined,
+                    color: Color(0xFF94A3B8),
+                    size: 40,
                   ),
-                  SizedBox(height: width * 0.03),
+                  SizedBox(height: 10),
                   Text(
                     'No documents attached.',
                     style: TextStyle(
-                      color: colorsList.secondaryText,
-                      fontSize: width.fontSizeW(0.034),
+                      fontFamily: 'Roboto',
+                      color: Color(0xFF64748B),
+                      fontSize: 14,
+                      fontWeight: FontWeight.normal,
                     ),
                   ),
                 ],
@@ -1088,7 +1125,7 @@ class _DocumentsTab extends StatelessWidget {
           else
             ...controller.documents.map((doc) {
               return Padding(
-                padding: EdgeInsets.only(bottom: width * 0.025),
+                padding: const EdgeInsets.only(bottom: 10),
                 child: _DocumentCard(
                   document: doc,
                   date: controller.formatDate(doc.createdAt),
@@ -1115,12 +1152,13 @@ class _DocumentsTab extends StatelessWidget {
       () => Scaffold(
         backgroundColor: colorsList.backgroundColor,
         appBar: AppBar(
-          backgroundColor: colorsList.colorWhite,
+          backgroundColor: const Color(0xFFF8FAFC),
           title: Text(
             document.documentType,
-            style: TextStyle(
-              color: colorsList.primaryText,
-              fontWeight: FontWeight.normal,
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              color: Color(0xFF0A2342),
+              fontWeight: FontWeight.w500,
             ),
           ),
         ),
@@ -1136,32 +1174,35 @@ class _DocumentsTab extends StatelessWidget {
                       if (progress == null) return child;
                       return const Center(child: CircularProgressIndicator());
                     },
-                    errorBuilder: (_, _, _) => Center(
+                    errorBuilder: (context, error, stackTrace) => const Center(
                       child: Text(
                         'Unable to load preview.',
-                        style: TextStyle(color: colorsList.secondaryText),
+                        style: TextStyle(
+                            fontFamily: 'Roboto',
+                            color: Color(0xFF64748B)),
                       ),
                     ),
                   ),
                 ),
               )
-            : Center(
+            : const Center(
                 child: Padding(
-                  padding: const EdgeInsets.all(24),
+                  padding: EdgeInsets.all(24),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
                         Icons.insert_drive_file_outlined,
                         size: 48,
-                        color: colorsList.secondaryText,
+                        color: Color(0xFF94A3B8),
                       ),
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12),
                       Text(
                         'Preview is not available for this file type.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: colorsList.secondaryText,
+                          fontFamily: 'Roboto',
+                          color: Color(0xFF64748B),
                           fontSize: 15,
                         ),
                       ),
@@ -1189,9 +1230,10 @@ class _DocumentsTab extends StatelessWidget {
             ),
             TextButton(
               onPressed: () => Get.back(result: true),
-              child: Text('Delete',
-                  style: TextStyle(
-                  color: colorsList.red)),
+              child: Text(
+                'Delete',
+                style: TextStyle(color: colorsList.red),
+              ),
             ),
           ],
         ),
@@ -1219,22 +1261,20 @@ class _DocumentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Container(
-      padding: EdgeInsets.all(width * 0.035),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colorsList.borderColor),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
       ),
       child: Row(
         children: [
           Container(
-            width: width * 0.11,
-            height: width * 0.11,
+            width: 40,
+            height: 40,
             decoration: BoxDecoration(
-              color: colorsList.lightBlue,
+              color: const Color(0xFFEFF6FF),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
@@ -1243,30 +1283,32 @@ class _DocumentCard extends StatelessWidget {
                   : document.isImage
                   ? Icons.image_outlined
                   : Icons.insert_drive_file_outlined,
-              color: colorsList.colorButton,
-              size: width * 0.05,
+              color: const Color(0xFF2563EB),
+              size: 20,
             ),
           ),
-          SizedBox(width: width * 0.03),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   document.documentType,
-                  style: TextStyle(
-                    color: colorsList.primaryText,
-                    fontSize: width.fontSizeW(0.034),
-                    fontWeight: FontWeight.normal,
+                  style: const TextStyle(
+                    fontFamily: 'Roboto',
+                    color: Color(0xFF0A2342),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
                 if (date.isNotEmpty) ...[
-                  SizedBox(height: width * 0.008),
+                  const SizedBox(height: 2),
                   Text(
                     date,
-                    style: TextStyle(
-                      color: colorsList.secondaryText,
-                      fontSize: width.fontSizeW(0.026),
+                    style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      color: Color(0xFF64748B),
+                      fontSize: 11,
                     ),
                   ),
                 ],
@@ -1275,18 +1317,18 @@ class _DocumentCard extends StatelessWidget {
           ),
           IconButton(
             onPressed: onPreview,
-            icon: Icon(
+            icon: const Icon(
               Icons.visibility_outlined,
-              color: colorsList.secondaryText,
-              size: width * 0.055,
+              color: Color(0xFF64748B),
+              size: 20,
             ),
           ),
           IconButton(
             onPressed: onDelete,
-            icon: Icon(
+            icon: const Icon(
               Icons.delete_outline_rounded,
-              color: colorsList.secondaryText,
-              size: width * 0.055,
+              color: Color(0xFF64748B),
+              size: 20,
             ),
           ),
         ],
@@ -1302,7 +1344,7 @@ class _HistoryTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
+    final rs = context.rs;
 
     return Obx(() {
       if (controller.isLoadingHistory.value && controller.history.isEmpty) {
@@ -1310,60 +1352,65 @@ class _HistoryTab extends StatelessWidget {
       }
 
       if (controller.history.isEmpty) {
-        return Center(
+        return const Center(
           child: Text(
             'No history yet.',
             style: TextStyle(
-              color: colorsList.secondaryText,
-              fontSize: width.fontSizeW(0.034),
+              fontFamily: 'Roboto',
+              color: Color(0xFF64748B),
+              fontSize: 14,
+              fontWeight: FontWeight.normal,
             ),
           ),
         );
       }
 
       return ListView(
-        padding: EdgeInsets.all(width * 0.045),
+        padding: EdgeInsets.all(rs.pagePaddingH),
         children: [
           Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: width * 0.035,
-              vertical: width * 0.02,
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 8,
             ),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: colorsList.borderColor),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: const Color(0xFFE2E8F0)),
             ),
             child: Column(
               children: controller.history.map((entry) {
                 return Padding(
-                  padding: EdgeInsets.symmetric(vertical: width * 0.025),
+                  padding: const EdgeInsets.symmetric(vertical: 10),
                   child: Row(
                     children: [
                       Container(
-                        width: width * 0.022,
-                        height: width * 0.022,
+                        width: 8,
+                        height: 8,
                         decoration: const BoxDecoration(
-                          color: colorsList.colorButton,
+                          color: Color(0xFF2563EB),
                           shape: BoxShape.circle,
                         ),
                       ),
-                      SizedBox(width: width * 0.03),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: Text(
                           entry.title,
-                          style: TextStyle(
-                            color: colorsList.primaryText,
-                            fontSize: width.fontSizeW(0.034),
+                          style: const TextStyle(
+                            fontFamily: 'Roboto',
+                            color: Color(0xFF0A2342),
+                            fontSize: 13,
                             fontWeight: FontWeight.normal,
                           ),
                         ),
                       ),
                       Text(
                         controller.formatDateTime(entry.changedAt),
-                        style: TextStyle(
-                          color: colorsList.secondaryText,
-                          fontSize: width.fontSizeW(0.026),
+                        style: const TextStyle(
+                          fontFamily: 'Roboto',
+                          color: Color(0xFF64748B),
+                          fontSize: 11,
+                          fontWeight: FontWeight.normal,
                         ),
                       ),
                     ],
@@ -1399,22 +1446,22 @@ class _EmptyDetailsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: width * 0.1),
+      padding: const EdgeInsets.symmetric(vertical: 36),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colorsList.borderColor),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
       ),
       child: Text(
         message,
         textAlign: TextAlign.center,
-        style: TextStyle(
-          color: colorsList.secondaryText,
-          fontSize: width.fontSizeW(0.033),
+        style: const TextStyle(
+          fontFamily: 'Roboto',
+          color: Color(0xFF64748B),
+          fontSize: 13,
+          fontWeight: FontWeight.normal,
         ),
       ),
     );
@@ -1428,18 +1475,16 @@ class _DetailsPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(
-        horizontal: width * 0.035,
-        vertical: width * 0.01,
+      padding: const EdgeInsets.symmetric(
+        horizontal: 16,
+        vertical: 4,
       ),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colorsList.borderColor),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
       ),
       child: Column(children: children),
     );
@@ -1454,14 +1499,12 @@ class _DetailRowPair extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Container(
-      padding: EdgeInsets.symmetric(vertical: width * 0.028),
-      decoration: BoxDecoration(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: const BoxDecoration(
         border: Border(
           bottom: BorderSide(
-            color: colorsList.borderColor.withValues(alpha: 0.8),
+            color: Color(0xFFF1F5F9),
           ),
         ),
       ),
@@ -1469,7 +1512,7 @@ class _DetailRowPair extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(child: _DetailTile(item: left)),
-          SizedBox(width: width * 0.04),
+          const SizedBox(width: 16),
           Expanded(
             child: right == null
                 ? const SizedBox.shrink()
@@ -1489,18 +1532,16 @@ class _DetailTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Container(
       width: fullWidth ? double.infinity : null,
       padding: fullWidth
-          ? EdgeInsets.symmetric(vertical: width * 0.028)
+          ? const EdgeInsets.symmetric(vertical: 12)
           : EdgeInsets.zero,
       decoration: fullWidth
-          ? BoxDecoration(
+          ? const BoxDecoration(
               border: Border(
                 bottom: BorderSide(
-                  color: colorsList.borderColor.withValues(alpha: 0.8),
+                  color: Color(0xFFF1F5F9),
                 ),
               ),
             )
@@ -1510,20 +1551,22 @@ class _DetailTile extends StatelessWidget {
         children: [
           Text(
             item.label.toUpperCase(),
-            style: TextStyle(
-              color: colorsList.mutedTextColor,
-              fontSize: width.fontSizeW(0.021),
-              fontWeight: FontWeight.normal,
-              letterSpacing: 0.35,
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              color: Color(0xFF94A3B8),
+              fontSize: 10,
+              fontWeight: FontWeight.w500,
+              letterSpacing: 0.5,
             ),
           ),
-          SizedBox(height: width * 0.01),
+          const SizedBox(height: 2),
           Text(
             item.value,
-            style: TextStyle(
-              color: colorsList.primaryText,
-              fontSize: width.fontSizeW(0.033),
-              fontWeight: FontWeight.normal,
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              color: Color(0xFF0A2342),
+              fontSize: 13,
+              fontWeight: FontWeight.w500,
               height: 1.25,
             ),
           ),
@@ -1536,14 +1579,14 @@ class _DetailTile extends StatelessWidget {
 Color _statusColor(String status) {
   switch (status.toLowerCase().replaceAll(' ', '_')) {
     case 'active':
-      return colorsList.green;
+      return const Color(0xFF12B886);
     case 'under_repair':
-      return colorsList.orange;
+      return const Color(0xFFF59E0B);
     case 'sold':
-      return colorsList.blue;
+      return const Color(0xFF2563EB);
     case 'scrapped':
     case 'archived':
-      return colorsList.secondaryText;
+      return const Color(0xFF64748B);
     default:
       return colorsList.colorButton;
   }
