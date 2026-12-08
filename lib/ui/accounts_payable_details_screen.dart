@@ -18,48 +18,61 @@ class _AccountsPayableDetailsScreenState
   final AccountsPayableDetailsController controller =
       Get.put(AccountsPayableDetailsController());
 
+  static const Color _navyText = Color(0xFF0A2342);
+  static const Color _secondaryText = Color(0xFF64748B);
+  static const Color _cardBorder = Color(0xFFE2E8F0);
+
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+    final rs = context.rs;
+    final isTab = rs.isTablet;
 
     return Scaffold(
-      backgroundColor: colorsList.backgroundColor,
+      backgroundColor: const Color(0xFFF8FAFC),
 
       // ==========================================================
-      // APP BAR
+      // APP BAR (POLISHED DESIGN WITH CIRCULAR BACK BUTTON)
       // ==========================================================
-
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFFF8FAFC),
         elevation: 0,
-        surfaceTintColor: Colors.white,
-        leading: IconButton(
-          onPressed: () => Get.back(),
-          icon: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: colorsList.iconColor,
-            size: 20,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+        leading: Container(
+          margin: const EdgeInsets.all(8),
+          decoration: const BoxDecoration(
+            color: Color(0xFFEFF6FF),
+            shape: BoxShape.circle,
+          ),
+          child: IconButton(
+            onPressed: Get.back,
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              size: 18,
+              color: _navyText,
+            ),
           ),
         ),
         title: Obx(() {
           final billNum = controller.bill.value?.invoiceNumber ?? '';
           return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
+              Text(
                 'Payable Bill Details',
                 style: TextStyle(
-                  color: colorsList.textColor,
-                  fontSize: 18,
-                  fontWeight: FontWeight.normal,
+                  fontFamily: 'Roboto',
+                  color: _navyText,
+                  fontSize: rs.sp(16),
+                  fontWeight: FontWeight.w500,
                 ),
               ),
               Text(
                 billNum.isNotEmpty ? '#$billNum' : 'Bill Details',
-                style: TextStyle(
-                  color: colorsList.textHintColor,
-                  fontSize: width * 0.030,
+                style: const TextStyle(
+                  fontFamily: 'Roboto',
+                  color: _secondaryText,
+                  fontSize: 12,
                   fontWeight: FontWeight.normal,
                 ),
               ),
@@ -69,9 +82,8 @@ class _AccountsPayableDetailsScreenState
       ),
 
       // ==========================================================
-      // BODY
+      // BODY (RESPONSIVE FULL WIDTH)
       // ==========================================================
-
       body: Obx(() {
         final bill = controller.bill.value;
 
@@ -80,8 +92,10 @@ class _AccountsPayableDetailsScreenState
             child: Text(
               'Payable bill information not available.',
               style: TextStyle(
-                color: colorsList.textHintColor,
+                fontFamily: 'Roboto',
+                color: _secondaryText,
                 fontSize: 15,
+                fontWeight: FontWeight.normal,
               ),
             ),
           );
@@ -120,187 +134,208 @@ class _AccountsPayableDetailsScreenState
           child: Column(
             children: [
               Expanded(
-                child: SingleChildScrollView(
-                  physics: const BouncingScrollPhysics(),
+                child: ResponsivePage(
+                  maxWidth: rs.isPhone ? null : double.infinity,
                   padding: EdgeInsets.fromLTRB(
-                    width * 0.045,
-                    height * 0.018,
-                    width * 0.045,
-                    height * 0.04,
+                    rs.isPhone ? rs.pagePaddingH : 16.0,
+                    rs.s(8),
+                    rs.isPhone ? rs.pagePaddingH : 16.0,
+                    rs.s(32),
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // ====================================================
-                      // 1. HEADER SUPPLIER & BILL CARD
-                      // ====================================================
-
-                      Container(
-                        width: double.infinity,
-                        padding: EdgeInsets.all(width * 0.045),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: const Color(0xFFE4EAF1)),
-                        ),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              width: width * 0.12,
-                              height: width * 0.12,
-                              decoration: BoxDecoration(
-                                color: colorsList.colorBoxDecoration,
-                                borderRadius: BorderRadius.circular(12),
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // ====================================================
+                        // 1. HEADER SUPPLIER & BILL CARD
+                        // ====================================================
+                        Container(
+                          width: double.infinity,
+                          padding: EdgeInsets.all(isTab ? 18 : rs.s(16)),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: _cardBorder),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.02),
+                                blurRadius: 8,
+                                offset: const Offset(0, 2),
                               ),
-                              child: const Icon(
-                                Icons.receipt_long_rounded,
-                                color: colorsList.iconColor,
-                                size: 24,
-                              ),
-                            ),
-                            SizedBox(width: width * 0.035),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    bill.invoiceNumber ?? 'No Bill Number',
-                                    style: TextStyle(
-                                      fontSize: width * 0.042,
-                                      fontWeight: FontWeight.normal,
-                                      color: colorsList.textColor,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    supplierName,
-                                    style: TextStyle(
-                                      fontSize: width * 0.032,
-                                      color: colorsList.secondaryTextColor,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 4,
-                              ),
-                              decoration: BoxDecoration(
-                                color: statusColor.withValues(alpha: 0.10),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Text(
-                                displayStatus,
-                                style: TextStyle(
-                                  fontSize: width * 0.028,
-                                  color: statusColor,
-                                  fontWeight: FontWeight.normal,
+                            ],
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: 44,
+                                height: 44,
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFEFF6FF),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(color: const Color(0xFFBFDBFE)),
+                                ),
+                                child: const Icon(
+                                  Icons.receipt_long_rounded,
+                                  color: Color(0xFF2563EB),
+                                  size: 22,
                                 ),
                               ),
-                            ),
-                          ],
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      bill.invoiceNumber ?? 'No Bill Number',
+                                      style: TextStyle(
+                                        fontFamily: 'Roboto',
+                                        fontSize: isTab ? 16 : rs.sp(16),
+                                        fontWeight: FontWeight.w500,
+                                        color: _navyText,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      supplierName,
+                                      style: TextStyle(
+                                        fontFamily: 'Roboto',
+                                        fontSize: isTab ? 13 : rs.sp(13),
+                                        fontWeight: FontWeight.normal,
+                                        color: _secondaryText,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: statusColor.withValues(alpha: 0.10),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: Text(
+                                  displayStatus,
+                                  style: TextStyle(
+                                    fontFamily: 'Roboto',
+                                    fontSize: isTab ? 11 : rs.sp(11),
+                                    color: statusColor,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
 
-                      SizedBox(height: height * 0.018),
+                        const SizedBox(height: 16),
 
-                      // ====================================================
-                      // 2. FINANCIAL SUMMARY GRID (4 BOXES)
-                      // ====================================================
+                        // ====================================================
+                        // 2. FINANCIAL SUMMARY GRID (4 BOXES)
+                        // ====================================================
+                        _sectionTitle('Financial Summary', isTab),
+                        const SizedBox(height: 8),
 
-                      _sectionTitle('Financial Summary', width),
-                      const SizedBox(height: 8),
-
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _statBox(
-                              'Total Amount',
-                              controller.formatCurrency(
-                                  bill.totalAmount, bill.currency),
-                              width,
-                            ),
-                          ),
-                          SizedBox(width: width * 0.025),
-                          Expanded(
-                            child: _statBox(
-                              'Balance Remaining',
-                              controller.formatCurrency(
-                                  bill.remainingAmount, bill.currency),
-                              width,
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      SizedBox(height: width * 0.025),
-
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _statBox(
-                              'Net Amount',
-                              controller.formatCurrency(
-                                  bill.netAmount, bill.currency),
-                              width,
-                            ),
-                          ),
-                          SizedBox(width: width * 0.025),
-                          Expanded(
-                            child: _statBox(
-                              'VAT Amount',
-                              controller.formatCurrency(
-                                  bill.vatAmount, bill.currency),
-                              width,
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      SizedBox(height: height * 0.022),
-
-                      // ====================================================
-                      // 3. BILL INFORMATION DETAILS CARD
-                      // ====================================================
-
-                      _sectionTitle('Bill Information', width),
-                      const SizedBox(height: 8),
-
-                      Container(
-                        width: double.infinity,
-                        padding: EdgeInsets.all(width * 0.045),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(14),
-                          border: Border.all(color: const Color(0xFFE4EAF1)),
-                        ),
-                        child: Column(
+                        Row(
                           children: [
-                            _detailRow('Issue Date', _formatDate(bill.invoiceDate ?? bill.date), width),
-                            _detailRow('Due Date', _formatDate(bill.dueDate), width),
-                            _detailRow('Expense Category', bill.expenseCategory ?? '—', width),
-                            _detailRow('Expense Account', bill.expenseAccountCode ?? '—', width),
-                            _detailRow(
-                              'VAT Rate',
-                              bill.vatRatePercent != null ? '${_formatNum(bill.vatRatePercent!)}%' : '—',
-                              width,
+                            Expanded(
+                              child: _statBox(
+                                'Total Amount',
+                                controller.formatCurrency(
+                                    bill.totalAmount, bill.currency),
+                                isTab,
+                              ),
                             ),
-                            _detailRow('VAT Review Status', bill.vatReviewStatus ?? '—', width),
-                            _detailRow('Days Overdue', bill.daysOverdue != null ? '${bill.daysOverdue} days' : '0 days', width),
-                            _detailRow('File Name', bill.fileName ?? '—', width, showBorder: supplierAddress.isNotEmpty || (bill.supplierEmail ?? '').isNotEmpty),
-                            if (supplierAddress.isNotEmpty)
-                              _detailRow('Supplier Address', supplierAddress, width, showBorder: (bill.supplierEmail ?? '').isNotEmpty),
-                            if ((bill.supplierEmail ?? '').isNotEmpty)
-                              _detailRow('Supplier Email', bill.supplierEmail!, width, showBorder: (bill.supplierPhone ?? '').isNotEmpty),
-                            if ((bill.supplierPhone ?? '').isNotEmpty)
-                              _detailRow('Supplier Phone', bill.supplierPhone!, width, showBorder: false),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: _statBox(
+                                'Balance Remaining',
+                                controller.formatCurrency(
+                                    bill.remainingAmount, bill.currency),
+                                isTab,
+                              ),
+                            ),
                           ],
                         ),
-                      ),
-                    ],
+
+                        const SizedBox(height: 12),
+
+                        Row(
+                          children: [
+                            Expanded(
+                              child: _statBox(
+                                'Net Amount',
+                                controller.formatCurrency(
+                                    bill.netAmount, bill.currency),
+                                isTab,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: _statBox(
+                                'VAT Amount',
+                                controller.formatCurrency(
+                                    bill.vatAmount, bill.currency),
+                                isTab,
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        // ====================================================
+                        // 3. BILL INFORMATION DETAILS CARD
+                        // ====================================================
+                        _sectionTitle('Bill Information', isTab),
+                        const SizedBox(height: 8),
+
+                        Container(
+                          width: double.infinity,
+                          padding: EdgeInsets.all(isTab ? 18 : rs.s(16)),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: _cardBorder),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.02),
+                                blurRadius: 8,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            children: [
+                              _detailRow('Issue Date', _formatDate(bill.invoiceDate ?? bill.date), isTab),
+                              _detailRow('Due Date', _formatDate(bill.dueDate), isTab),
+                              _detailRow('Expense Category', bill.expenseCategory ?? '—', isTab),
+                              _detailRow('Expense Account', bill.expenseAccountCode ?? '—', isTab),
+                              _detailRow(
+                                'VAT Rate',
+                                bill.vatRatePercent != null ? '${_formatNum(bill.vatRatePercent!)}%' : '—',
+                                isTab,
+                              ),
+                              _detailRow('VAT Review Status', bill.vatReviewStatus ?? '—', isTab),
+                              _detailRow('Days Overdue', bill.daysOverdue != null ? '${bill.daysOverdue} days' : '0 days', isTab),
+                              _detailRow('File Name', bill.fileName ?? '—', isTab, showBorder: supplierAddress.isNotEmpty || (bill.supplierEmail ?? '').isNotEmpty),
+                              if (supplierAddress.isNotEmpty)
+                                _detailRow('Supplier Address', supplierAddress, isTab, showBorder: (bill.supplierEmail ?? '').isNotEmpty),
+                              if ((bill.supplierEmail ?? '').isNotEmpty)
+                                _detailRow('Supplier Email', bill.supplierEmail!, isTab, showBorder: (bill.supplierPhone ?? '').isNotEmpty),
+                              if ((bill.supplierPhone ?? '').isNotEmpty)
+                                _detailRow('Supplier Phone', bill.supplierPhone!, isTab, showBorder: false),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 80),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -308,18 +343,18 @@ class _AccountsPayableDetailsScreenState
               // ==========================================================
               // BOTTOM ACTIONS BAR (DELETE & PAY BILL)
               // ==========================================================
-
               Container(
+                width: double.infinity,
                 padding: EdgeInsets.fromLTRB(
-                  width * 0.045,
-                  height * 0.012,
-                  width * 0.045,
-                  height * 0.02,
+                  rs.isPhone ? rs.pagePaddingH : 16.0,
+                  12,
+                  rs.isPhone ? rs.pagePaddingH : 16.0,
+                  16,
                 ),
                 decoration: const BoxDecoration(
                   color: Colors.white,
                   border: Border(
-                    top: BorderSide(color: Color(0xFFE5EAF0)),
+                    top: BorderSide(color: _cardBorder),
                   ),
                 ),
                 child: Row(
@@ -330,21 +365,31 @@ class _AccountsPayableDetailsScreenState
                           onPressed: controller.isDeleting.value
                               ? null
                               : controller.deleteBill,
-                          icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                          icon: controller.isDeleting.value
+                              ? const SizedBox(
+                                  width: 16,
+                                  height: 16,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: Colors.white,
+                                  ),
+                                )
+                              : const Icon(Icons.delete_outline_rounded, size: 18),
                           label: Text(
                             controller.isDeleting.value
                                 ? 'Deleting...'
                                 : 'Delete',
                             style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.normal,
+                              fontFamily: 'Roboto',
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFFDC2626),
                             foregroundColor: Colors.white,
                             elevation: 0,
-                            minimumSize: Size(0, height * 0.055),
+                            padding: EdgeInsets.symmetric(vertical: rs.isPhone ? 12 : 14),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
                             ),
@@ -353,7 +398,7 @@ class _AccountsPayableDetailsScreenState
                       ),
                     ),
 
-                    SizedBox(width: width * 0.03),
+                    const SizedBox(width: 12),
 
                     Expanded(
                       child: ElevatedButton.icon(
@@ -362,15 +407,16 @@ class _AccountsPayableDetailsScreenState
                         label: const Text(
                           'Pay bill',
                           style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.normal,
+                            fontFamily: 'Roboto',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: colorsList.colorButton,
                           foregroundColor: Colors.white,
                           elevation: 0,
-                          minimumSize: Size(0, height * 0.055),
+                          padding: EdgeInsets.symmetric(vertical: rs.isPhone ? 12 : 14),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),
                           ),
@@ -388,7 +434,7 @@ class _AccountsPayableDetailsScreenState
   }
 
   // ================================================================
-  // MAKE PAYMENT DIALOG (MATCHES WEB SCREENSHOT)
+  // MAKE PAYMENT DIALOG
   // ================================================================
 
   void _showMakePaymentDialog(BuildContext context, AccountsPayableModel bill) {
@@ -412,9 +458,10 @@ class _AccountsPayableDetailsScreenState
                     const Text(
                       'Make Payment',
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         fontSize: 18,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF0A2342),
+                        fontWeight: FontWeight.w500,
+                        color: _navyText,
                       ),
                     ),
                     IconButton(
@@ -464,7 +511,9 @@ class _AccountsPayableDetailsScreenState
                 const Text(
                   'Payment method',
                   style: TextStyle(
+                    fontFamily: 'Roboto',
                     fontSize: 13,
+                    fontWeight: FontWeight.normal,
                     color: Color(0xFF64748B),
                   ),
                 ),
@@ -492,8 +541,10 @@ class _AccountsPayableDetailsScreenState
                                 child: Text(
                                   method,
                                   style: const TextStyle(
-                                    fontSize: 14,
-                                    color: Color(0xFF0A2342),
+                                    fontFamily: 'Roboto',
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.normal,
+                                    color: _navyText,
                                   ),
                                 ),
                               ),
@@ -525,7 +576,14 @@ class _AccountsPayableDetailsScreenState
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                        child: const Text('Cancel'),
+                        child: const Text(
+                          'Cancel',
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -553,7 +611,14 @@ class _AccountsPayableDetailsScreenState
                                     color: Colors.white,
                                   ),
                                 )
-                              : const Text('Confirm Payment'),
+                              : const Text(
+                                  'Confirm Payment',
+                                  style: TextStyle(
+                                    fontFamily: 'Roboto',
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
                         ),
                       ),
                     ),
@@ -574,7 +639,9 @@ class _AccountsPayableDetailsScreenState
         Text(
           label,
           style: const TextStyle(
+            fontFamily: 'Roboto',
             fontSize: 13,
+            fontWeight: FontWeight.normal,
             color: Color(0xFF64748B),
           ),
         ),
@@ -586,9 +653,10 @@ class _AccountsPayableDetailsScreenState
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
+              fontFamily: 'Roboto',
               fontSize: isBold ? 14 : 13,
-              fontWeight: isBold ? FontWeight.w700 : FontWeight.normal,
-              color: const Color(0xFF0A2342),
+              fontWeight: isBold ? FontWeight.w500 : FontWeight.normal,
+              color: _navyText,
             ),
           ),
         ),
@@ -600,42 +668,53 @@ class _AccountsPayableDetailsScreenState
   // HELPER WIDGETS
   // ================================================================
 
-  Widget _sectionTitle(String title, double width) {
+  Widget _sectionTitle(String title, bool isTab) {
     return Text(
       title,
       style: TextStyle(
-        color: colorsList.textColor,
-        fontSize: 16,
-        fontWeight: FontWeight.normal,
+        fontFamily: 'Roboto',
+        color: _navyText,
+        fontSize: isTab ? 15 : 16,
+        fontWeight: FontWeight.w600,
       ),
     );
   }
 
-  Widget _statBox(String label, String value, double width) {
+  Widget _statBox(String label, String value, bool isTab) {
     return Container(
-      padding: EdgeInsets.all(width * 0.035),
+      padding: EdgeInsets.all(isTab ? 14 : 14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE4EAF1)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _cardBorder),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             label,
-            style: TextStyle(
-              fontSize: width * 0.027,
-              color: colorsList.textHintColor,
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              fontSize: 11,
+              fontWeight: FontWeight.normal,
+              color: _secondaryText,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           Text(
             value,
-            style: TextStyle(
-              fontSize: width * 0.034,
-              fontWeight: FontWeight.normal,
-              color: colorsList.textColor,
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              fontSize: 16,
+              fontWeight: FontWeight.w500,
+              color: _navyText,
             ),
           ),
         ],
@@ -646,11 +725,11 @@ class _AccountsPayableDetailsScreenState
   Widget _detailRow(
     String label,
     String value,
-    double width, {
+    bool isTab, {
     bool showBorder = true,
   }) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: width * 0.028),
+      padding: EdgeInsets.symmetric(vertical: isTab ? 10 : 12),
       decoration: showBorder
           ? const BoxDecoration(
               border: Border(
@@ -663,9 +742,11 @@ class _AccountsPayableDetailsScreenState
         children: [
           Text(
             label,
-            style: TextStyle(
-              fontSize: width * 0.031,
-              color: colorsList.textHintColor,
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              fontSize: 13,
+              fontWeight: FontWeight.normal,
+              color: _secondaryText,
             ),
           ),
           const SizedBox(width: 12),
@@ -675,10 +756,11 @@ class _AccountsPayableDetailsScreenState
               textAlign: TextAlign.right,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.normal,
-                color: colorsList.textColor,
+              style: const TextStyle(
+                fontFamily: 'Roboto',
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+                color: _navyText,
               ),
             ),
           ),

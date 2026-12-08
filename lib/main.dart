@@ -2,7 +2,7 @@ import 'package:docelix_mobileapp/config/api_constants.dart';
 import 'package:docelix_mobileapp/core/responsive/responsive.dart';
 import 'package:docelix_mobileapp/introPages/Intro_screen.dart';
 import 'package:docelix_mobileapp/models/purchase_invoices_model.dart';
-import 'package:docelix_mobileapp/ui/accounts_payable_screen.dart';
+import 'package:docelix_mobileapp/ui/dashboard_ui/accounts_payable_screen.dart';
 import 'package:docelix_mobileapp/ui/dashboard_ui/accounts_receivable_screen.dart';
 import 'package:docelix_mobileapp/ui/customers_ui/add_customer_screen.dart';
 import 'package:docelix_mobileapp/ui/inventory_ui/add_item_screen.dart';
