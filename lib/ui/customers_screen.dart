@@ -15,6 +15,8 @@ class CustomersScreen extends StatefulWidget {
 class _CustomersScreenState extends State<CustomersScreen> {
   final ClientsController controller = Get.put(ClientsController());
 
+  static const Color _navyText = Color(0xFF0A2342);
+
   @override
   Widget build(BuildContext context) {
     final rs = context.rs;
@@ -23,6 +25,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
       backgroundColor: colorsList.backgroundColor,
       body: SafeArea(
         child: ResponsivePage(
+          maxWidth: rs.isPhone ? null : double.infinity,
           padding: EdgeInsets.zero,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -56,9 +59,10 @@ class _CustomersScreenState extends State<CustomersScreen> {
                         'Customers',
                         textAlign: TextAlign.center,
                         style: TextStyle(
-                          color: const Color(0xFF0A2342),
+                          fontFamily: 'Roboto',
+                          color: _navyText,
                           fontSize: rs.sp(18),
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
@@ -85,17 +89,20 @@ class _CustomersScreenState extends State<CustomersScreen> {
                           Text(
                             'Customers',
                             style: TextStyle(
-                              color: const Color(0xFF0A2342),
+                              fontFamily: 'Roboto',
+                              color: _navyText,
                               fontSize: rs.sp(22),
-                              fontWeight: FontWeight.bold,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                           SizedBox(height: rs.s(2)),
                           Text(
                             'Manage, track, and organize your customer profiles.',
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               color: const Color(0xFF64748B),
                               fontSize: rs.sp(12),
+                              fontWeight: FontWeight.normal,
                             ),
                           ),
                         ],
@@ -115,6 +122,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
                         child: Text(
                           '${controller.clients.length} Total',
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             color: const Color(0xFF2563EB),
                             fontSize: rs.sp(11),
                             fontWeight: FontWeight.w600,
@@ -160,14 +168,18 @@ class _CustomersScreenState extends State<CustomersScreen> {
                         child: TextField(
                           onChanged: controller.searchClients,
                           style: TextStyle(
-                            color: const Color(0xFF0A2342),
+                            fontFamily: 'Roboto',
+                            color: _navyText,
                             fontSize: rs.sp(13),
+                            fontWeight: FontWeight.normal,
                           ),
                           decoration: const InputDecoration(
                             hintText: 'Search customer name, email, phone...',
                             hintStyle: TextStyle(
+                              fontFamily: 'Roboto',
                               color: Color(0xFF94A3B8),
                               fontSize: 13,
+                              fontWeight: FontWeight.normal,
                             ),
                             border: InputBorder.none,
                             isDense: true,
@@ -220,8 +232,10 @@ class _CustomersScreenState extends State<CustomersScreen> {
                                   ? 'No matching customers found.'
                                   : 'No customers available.',
                               style: TextStyle(
+                                fontFamily: 'Roboto',
                                 color: colorsList.textHintColor,
                                 fontSize: rs.sp(15),
+                                fontWeight: FontWeight.normal,
                               ),
                             ),
                           ),
@@ -270,7 +284,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
                         crossAxisSpacing: rs.s(12),
                         mainAxisSpacing: rs.s(12),
                         childAspectRatio: rs.isTablet
-                            ? (rs.isLandscape ? 1.65 : 1.25)
+                            ? (rs.isLandscape ? 1.65 : 1.95)
                             : (rs.isLandscape ? 2.6 : 1.8),
                       ),
                       itemCount: clients.length,
@@ -310,8 +324,9 @@ class _CustomersScreenState extends State<CustomersScreen> {
         label: Text(
           'Add Customer',
           style: TextStyle(
+            fontFamily: 'Roboto',
             fontSize: rs.sp(15),
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
@@ -340,7 +355,12 @@ class _CustomersScreenState extends State<CustomersScreen> {
                     children: [
                       Text(
                         client.name.isNotEmpty ? client.name : 'Customer #${client.id}',
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                        style: const TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: _navyText,
+                        ),
                       ),
                       IconButton(
                         onPressed: () => Navigator.pop(ctx),
@@ -352,7 +372,14 @@ class _CustomersScreenState extends State<CustomersScreen> {
                 const Divider(height: 1, color: Color(0xFFF1F5F9)),
                 ListTile(
                   leading: const Icon(Icons.visibility_outlined, color: Color(0xFF2563EB)),
-                  title: const Text('View Customer Details'),
+                  title: const Text(
+                    'View Customer Details',
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
                   onTap: () {
                     Navigator.pop(ctx);
                     Get.toNamed('/CustomerDetailsScreen', arguments: client);
@@ -457,8 +484,9 @@ class _CustomersScreenState extends State<CustomersScreen> {
                       child: Text(
                         initials,
                         style: TextStyle(
+                          fontFamily: 'Roboto',
                           fontSize: isTab ? 15 : 16,
-                          fontWeight: FontWeight.bold,
+                          fontWeight: FontWeight.w600,
                           color: const Color(0xFF2563EB),
                         ),
                       ),
@@ -473,9 +501,10 @@ class _CustomersScreenState extends State<CustomersScreen> {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
+                              fontFamily: 'Roboto',
                               fontSize: isTab ? 15 : rs.sp(16),
-                              fontWeight: FontWeight.bold,
-                              color: const Color(0xFF0A2342),
+                              fontWeight: FontWeight.w600,
+                              color: _navyText,
                             ),
                           ),
                           if (contactPerson != null) ...[
@@ -485,7 +514,9 @@ class _CustomersScreenState extends State<CustomersScreen> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
+                                fontFamily: 'Roboto',
                                 fontSize: isTab ? 12 : rs.sp(12),
+                                fontWeight: FontWeight.normal,
                                 color: const Color(0xFF64748B),
                               ),
                             ),
@@ -523,7 +554,9 @@ class _CustomersScreenState extends State<CustomersScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: isTab ? 12.5 : rs.sp(12.5),
+                            fontWeight: FontWeight.normal,
                             color: const Color(0xFF334155),
                           ),
                         ),
@@ -544,7 +577,9 @@ class _CustomersScreenState extends State<CustomersScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: isTab ? 12.5 : rs.sp(12.5),
+                            fontWeight: FontWeight.normal,
                             color: const Color(0xFF334155),
                           ),
                         ),
@@ -565,7 +600,9 @@ class _CustomersScreenState extends State<CustomersScreen> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
+                            fontFamily: 'Roboto',
                             fontSize: isTab ? 12.5 : rs.sp(12.5),
+                            fontWeight: FontWeight.normal,
                             color: const Color(0xFF334155),
                           ),
                         ),
