@@ -70,121 +70,136 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen>
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
+    final rs = context.rs;
 
     return Scaffold(
       backgroundColor: colorsList.backgroundColor,
+
+      // ==========================================================
+      // APP BAR (POLISHED DESIGN WITH CIRCULAR BACK BUTTON)
+      // ==========================================================
       appBar: AppBar(
-        backgroundColor: colorsList.colorWhite,
+        backgroundColor: const Color(0xFFF8FAFC),
         elevation: 0,
         scrolledUnderElevation: 0,
-        surfaceTintColor: colorsList.colorWhite,
-        leading: IconButton(
-          onPressed: Get.back,
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: colorsList.iconColor,
-            size: width * 0.045,
+        centerTitle: true,
+        leading: Container(
+          margin: const EdgeInsets.all(8),
+          decoration: const BoxDecoration(
+            color: Color(0xFFEFF6FF),
+            shape: BoxShape.circle,
+          ),
+          child: IconButton(
+            onPressed: Get.back,
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              size: 18,
+              color: Color(0xFF0A2342),
+            ),
           ),
         ),
         title: Obx(
-              () => Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          () => Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Text(
                 controller.vehicle.value.name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: colorsList.primaryText,
-                  fontSize: width.fontSizeW(0.042),
-                  fontWeight: FontWeight.normal,
+                  fontFamily: 'Roboto',
+                  color: const Color(0xFF0A2342),
+                  fontSize: rs.sp(17),
+                  fontWeight: FontWeight.w600,
                 ),
               ),
               Text(
                 controller.vehicle.value.plateNumber?.isNotEmpty == true
                     ? controller.vehicle.value.plateNumber!
                     : 'No plate',
-                style: TextStyle(
-                  color: colorsList.secondaryText,
-                  fontSize: width.fontSizeW(0.026),
+                style: const TextStyle(
+                  fontFamily: 'Roboto',
+                  color: Color(0xFF64748B),
+                  fontSize: 12,
                   fontWeight: FontWeight.normal,
                 ),
               ),
             ],
           ),
         ),
-        centerTitle: false,
         actions: [
           Obx(
-                () => controller.isLoading.value
-                ? Padding(
-              padding: EdgeInsets.only(right: width * 0.04),
-              child: SizedBox(
-                width: width * 0.05,
-                height: width * 0.05,
-                child: const CircularProgressIndicator(strokeWidth: 2),
-              ),
-            )
+            () => controller.isLoading.value
+                ? const Padding(
+                    padding: EdgeInsets.only(right: 16),
+                    child: SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  )
                 : IconButton(
-              tooltip: 'Refresh',
-              onPressed: controller.refreshAll,
-              icon: Icon(
-                Icons.refresh_rounded,
-                color: colorsList.iconColor,
-                size: width * 0.055,
-              ),
-            ),
+                    tooltip: 'Refresh',
+                    onPressed: controller.refreshAll,
+                    icon: const Icon(
+                      Icons.refresh_rounded,
+                      color: Color(0xFF0A2342),
+                      size: 20,
+                    ),
+                  ),
           ),
+          const SizedBox(width: 4),
         ],
       ),
-      body: Column(
-        children: [
-          Container(
-            width: double.infinity,
-            color: colorsList.colorWhite,
-            child: ResponsivePage(
+
+      // ==========================================================
+      // BODY (RESPONSIVE FULL WIDTH)
+      // ==========================================================
+      body: ResponsivePage(
+        maxWidth: rs.isPhone ? null : double.infinity,
+        padding: EdgeInsets.zero,
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              color: const Color(0xFFF8FAFC),
               padding: EdgeInsets.fromLTRB(
-                context.rs.isPhone ? width * 0.04 : context.rs.pagePaddingH,
-                0,
-                context.rs.isPhone ? width * 0.04 : context.rs.pagePaddingH,
-                width * 0.03,
+                rs.pagePaddingH,
+                rs.s(8),
+                rs.pagePaddingH,
+                rs.s(12),
               ),
               child: _SummaryCard(controller: controller),
             ),
-          ),
-          Container(
-            width: double.infinity,
-            color: colorsList.colorWhite,
-            child: ResponsivePage(
-              padding: EdgeInsets.zero,
+            Container(
+              width: double.infinity,
+              color: Colors.white,
               child: TabBar(
                 controller: tabController,
                 isScrollable: true,
                 tabAlignment: TabAlignment.start,
-                padding: EdgeInsets.symmetric(horizontal: width * 0.02),
-                labelPadding: EdgeInsets.symmetric(horizontal: width * 0.035),
+                padding: EdgeInsets.symmetric(horizontal: rs.s(8)),
+                labelPadding: const EdgeInsets.symmetric(horizontal: 16),
                 labelColor: colorsList.colorButton,
-                unselectedLabelColor: colorsList.mutedTextColor,
+                unselectedLabelColor: const Color(0xFF64748B),
                 indicatorColor: colorsList.colorButton,
                 indicatorWeight: 2.5,
                 indicatorSize: TabBarIndicatorSize.label,
-                dividerColor: colorsList.borderColor,
-                labelStyle: TextStyle(
-                  fontSize: width.fontSizeW(0.032),
-                  fontWeight: FontWeight.normal,
+                dividerColor: const Color(0xFFE2E8F0),
+                labelStyle: const TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
                 ),
-                unselectedLabelStyle: TextStyle(
-                  fontSize: width.fontSizeW(0.032),
+                unselectedLabelStyle: const TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 13,
                   fontWeight: FontWeight.normal,
                 ),
                 tabs: _tabs.map((t) => Tab(height: 40, text: t)).toList(),
               ),
             ),
-          ),
-          Expanded(
-            child: ResponsivePage(
-              padding: EdgeInsets.zero,
+            Expanded(
               child: TabBarView(
                 controller: tabController,
                 children: [
@@ -198,8 +213,8 @@ class _VehicleDetailsScreenState extends State<VehicleDetailsScreen>
                 ],
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -1457,7 +1472,7 @@ class _TripCard extends StatelessWidget {
                     if (trip.driverName?.trim().isNotEmpty == true)
                       trip.driverName!,
                     trip.durationLabel,
-                    if (reimbursementLabel != null) reimbursementLabel!,
+                    if (reimbursementLabel != null) reimbursementLabel,
                   ].join(' · '),
                   style: TextStyle(
                     color: colorsList.secondaryText,
@@ -4652,7 +4667,7 @@ class _DocumentsTab extends StatelessWidget {
                   child: CircularProgressIndicator(),
                 );
               },
-              errorBuilder: (_, __, ___) => _UrlFallback(url: fullUrl),
+              errorBuilder: (context, error, stackTrace) => _UrlFallback(url: fullUrl),
             ),
           ),
         ),
