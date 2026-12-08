@@ -284,7 +284,7 @@ class _CustomersScreenState extends State<CustomersScreen> {
                         crossAxisSpacing: rs.s(12),
                         mainAxisSpacing: rs.s(12),
                         childAspectRatio: rs.isTablet
-                            ? (rs.isLandscape ? 1.65 : 1.95)
+                            ? (rs.isLandscape ? 1.65 : 2.1)
                             : (rs.isLandscape ? 2.6 : 1.8),
                       ),
                       itemCount: clients.length,

@@ -13,8 +13,11 @@ class CustomerDetailsScreen extends StatefulWidget {
 }
 
 class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
+  final ClientDetailsController controller = Get.put(ClientDetailsController());
 
-  final ClientDetailsController controller =  Get.put(ClientDetailsController());
+  static const Color _navyText = Color(0xFF0A2342);
+  static const Color _secondaryText = Color(0xFF64748B);
+  static const Color _cardBorder = Color(0xFFE2E8F0);
 
   @override
   Widget build(BuildContext context) {
@@ -26,159 +29,164 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
         : 'Unnamed Customer';
 
     return Scaffold(
-      backgroundColor: colorsList.backgroundColor,
+      backgroundColor: const Color(0xFFF8FAFC),
 
+      // ==========================================================
+      // APP BAR (POLISHED DESIGN WITH CIRCULAR BACK BUTTON)
+      // ==========================================================
       appBar: AppBar(
-        backgroundColor: colorsList.colorWhite,
+        backgroundColor: const Color(0xFFF8FAFC),
         elevation: 0,
-        surfaceTintColor: Colors.white,
-
-        leading: IconButton(
-          onPressed: Get.back,
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: colorsList.colorBackArrow,
-            size: rs.s(20),
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+        leading: Container(
+          margin: const EdgeInsets.all(8),
+          decoration: const BoxDecoration(
+            color: Color(0xFFEFF6FF),
+            shape: BoxShape.circle,
+          ),
+          child: IconButton(
+            onPressed: Get.back,
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              size: 18,
+              color: _navyText,
+            ),
           ),
         ),
-
         title: Text(
           'Customer Details',
           style: TextStyle(
-            color: colorsList.textColor,
-            fontSize: rs.sp(20),
-            fontWeight: FontWeight.normal,
+            fontFamily: 'Roboto',
+            color: _navyText,
+            fontSize: rs.sp(18),
+            fontWeight: FontWeight.w600,
           ),
         ),
-
-        centerTitle: false,
       ),
 
+      // ==========================================================
+      // BODY (RESPONSIVE FULL WIDTH)
+      // ==========================================================
       body: SafeArea(
         child: ResponsivePage(
+          maxWidth: rs.isPhone ? null : double.infinity,
           padding: EdgeInsets.fromLTRB(
-            rs.pagePaddingH,
-            rs.s(20),
-            rs.pagePaddingH,
+            rs.isPhone ? rs.pagePaddingH : 20.0,
+            rs.s(12),
+            rs.isPhone ? rs.pagePaddingH : 20.0,
             rs.s(30),
           ),
           child: SingleChildScrollView(
-          physics: const BouncingScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // ====================================================
-              // CLIENT PROFILE
-              // ====================================================
+            physics: const BouncingScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // ====================================================
+                // CLIENT PROFILE HEADER CARD
+                // ====================================================
+                _profileHeader(
+                  clientName: clientName,
+                  contactName: client.contactName,
+                ),
 
-              _profileHeader(
-                clientName: clientName,
-                contactName: client.contactName,
-              ),
+                const SizedBox(height: 20),
 
-              const SizedBox(height: 24),
+                // ====================================================
+                // CONTACT INFORMATION
+                // ====================================================
+                _sectionTitle('Contact Information'),
+                const SizedBox(height: 10),
 
-              // ====================================================
-              // CONTACT INFORMATION
-              // ====================================================
+                _informationCard(
+                  children: [
+                    _detailRow(
+                      icon: Icons.email_outlined,
+                      label: 'Email address',
+                      value: client.email,
+                    ),
+                    _detailDivider(),
+                    _detailRow(
+                      icon: Icons.phone_outlined,
+                      label: 'Phone number',
+                      value: client.phone,
+                    ),
+                  ],
+                ),
 
-              _sectionTitle('Contact Information'),
+                const SizedBox(height: 20),
 
-              const SizedBox(height: 10),
+                // ====================================================
+                // ADDRESS
+                // ====================================================
+                _sectionTitle('Address'),
+                const SizedBox(height: 10),
 
-              _informationCard(
-                children: [
-                  _detailRow(
-                    icon: Icons.email_outlined,
-                    label: 'Email address',
-                    value: client.email,
-                  ),
-                  _detailDivider(),
-                  _detailRow(
-                    icon: Icons.phone_outlined,
-                    label: 'Phone number',
-                    value: client.phone,
-                  ),
-                ],
-              ),
+                _informationCard(
+                  children: [
+                    _detailRow(
+                      icon: Icons.location_on_outlined,
+                      label: 'Address',
+                      value: _addressValue(client),
+                    ),
+                    _detailDivider(),
+                    _detailRow(
+                      icon: Icons.location_city_outlined,
+                      label: 'City',
+                      value: client.city,
+                    ),
+                    _detailDivider(),
+                    _detailRow(
+                      icon: Icons.public_outlined,
+                      label: 'Country',
+                      value: client.country,
+                    ),
+                  ],
+                ),
 
-              const SizedBox(height: 24),
+                const SizedBox(height: 20),
 
-              // ====================================================
-              // ADDRESS
-              // ====================================================
+                // ====================================================
+                // INVOICE SUMMARY
+                // ====================================================
+                _sectionTitle('Invoice Summary'),
+                const SizedBox(height: 10),
 
-              _sectionTitle('Address'),
+                _invoiceSummary(client),
 
-              const SizedBox(height: 10),
+                const SizedBox(height: 20),
 
-              _informationCard(
-                children: [
-                  _detailRow(
-                    icon: Icons.location_on_outlined,
-                    label: 'Address',
-                    value: _addressValue(client),
-                  ),
-                  _detailDivider(),
-                  _detailRow(
-                    icon: Icons.location_city_outlined,
-                    label: 'City',
-                    value: client.city,
-                  ),
-                  _detailDivider(),
-                  _detailRow(
-                    icon: Icons.public_outlined,
-                    label: 'Country',
-                    value: client.country,
-                  ),
-                ],
-              ),
+                // ====================================================
+                // ADDITIONAL INFORMATION
+                // ====================================================
+                _sectionTitle('Additional Information'),
+                const SizedBox(height: 10),
 
-              const SizedBox(height: 24),
+                _informationCard(
+                  children: [
+                    _detailRow(
+                      icon: Icons.badge_outlined,
+                      label: 'VAT ID',
+                      value: client.vatId,
+                    ),
+                    _detailDivider(),
+                    _detailRow(
+                      icon: Icons.receipt_long_outlined,
+                      label: 'Tax ID',
+                      value: client.taxId,
+                    ),
+                    _detailDivider(),
+                    _detailRow(
+                      icon: Icons.calendar_today_outlined,
+                      label: 'Created date',
+                      value: _formatDate(client.createdAt),
+                    ),
+                  ],
+                ),
 
-              // ====================================================
-              // INVOICE SUMMARY
-              // ====================================================
-
-              _sectionTitle('Invoice Summary'),
-
-              const SizedBox(height: 10),
-
-              _invoiceSummary(client),
-
-              const SizedBox(height: 24),
-
-              // ====================================================
-              // ADDITIONAL INFORMATION
-              // ====================================================
-
-              _sectionTitle('Additional Information'),
-
-              const SizedBox(height: 10),
-
-              _informationCard(
-                children: [
-                  _detailRow(
-                    icon: Icons.badge_outlined,
-                    label: 'VAT ID',
-                    value: client.vatId,
-                  ),
-                  _detailDivider(),
-                  _detailRow(
-                    icon: Icons.receipt_long_outlined,
-                    label: 'Tax ID',
-                    value: client.taxId,
-                  ),
-                  _detailDivider(),
-                  _detailRow(
-                    icon: Icons.calendar_today_outlined,
-                    label: 'Created date',
-                    value: _formatDate(client.createdAt),
-                  ),
-                ],
-              ),
-            ],
-          ),
+                const SizedBox(height: 30),
+              ],
+            ),
           ),
         ),
       ),
@@ -192,8 +200,7 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
   Widget _profileHeader({
     required String clientName,
     required String? contactName,
-  })
-  {
+  }) {
     final hasContactName =
         contactName != null && contactName.trim().isNotEmpty;
 
@@ -205,11 +212,15 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
       ),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: colorsList.borderColor,
-          width: 1,
-        ),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _cardBorder),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         children: [
@@ -217,12 +228,12 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
             width: 72,
             height: 72,
             decoration: const BoxDecoration(
-              color: colorsList.iconBackgroundColor,
+              color: Color(0xFFEFF6FF),
               shape: BoxShape.circle,
             ),
             child: const Icon(
               Icons.person_outline_rounded,
-              color: colorsList.secondaryTextColor,
+              color: Color(0xFF2563EB),
               size: 36,
             ),
           ),
@@ -235,9 +246,10 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              color: colorsList.textColor,
-              fontSize: 21,
-              fontWeight: FontWeight.normal,
+              fontFamily: 'Roboto',
+              color: _navyText,
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
               height: 1.2,
             ),
           ),
@@ -245,11 +257,13 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
           if (hasContactName) ...[
             const SizedBox(height: 6),
             Text(
-              contactName!.trim(),
+              contactName.trim(),
               textAlign: TextAlign.center,
               style: const TextStyle(
-                color: colorsList.secondaryTextColor,
+                fontFamily: 'Roboto',
+                color: _secondaryText,
                 fontSize: 13,
+                fontWeight: FontWeight.normal,
                 height: 1.2,
               ),
             ),
@@ -269,9 +283,10 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
             child: Text(
               'Client ID: ${controller.client.id}',
               style: const TextStyle(
-                color: colorsList.secondaryTextColor,
+                fontFamily: 'Roboto',
+                color: _secondaryText,
                 fontSize: 12,
-                fontWeight: FontWeight.normal,
+                fontWeight: FontWeight.w500,
               ),
             ),
           ),
@@ -288,9 +303,10 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
     return Text(
       title,
       style: const TextStyle(
-        color: colorsList.primaryColor,
-        fontSize: 18,
-        fontWeight: FontWeight.normal,
+        fontFamily: 'Roboto',
+        color: _navyText,
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
       ),
     );
   }
@@ -301,21 +317,24 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
 
   Widget _informationCard({
     required List<Widget> children,
-  })
-  {
+  }) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(
         horizontal: 16,
-        vertical: 3,
+        vertical: 4,
       ),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: colorsList.borderColor,
-          width: 1,
-        ),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _cardBorder),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         children: children,
@@ -331,26 +350,25 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
     required IconData icon,
     required String label,
     required String? value,
-  })
-  {
+  }) {
     final bool hasValue = value != null && value.trim().isNotEmpty;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 13),
+      padding: const EdgeInsets.symmetric(vertical: 12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 34,
-            height: 34,
+            width: 36,
+            height: 36,
             decoration: BoxDecoration(
-              color: colorsList.iconBackgroundColor,
+              color: const Color(0xFFF1F5F9),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
               icon,
               size: 18,
-              color: colorsList.secondaryTextColor,
+              color: const Color(0xFF475569),
             ),
           ),
 
@@ -363,7 +381,8 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
                 Text(
                   label,
                   style: const TextStyle(
-                    color: colorsList.mutedTextColor,
+                    fontFamily: 'Roboto',
+                    color: _secondaryText,
                     fontSize: 12,
                     fontWeight: FontWeight.normal,
                   ),
@@ -372,14 +391,14 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
                 const SizedBox(height: 4),
 
                 Text(
-                  hasValue ? value!.trim() : 'Not available',
+                  hasValue ? value.trim() : 'Not available',
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: hasValue ? colorsList.textColor : colorsList.mutedTextColor,
+                    fontFamily: 'Roboto',
+                    color: hasValue ? _navyText : _secondaryText,
                     fontSize: 14,
-                    fontWeight:
-                    hasValue ? FontWeight.normal : FontWeight.normal,
+                    fontWeight: hasValue ? FontWeight.w600 : FontWeight.normal,
                     height: 1.3,
                   ),
                 ),
@@ -398,14 +417,18 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
   Widget _invoiceSummary(ClientScreenModel client) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: colorsList.borderColor,
-          width: 1,
-        ),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: _cardBorder),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         children: [
@@ -422,7 +445,7 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
               Container(
                 width: 1,
                 height: 42,
-                color: colorsList.borderColor,
+                color: const Color(0xFFF1F5F9),
               ),
 
               Expanded(
@@ -430,19 +453,19 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
                   icon: Icons.payments_outlined,
                   label: 'Total invoiced',
                   value: client.totalInvoicedAmount != null
-                      ? client.totalInvoicedAmount!.toStringAsFixed(2)
-                      : '0.00',
+                      ? '€${client.totalInvoicedAmount!.toStringAsFixed(2)}'
+                      : '€0.00',
                 ),
               ),
             ],
           ),
 
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
 
           const Divider(
             height: 1,
             thickness: 1,
-            color: colorsList.dividerColor,
+            color: Color(0xFFF1F5F9),
           ),
 
           const SizedBox(height: 4),
@@ -467,15 +490,14 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
     required IconData icon,
     required String label,
     required String value,
-  })
-  {
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Icon(
           icon,
           size: 20,
-          color: colorsList.secondaryTextColor,
+          color: const Color(0xFF063C70),
         ),
 
         const SizedBox(width: 9),
@@ -488,10 +510,11 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: colorsList.textColor,
+                style: const TextStyle(
+                  fontFamily: 'Roboto',
+                  color: _secondaryText,
                   fontSize: 12,
-                  fontWeight: FontWeight.normal
+                  fontWeight: FontWeight.normal,
                 ),
               ),
 
@@ -502,9 +525,10 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  color: colorsList.textColor,
+                  fontFamily: 'Roboto',
+                  color: _navyText,
                   fontSize: 15,
-                  fontWeight: FontWeight.normal,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ],
@@ -522,7 +546,7 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
     return const Divider(
       height: 1,
       thickness: 1,
-      color: colorsList.dividerColor,
+      color: Color(0xFFF1F5F9),
     );
   }
 
@@ -539,10 +563,10 @@ class _CustomerDetailsScreenState extends State<CustomerDetailsScreen> {
     ]
         .where(
           (value) => value != null && value.trim().isNotEmpty,
-    )
+        )
         .map(
           (value) => value!.trim(),
-    )
+        )
         .join(', ');
 
     return address.isNotEmpty ? address : null;
