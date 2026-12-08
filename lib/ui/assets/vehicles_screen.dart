@@ -6,11 +6,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
-double _designWidth(BuildContext context) {
-  final rs = context.rs;
-  return rs.isPhone ? rs.width : ResponsiveBreakpoints.designWidth * rs.scale;
-}
-
 class VehiclesScreen extends StatefulWidget {
   const VehiclesScreen({super.key});
 
@@ -20,6 +15,8 @@ class VehiclesScreen extends StatefulWidget {
 
 class _VehiclesScreenState extends State<VehiclesScreen> {
   late final VehiclesController controller;
+
+  static const Color _navyText = Color(0xFF0A2342);
 
   @override
   void initState() {
@@ -40,70 +37,94 @@ class _VehiclesScreenState extends State<VehiclesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
+    final rs = context.rs;
 
     return Scaffold(
       backgroundColor: colorsList.backgroundColor,
+
+      // ==========================================================
+      // APP BAR (POLISHED DESIGN WITH CIRCULAR BACK BUTTON)
+      // ==========================================================
       appBar: AppBar(
-        backgroundColor: colorsList.colorWhite,
+        backgroundColor: const Color(0xFFF8FAFC),
         elevation: 0,
-        surfaceTintColor: colorsList.colorWhite,
-        leading: IconButton(
-          onPressed: Get.back,
-          icon: Icon(
-            Icons.arrow_back_ios_new_rounded,
-            color: colorsList.iconColor,
-            size: width * 0.045,
+        scrolledUnderElevation: 0,
+        centerTitle: true,
+        leading: Container(
+          margin: const EdgeInsets.all(8),
+          decoration: const BoxDecoration(
+            color: Color(0xFFEFF6FF),
+            shape: BoxShape.circle,
+          ),
+          child: IconButton(
+            onPressed: Get.back,
+            icon: const Icon(
+              Icons.arrow_back_rounded,
+              size: 18,
+              color: _navyText,
+            ),
           ),
         ),
         title: Text(
           'Vehicles & Logbook',
           style: TextStyle(
-            color: colorsList.primaryText,
-            fontSize: width.fontSizeW(0.045),
-            fontWeight: FontWeight.normal,
+            fontFamily: 'Roboto',
+            color: _navyText,
+            fontSize: rs.sp(18),
+            fontWeight: FontWeight.w600,
           ),
         ),
-        centerTitle: false,
         actions: [
           TextButton.icon(
             onPressed: () => Get.toNamed('/FleetDashboardScreen'),
-            icon: Icon(
+            icon: const Icon(
               Icons.bar_chart_rounded,
-              size: width * 0.045,
-              color: colorsList.iconColor,
+              size: 18,
+              color: colorsList.textColor,
             ),
-            label: Text(
+            label: const Text(
               'Dashboard',
               style: TextStyle(
-                color: colorsList.primaryText,
-                fontWeight: FontWeight.normal,
-                fontSize: width.fontSizeW(0.032),
+                fontFamily: 'Roboto',
+                color: colorsList.textColor,
+                fontWeight: FontWeight.w500,
+                fontSize: 13,
               ),
             ),
           ),
-          const SizedBox(width: 4),
+          const SizedBox(width: 8),
         ],
       ),
+
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _openAddVehicleSheet(context),
         backgroundColor: colorsList.colorButton,
         foregroundColor: Colors.white,
+        elevation: 4,
         icon: const Icon(Icons.add_rounded),
-        label: const Text(
+        label: Text(
           'Add Vehicle',
           style: TextStyle(
-              fontWeight: FontWeight.normal),
+            fontFamily: 'Roboto',
+            fontSize: rs.sp(12),
+            fontWeight: FontWeight.w500,
+            color: Colors.white,
+          ),
         ),
       ),
+
+      // ==========================================================
+      // BODY (RESPONSIVE FULL WIDTH)
+      // ==========================================================
       body: Column(
         children: [
           ResponsivePage(
+            maxWidth: rs.isPhone ? null : double.infinity,
             padding: EdgeInsets.fromLTRB(
-              context.rs.pagePaddingH,
-              width * 0.03,
-              context.rs.pagePaddingH,
-              width * 0.02,
+              rs.pagePaddingH,
+              rs.s(12),
+              rs.pagePaddingH,
+              rs.s(8),
             ),
             child: _SearchHeader(controller: controller),
           ),
@@ -113,13 +134,12 @@ class _VehiclesScreenState extends State<VehiclesScreen> {
                 return const Center(child: CircularProgressIndicator());
               }
 
-              final rs = context.rs;
               final columns = rs.listColumns;
               final listPadding = EdgeInsets.fromLTRB(
                 rs.pagePaddingH,
                 0,
                 rs.pagePaddingH,
-                width * 0.28,
+                rs.s(96),
               );
 
               return RefreshIndicator(
@@ -128,12 +148,12 @@ class _VehiclesScreenState extends State<VehiclesScreen> {
                     ? ListView(
                         physics: const AlwaysScrollableScrollPhysics(),
                         children: [
-                          SizedBox(height: width * 0.25),
+                          SizedBox(height: rs.s(120)),
                           ResponsivePage(
+                            maxWidth: rs.isPhone ? null : double.infinity,
                             padding: EdgeInsets.zero,
                             child: _EmptyState(
-                              hasSearch:
-                                  controller.searchQuery.value.isNotEmpty,
+                              hasSearch: controller.searchQuery.value.isNotEmpty,
                               onClear: controller.clearSearch,
                               onAdd: () => _openAddVehicleSheet(context),
                             ),
@@ -141,22 +161,23 @@ class _VehiclesScreenState extends State<VehiclesScreen> {
                         ],
                       )
                     : ResponsivePage(
+                        maxWidth: rs.isPhone ? null : double.infinity,
                         padding: EdgeInsets.zero,
                         child: columns > 1
                             ? GridView.builder(
                                 physics: const AlwaysScrollableScrollPhysics(),
                                 padding: listPadding,
-                                gridDelegate:
-                                    SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: columns,
-                                      crossAxisSpacing: width * 0.03,
-                                      mainAxisSpacing: width * 0.03,
-                                      mainAxisExtent: width * 0.56,
-                                    ),
+                                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: columns,
+                                  crossAxisSpacing: rs.s(12),
+                                  mainAxisSpacing: rs.s(12),
+                                  childAspectRatio: rs.isTablet
+                                      ? (rs.isLandscape ? 1.75 : 1.35)
+                                      : (rs.isLandscape ? 2.6 : 1.8),
+                                ),
                                 itemCount: controller.filteredVehicles.length,
                                 itemBuilder: (context, index) {
-                                  final vehicle =
-                                      controller.filteredVehicles[index];
+                                  final vehicle = controller.filteredVehicles[index];
                                   return _VehicleCard(
                                     vehicle: vehicle,
                                     onTap: () => Get.toNamed(
@@ -170,11 +191,9 @@ class _VehiclesScreenState extends State<VehiclesScreen> {
                                 physics: const AlwaysScrollableScrollPhysics(),
                                 padding: listPadding,
                                 itemCount: controller.filteredVehicles.length,
-                                separatorBuilder: (_, _) =>
-                                    SizedBox(height: width * 0.03),
+                                separatorBuilder: (context, index) => SizedBox(height: rs.s(12)),
                                 itemBuilder: (context, index) {
-                                  final vehicle =
-                                      controller.filteredVehicles[index];
+                                  final vehicle = controller.filteredVehicles[index];
                                   return _VehicleCard(
                                     vehicle: vehicle,
                                     onTap: () => Get.toNamed(
@@ -220,14 +239,19 @@ class _SearchHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Container(
-      padding: EdgeInsets.all(width * 0.035),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colorsList.borderColor),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.03),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Column(
         children: [
@@ -236,10 +260,11 @@ class _SearchHeader extends StatelessWidget {
               children: [
                 Text(
                   '${controller.filteredVehicles.length} vehicle${controller.filteredVehicles.length == 1 ? '' : 's'}',
-                  style: TextStyle(
-                    color: colorsList.primaryText,
-                    fontSize: width.fontSizeW(0.033),
-                    fontWeight: FontWeight.normal,
+                  style: const TextStyle(
+                    fontFamily: 'Roboto',
+                    color: Color(0xFF0A2342),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
                 const Spacer(),
@@ -252,39 +277,59 @@ class _SearchHeader extends StatelessWidget {
                 else if (controller.searchQuery.value.isNotEmpty)
                   TextButton(
                     onPressed: controller.clearSearch,
-                    child: const Text('Clear'),
+                    child: const Text('Clear', style: TextStyle(
+                        fontFamily: 'Roboto',
+                        color: colorsList.textColor)),
                   ),
               ],
             ),
           ),
-          SizedBox(height: width * 0.025),
+          const SizedBox(height: 10),
           Container(
+            height: 42,
+            padding: const EdgeInsets.symmetric(horizontal: 14),
             decoration: BoxDecoration(
-              color: colorsList.colorBoxDecoration,
-              borderRadius: BorderRadius.circular(12),
+              color: const Color(0xFFF8FAFC),
+              borderRadius: BorderRadius.circular(30),
+              border: Border.all(color: const Color(0xFFE2E8F0)),
             ),
-            child: TextField(
-              controller: controller.searchController,
-              textInputAction: TextInputAction.search,
-              onSubmitted: (value) {
-                controller.searchQuery.value = value;
-                controller.loadVehicles(showLoader: false);
-              },
-              decoration: InputDecoration(
-                hintText: 'Search by name, plate, brand...',
-                hintStyle: TextStyle(
-                  color: colorsList.secondaryText,
-                  fontSize: width.fontSizeW(0.032),
-                ),
-                prefixIcon: Icon(
+            child: Row(
+              children: [
+                const Icon(
                   Icons.search_rounded,
-                  color: colorsList.secondaryText,
-                  size: width * 0.05,
+                  color: Color(0xFF94A3B8),
+                  size: 20,
                 ),
-                border: InputBorder.none,
-                contentPadding: EdgeInsets.symmetric(
-                    vertical: width * 0.035),
-              ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: TextField(
+                    controller: controller.searchController,
+                    textInputAction: TextInputAction.search,
+                    onSubmitted: (value) {
+                      controller.searchQuery.value = value;
+                      controller.loadVehicles(showLoader: false);
+                    },
+                    style: const TextStyle(
+                      fontFamily: 'Roboto',
+                      color: Color(0xFF0A2342),
+                      fontSize: 12,
+                      fontWeight: FontWeight.normal,
+                    ),
+                    decoration: const InputDecoration(
+                      hintText: 'Search by name, plate, brand...',
+                      hintStyle: TextStyle(
+                        fontFamily: 'Roboto',
+                        color: Color(0xFF94A3B8),
+                        fontSize: 12,
+                        fontWeight: FontWeight.normal,
+                      ),
+                      border: InputBorder.none,
+                      isDense: true,
+                      contentPadding: EdgeInsets.zero,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -301,24 +346,25 @@ class _VehicleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
+    final rs = context.rs;
+    final isTab = rs.isTablet;
 
     return Material(
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(16),
         child: Ink(
-          padding: EdgeInsets.all(width * 0.04),
+          padding: EdgeInsets.all(isTab ? 14 : rs.s(16)),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: colorsList.borderColor),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: const Color(0xFFE4EAF1)),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withValues(alpha: 0.03),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
+                blurRadius: 10,
+                offset: const Offset(0, 3),
               ),
             ],
           ),
@@ -335,19 +381,21 @@ class _VehicleCard extends StatelessWidget {
                         Text(
                           vehicle.name,
                           style: TextStyle(
-                            color: colorsList.primaryText,
-                            fontSize: width.fontSizeW(0.04),
-                            fontWeight: FontWeight.normal,
+                            fontFamily: 'Roboto',
+                            color: const Color(0xFF0A2342),
+                            fontSize: isTab ? 12 : rs.sp(12),
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
-                        SizedBox(height: width * 0.008),
+                        const SizedBox(height: 2),
                         Text(
                           vehicle.plateNumber?.isNotEmpty == true
                               ? vehicle.plateNumber!
                               : 'No plate',
                           style: TextStyle(
-                            color: colorsList.secondaryText,
-                            fontSize: width.fontSizeW(0.028),
+                            fontFamily: 'Roboto',
+                            color: const Color(0xFF64748B),
+                            fontSize: isTab ? 12 : rs.sp(12),
                             fontWeight: FontWeight.normal,
                           ),
                         ),
@@ -355,47 +403,51 @@ class _VehicleCard extends StatelessWidget {
                     ),
                   ),
                   Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.025,
-                      vertical: width * 0.01,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
                     ),
                     decoration: BoxDecoration(
                       color: vehicle.isActive
                           ? const Color(0xFF12B886).withValues(alpha: 0.12)
-                          : colorsList.secondaryText.withValues(alpha: 0.12),
+                          : const Color(0xFF64748B).withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
                       vehicle.statusLabel,
                       style: TextStyle(
+                        fontFamily: 'Roboto',
                         color: vehicle.isActive
                             ? const Color(0xFF12B886)
-                            : colorsList.secondaryText,
-                        fontSize: width.fontSizeW(0.026),
-                        fontWeight: FontWeight.normal,
+                            : const Color(0xFF64748B),
+                        fontSize: isTab ? 10.5 : rs.sp(11),
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: width * 0.025),
+              const SizedBox(height: 10),
               Wrap(
-                spacing: width * 0.015,
-                runSpacing: width * 0.015,
+                spacing: 6,
+                runSpacing: 6,
                 children: [
                   _Chip(
                     label: vehicle.typeLabel,
-                    color: const Color(0xFF3B82F6),
+                    color: colorsList.textColor,
                   ),
                   _Chip(
                     label: vehicle.isInsured ? 'Insured' : 'Not insured',
                     color: vehicle.isInsured
                         ? const Color(0xFF12B886)
-                        : colorsList.secondaryText,
+                        : const Color(0xFF64748B),
                   ),
                 ],
               ),
-              SizedBox(height: width * 0.03),
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: isTab ? 8 : 10),
+                child: const Divider(height: 1, color: Color(0xFFF1F5F9)),
+              ),
               Row(
                 children: [
                   Expanded(
@@ -413,7 +465,7 @@ class _VehicleCard extends StatelessWidget {
                 ],
               ),
               if (vehicle.year != null) ...[
-                SizedBox(height: width * 0.025),
+                const SizedBox(height: 8),
                 _MetaBlock(label: 'Year', value: '${vehicle.year}'),
               ],
             ],
@@ -432,12 +484,10 @@ class _Chip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: width * 0.025,
-        vertical: width * 0.01,
+      padding: const EdgeInsets.symmetric(
+        horizontal: 8,
+        vertical: 3,
       ),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.12),
@@ -446,9 +496,10 @@ class _Chip extends StatelessWidget {
       child: Text(
         label,
         style: TextStyle(
+          fontFamily: 'Roboto',
           color: color,
-          fontSize: width.fontSizeW(0.026),
-          fontWeight: FontWeight.normal,
+          fontSize: 11,
+          fontWeight: FontWeight.w500,
         ),
       ),
     );
@@ -463,26 +514,27 @@ class _MetaBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           label,
-          style: TextStyle(
-            color: colorsList.mutedTextColor,
-            fontSize: width.fontSizeW(0.024),
-            fontWeight: FontWeight.normal,
+          style: const TextStyle(
+            fontFamily: 'Roboto',
+            color: Color(0xFF94A3B8),
+            fontSize: 10,
+            fontWeight: FontWeight.w500,
+            letterSpacing: 0.5,
           ),
         ),
-        SizedBox(height: width * 0.006),
+        const SizedBox(height: 2),
         Text(
           value,
-          style: TextStyle(
-            color: colorsList.primaryText,
-            fontSize: width.fontSizeW(0.032),
-            fontWeight: FontWeight.normal,
+          style: const TextStyle(
+            fontFamily: 'Roboto',
+            color: Color(0xFF0A2342),
+            fontSize: 13,
+            fontWeight: FontWeight.w500,
           ),
         ),
       ],
@@ -503,54 +555,72 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
+    final rs = context.rs;
 
     return Center(
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: width * 0.1),
+        padding: const EdgeInsets.symmetric(horizontal: 24),
         child: Column(
           children: [
-            Icon(
+            const Icon(
               Icons.directions_car_outlined,
-              size: width * 0.16,
-              color: const Color(0xFFCBD5E1),
+              size: 50,
+              color: Color(0xFFCBD5E1),
             ),
-            SizedBox(height: width * 0.04),
+            const SizedBox(height: 16),
             Text(
               'No vehicles found',
               style: TextStyle(
-                color: colorsList.primaryText,
-                fontSize: width.fontSizeW(0.042),
-                fontWeight: FontWeight.normal,
+                fontFamily: 'Roboto',
+                color: const Color(0xFF0A2342),
+                fontSize: rs.sp(16),
+                fontWeight: FontWeight.w500,
               ),
             ),
-            SizedBox(height: width * 0.02),
+            const SizedBox(height: 6),
             Text(
               hasSearch
                   ? 'No vehicles match your search.'
                   : 'Add your first vehicle to start tracking the fleet.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: colorsList.secondaryText,
-                fontSize: width.fontSizeW(0.032),
+                fontFamily: 'Roboto',
+                color: const Color(0xFF64748B),
+                fontSize: rs.sp(12),
                 height: 1.4,
+                fontWeight: FontWeight.normal,
               ),
             ),
-            SizedBox(height: width * 0.04),
+            const SizedBox(height: 20),
             if (hasSearch)
               OutlinedButton(
                 onPressed: onClear,
-                child: const Text('Clear Search'),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(0, 44),
+                  side: const BorderSide(color: colorsList.borderColor),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                child: const Text('Clear Search', style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontWeight: FontWeight.w500)),
               )
             else
               ElevatedButton.icon(
                 onPressed: onAdd,
                 icon: const Icon(Icons.add_rounded),
-                label: const Text('Add Vehicle'),
+                label: const Text('Add Vehicle', style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontWeight: FontWeight.w500)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: colorsList.colorButton,
                   foregroundColor: Colors.white,
                   elevation: 0,
+                  minimumSize: const Size(0, 44),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
               ),
           ],
@@ -625,17 +695,16 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final width = _designWidth(context);
     final bottomInset =
         MediaQuery.of(context).viewInsets.bottom +
         MediaQuery.of(context).padding.bottom;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        width * 0.05,
-        width * 0.04,
-        width * 0.05,
-        width * 0.05 + bottomInset,
+        20,
+        16,
+        20,
+        20 + bottomInset,
       ),
       child: Form(
         key: _formKey,
@@ -654,38 +723,40 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
                   ),
                 ),
               ),
-              SizedBox(height: width * 0.04),
+              const SizedBox(height: 16),
               Row(
                 children: [
-                  Expanded(
+                  const Expanded(
                     child: Text(
                       'Add New Vehicle',
                       style: TextStyle(
-                        color: colorsList.primaryText,
-                        fontSize: width.fontSizeW(0.042),
-                        fontWeight: FontWeight.normal,
+                        fontFamily: 'Roboto',
+                        color: Color(0xFF0A2342),
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
                   IconButton(
                     onPressed: _isSubmitting ? null : () => _close(),
-                    icon: Icon(
+                    icon: const Icon(
                       Icons.close_rounded,
-                      color: colorsList.iconColor,
+                      color: Color(0xFF64748B),
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: width * 0.02),
-              Text(
+              const SizedBox(height: 8),
+              const Text(
                 'Vehicle Details',
                 style: TextStyle(
-                  color: colorsList.primaryText,
-                  fontSize: width.fontSizeW(0.035),
-                  fontWeight: FontWeight.normal,
+                  fontFamily: 'Roboto',
+                  color: Color(0xFF0A2342),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-              SizedBox(height: width * 0.03),
+              const SizedBox(height: 14),
               _label('Vehicle Name', required: true),
               _field(
                 controller: _nameController,
@@ -693,7 +764,7 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
                 validator: (v) =>
                     (v == null || v.trim().isEmpty) ? 'Required' : null,
               ),
-              SizedBox(height: width * 0.03),
+              const SizedBox(height: 12),
               _label('Plate Number', required: true),
               _field(
                 controller: _plateController,
@@ -701,7 +772,7 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
                 validator: (v) =>
                     (v == null || v.trim().isEmpty) ? 'Required' : null,
               ),
-              SizedBox(height: width * 0.03),
+              const SizedBox(height: 12),
               _label('Vehicle Type'),
               DropdownButtonFormField<String>(
                 key: ValueKey(_vehicleType),
@@ -712,7 +783,7 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
                     .map(
                       (option) => DropdownMenuItem<String>(
                         value: option.value,
-                        child: Text(option.label),
+                        child: Text(option.label, style: const TextStyle(fontFamily: 'Roboto', fontSize: 13)),
                       ),
                     )
                     .toList(),
@@ -723,7 +794,7 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
                         setState(() => _vehicleType = value);
                       },
               ),
-              SizedBox(height: width * 0.03),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   Expanded(
@@ -735,7 +806,7 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
                       ],
                     ),
                   ),
-                  SizedBox(width: width * 0.03),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -747,7 +818,7 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
                   ),
                 ],
               ),
-              SizedBox(height: width * 0.03),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   Expanded(
@@ -766,7 +837,7 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
                       ],
                     ),
                   ),
-                  SizedBox(width: width * 0.03),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -781,16 +852,17 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
                   ),
                 ],
               ),
-              SizedBox(height: width * 0.045),
-              Text(
+              const SizedBox(height: 18),
+              const Text(
                 'Status & Mileage',
                 style: TextStyle(
-                  color: colorsList.primaryText,
-                  fontSize: width.fontSizeW(0.035),
-                  fontWeight: FontWeight.normal,
+                  fontFamily: 'Roboto',
+                  color: Color(0xFF0A2342),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-              SizedBox(height: width * 0.03),
+              const SizedBox(height: 12),
               _label('Current KM (Odometer)'),
               _field(
                 controller: _kmController,
@@ -802,24 +874,25 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
                   FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
                 ],
               ),
-              SizedBox(height: width * 0.02),
+              const SizedBox(height: 8),
               SwitchListTile.adaptive(
                 contentPadding: EdgeInsets.zero,
-                title: Text(
+                title: const Text(
                   'Insured',
                   style: TextStyle(
-                    color: colorsList.primaryText,
-                    fontWeight: FontWeight.normal,
-                    fontSize: width.fontSizeW(0.033),
+                    fontFamily: 'Roboto',
+                    color: Color(0xFF0A2342),
+                    fontWeight: FontWeight.w500,
+                    fontSize: 12,
                   ),
                 ),
                 value: _isInsured,
-                activeThumbColor: colorsList.colorButton,
+                activeTrackColor: colorsList.colorButton,
                 onChanged: _isSubmitting
                     ? null
                     : (value) => setState(() => _isInsured = value),
               ),
-              SizedBox(height: width * 0.04),
+              const SizedBox(height: 16),
               Row(
                 children: [
                   Expanded(
@@ -829,13 +902,16 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
                         minimumSize: const Size(0, 48),
                         side: const BorderSide(color: colorsList.borderColor),
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      child: const Text('Cancel'),
+                      child: const Text('Cancel',
+                          style: TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: 12, fontWeight: FontWeight.w500)),
                     ),
                   ),
-                  SizedBox(width: width * 0.03),
+                  const SizedBox(width: 12),
                   Expanded(
                     flex: 2,
                     child: ElevatedButton(
@@ -846,7 +922,7 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
                         minimumSize: const Size(0, 48),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(10),
                         ),
                       ),
                       child: _isSubmitting
@@ -861,7 +937,10 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
                           : const Text(
                               'Save',
                               style: TextStyle(
-                                  fontWeight: FontWeight.normal),
+                                fontFamily: 'Roboto',
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                     ),
                   ),
@@ -875,24 +954,25 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
   }
 
   Widget _label(String text, {bool required = false}) {
-    final width = _designWidth(context);
     return Padding(
-      padding: EdgeInsets.only(bottom: width * 0.015),
+      padding: const EdgeInsets.only(bottom: 6),
       child: RichText(
         text: TextSpan(
           text: text,
-          style: TextStyle(
-            color: colorsList.secondaryText,
-            fontSize: width.fontSizeW(0.03),
-            fontWeight: FontWeight.normal,
+          style: const TextStyle(
+            fontFamily: 'Roboto',
+            color: Color(0xFF475569),
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
           ),
           children: [
             if (required)
               const TextSpan(
                 text: ' *',
                 style: TextStyle(
-                  color: Color(0xFFE5484D),
-                  fontWeight: FontWeight.normal,
+                  fontFamily: 'Roboto',
+                  color: Color(0xFFDC2626),
+                  fontWeight: FontWeight.w500,
                 ),
               ),
           ],
@@ -908,7 +988,6 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
     List<TextInputFormatter>? inputFormatters,
     String? Function(String?)? validator,
   }) {
-    final width = _designWidth(context);
     return TextFormField(
       controller: controller,
       enabled: !_isSubmitting,
@@ -916,10 +995,11 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
       inputFormatters: inputFormatters,
       validator: validator,
       decoration: _decoration(hint: hint),
-      style: TextStyle(
-        color: colorsList.primaryText,
+      style: const TextStyle(
+        fontFamily: 'Roboto',
+        color: Color(0xFF0A2342),
         fontWeight: FontWeight.normal,
-        fontSize: width.fontSizeW(0.033),
+        fontSize: 13,
       ),
     );
   }
@@ -928,22 +1008,27 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
     return InputDecoration(
       hintText: hint,
       hintStyle: const TextStyle(
-        color: colorsList.mutedTextColor,
+        fontFamily: 'Roboto',
+        color: Color(0xFF94A3B8),
+        fontSize: 12,
         fontWeight: FontWeight.normal,
       ),
       filled: true,
-      fillColor: colorsList.colorBoxDecoration,
-      contentPadding: const EdgeInsets.symmetric(
-          horizontal: 14, vertical: 14),
+      fillColor: Colors.white,
+      isDense: true,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide.none,
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         borderSide: const BorderSide(
-            color: colorsList.colorButton,
-            width: 1.4),
+            color: colorsList.textColor, width: 1.2),
       ),
     );
   }
