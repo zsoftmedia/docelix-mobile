@@ -5,6 +5,7 @@ import 'package:docelix_mobileapp/core/responsive/responsive.dart';
 import 'package:docelix_mobileapp/models/company_model.dart';
 import 'package:docelix_mobileapp/models/dashboard_model.dart';
 import 'package:docelix_mobileapp/utils/colors_list.dart';
+import 'package:docelix_mobileapp/ui/assets/vehicle_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -1610,44 +1611,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ),
           SizedBox(height: rs.isPhone ? height * 0.014 : 14),
-          if (rs.isPhone)
-            _quickActionButton(
-              title: "Create invoice",
-              onTap: () {
-                Get.toNamed(
-                  '/CreateInvoiceScreen',
-                  arguments: 'Create Invoices Screen',
-                );
-              },
-            )
-          else
-            Row(
-              children: [
-                Expanded(
-                  child: _quickActionButton(
-                    title: "Create invoice",
-                    onTap: () {
-                      Get.toNamed(
-                        '/CreateInvoiceScreen',
-                        arguments: 'Create Invoices Screen',
-                      );
-                    },
-                  ),
+          Row(
+            children: [
+              Expanded(
+                child: _quickActionButton(
+                  title: "Create invoice",
+                  onTap: () {
+                    Get.toNamed(
+                      '/CreateInvoiceScreen',
+                      arguments: 'Create Invoices Screen',
+                    );
+                  },
                 ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: _quickActionButton(
-                    title: "Create invoice",
-                    onTap: () {
-                      Get.toNamed(
-                        '/CreateIncomingInvoicesScreen',
-                        arguments: 'Create Incoming Invoices Screen',
-                      );
-                    },
-                  ),
+              ),
+              SizedBox(width: rs.isPhone ? width * 0.03 : 16),
+              Expanded(
+                child: _quickActionButton(
+                  title: "Add Trip",
+                  onTap: () {
+                    showAddTripBottomSheet(context);
+                  },
                 ),
-              ],
-            ),
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -1684,13 +1671,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
             ),
             const SizedBox(width: 10),
-            Text(
-              title,
-              style: const TextStyle(
-                fontFamily: 'Roboto',
-                color: Color(0xFF16A34A),
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
+            Flexible(
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontFamily: 'Roboto',
+                  color: Color(0xFF16A34A),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                ),
               ),
             ),
           ],
