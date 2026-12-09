@@ -20,9 +20,10 @@ class DriversTab extends StatelessWidget {
       builder: (_) => ResponsiveSheetBody(
         padding: EdgeInsets.zero,
         child: Container(
-          decoration: BoxDecoration(
-            color: colorsList.colorWhite,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(
+                top: Radius.circular(18)),
           ),
           child: AssignDriverSheet(controller: controller),
         ),
@@ -31,9 +32,12 @@ class DriversTab extends StatelessWidget {
   }
 
   Future<void> _confirmDelete(
-      BuildContext context,
-      VehicleDriverAssignment assignment,
-      ) async {
+    BuildContext context,
+    VehicleDriverAssignment assignment,
+  ) async {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
     final name = assignment.driverName?.trim().isNotEmpty == true
         ? assignment.driverName!
         : 'this driver';
@@ -41,17 +45,58 @@ class DriversTab extends StatelessWidget {
     final confirmed = await Get.dialog<bool>(
       ResponsiveDialogBody(
         child: AlertDialog(
-          title: const Text('Remove assignment'),
-          content: Text('Remove $name from this vehicle?'),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          title: Text(
+            'Remove assignment',
+            style: TextStyle(
+              fontFamily: 'Roboto',
+              fontSize: isTablet ? rs.sp(16) : rs.sp(16),
+              fontWeight: FontWeight.w600,
+              color: const Color(0xFF0A2342),
+            ),
+          ),
+          content: Text(
+            'Remove $name from this vehicle?',
+            style: TextStyle(
+              fontFamily: 'Roboto',
+              fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+              fontWeight: FontWeight.normal,
+              color: const Color(0xFF475569),
+            ),
+          ),
           actions: [
             TextButton(
               onPressed: () => Get.back(result: false),
-              child: const Text('Cancel'),
+              child: Text(
+                'Cancel',
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                  fontWeight: FontWeight.w500,
+                  color: const Color(0xFF64748B),
+                ),
+              ),
             ),
-            TextButton(
+            ElevatedButton(
               onPressed: () => Get.back(result: true),
-              style: TextButton.styleFrom(foregroundColor: colorsList.red),
-              child: const Text('Remove'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: colorsList.red,
+                foregroundColor: Colors.white,
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+              ),
+              child: Text(
+                'Remove',
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
             ),
           ],
         ),
@@ -65,7 +110,8 @@ class DriversTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = designWidth(context);
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
 
     return Obx(() {
       final assignments = controller.vehicle.value.vehicleDriverAssignments;
@@ -82,12 +128,13 @@ class DriversTab extends StatelessWidget {
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: EdgeInsets.fromLTRB(
-            width * 0.04,
-            width * 0.035,
-            width * 0.04,
-            width * 0.08,
+            isTablet ? rs.s(20) : rs.s(16),
+            isTablet ? rs.s(16) : rs.s(12),
+            isTablet ? rs.s(20) : rs.s(16),
+            rs.s(32),
           ),
           children: [
+            // HEADER ROW
             Row(
               children: [
                 Expanded(
@@ -97,58 +144,83 @@ class DriversTab extends StatelessWidget {
                       Text(
                         'Assigned Drivers',
                         style: TextStyle(
-                          color: colorsList.primaryText,
-                          fontSize: width.fontSizeW(0.036),
-                          fontWeight: FontWeight.normal,
+                          fontFamily: 'Roboto',
+                          color: const Color(0xFF0A2342),
+                          fontSize: isTablet ? rs.sp(16) : rs.sp(16),
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                      SizedBox(height: width * 0.008),
+                      const SizedBox(height: 2),
                       Text(
                         countLabel,
                         style: TextStyle(
-                          color: colorsList.secondaryText,
-                          fontSize: width.fontSizeW(0.028),
+                          fontFamily: 'Roboto',
+                          color: const Color(0xFF64748B),
+                          fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                          fontWeight: FontWeight.normal,
                         ),
                       ),
                     ],
                   ),
                 ),
-                TextButton.icon(
+                ElevatedButton.icon(
                   onPressed: () => _openAssignDriver(context),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: colorsList.colorButton,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isTablet ? 18 : 14,
+                      vertical: isTablet ? 12 : 10,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
                   icon: Icon(
                     Icons.add_rounded,
-                    size: width * 0.045,
-                    color: colorsList.colorButton,
+                    size: isTablet ? 20 : 18,
                   ),
                   label: Text(
                     'Assign Driver',
                     style: TextStyle(
-                      color: colorsList.colorButton,
-                      fontWeight: FontWeight.normal,
-                      fontSize: width.fontSizeW(0.03),
+                      fontFamily: 'Roboto',
+                      fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                 ),
               ],
             ),
-            SizedBox(height: width * 0.02),
+            SizedBox(height: isTablet ? 18 : 14),
+
+            // CONTENT: GRID FOR TABLET, LIST FOR MOBILE
             if (assignments.isEmpty)
               Padding(
-                padding: EdgeInsets.only(top: width * 0.12),
-                child: const EmptyState(
+                padding: EdgeInsets.only(top: isTablet ? 24 : 16),
+                child: EmptyState(
                   icon: Icons.person_outline_rounded,
                   message: 'No driver assignments',
                 ),
               )
-            else
-              ...assignments.map((assignment) {
-                final name = assignment.driverName?.trim().isNotEmpty == true
-                    ? assignment.driverName!
-                    : 'Driver #${assignment.driverId ?? assignment.id}';
+            else if (isTablet)
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: rs.isLandscape ? 3 : 2,
+                  childAspectRatio: rs.isLandscape ? 3.4 : 3.0,
+                  crossAxisSpacing: 14,
+                  mainAxisSpacing: 14,
+                ),
+                itemCount: assignments.length,
+                itemBuilder: (context, index) {
+                  final assignment = assignments[index];
+                  final name = assignment.driverName?.trim().isNotEmpty == true
+                      ? assignment.driverName!
+                      : 'Driver #${assignment.driverId ?? assignment.id}';
 
-                return Padding(
-                  padding: EdgeInsets.only(bottom: width * 0.03),
-                  child: DriverAssignmentCard(
+                  return DriverAssignmentCard(
                     name: name,
                     assignedAt: controller.formatDate(
                       assignment.assignedAt ?? assignment.startDate,
@@ -157,9 +229,33 @@ class DriversTab extends StatelessWidget {
                     onDelete: controller.isDeletingAssignment.value
                         ? null
                         : () => _confirmDelete(context, assignment),
-                  ),
-                );
-              }),
+                  );
+                },
+              )
+            else
+              ListView.separated(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: assignments.length,
+                separatorBuilder: (_, _) => const SizedBox(height: 12),
+                itemBuilder: (context, index) {
+                  final assignment = assignments[index];
+                  final name = assignment.driverName?.trim().isNotEmpty == true
+                      ? assignment.driverName!
+                      : 'Driver #${assignment.driverId ?? assignment.id}';
+
+                  return DriverAssignmentCard(
+                    name: name,
+                    assignedAt: controller.formatDate(
+                      assignment.assignedAt ?? assignment.startDate,
+                    ),
+                    isPrimary: assignment.isPrimary,
+                    onDelete: controller.isDeletingAssignment.value
+                        ? null
+                        : () => _confirmDelete(context, assignment),
+                  );
+                },
+              ),
           ],
         ),
       );
@@ -183,76 +279,107 @@ class DriverAssignmentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = designWidth(context);
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
 
     return Container(
-      padding: EdgeInsets.all(width * 0.035),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: colorsList.borderColor),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: width * 0.1,
-            height: width * 0.1,
-            decoration: BoxDecoration(
-              color: colorsList.colorBoxDecoration,
-              borderRadius: BorderRadius.circular(11),
-            ),
-            child: Icon(
-              Icons.person_outline_rounded,
-              color: colorsList.colorButton,
-              size: width * 0.05,
-            ),
-          ),
-          SizedBox(width: width * 0.03),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: TextStyle(
-                    color: colorsList.primaryText,
-                    fontSize: width.fontSizeW(0.034),
-                    fontWeight: FontWeight.normal,
-                  ),
-                ),
-                SizedBox(height: width * 0.01),
-                Wrap(
-                  spacing: width * 0.02,
-                  runSpacing: width * 0.01,
-                  crossAxisAlignment: WrapCrossAlignment.center,
-                  children: [
-                    if (isPrimary)
-                      MiniChip(
-                        label: 'Primary',
-                        color: colorsList.colorButton,
-                      ),
-                    Text(
-                      'Assigned $assignedAt',
-                      style: TextStyle(
-                        color: colorsList.secondaryText,
-                        fontSize: width.fontSizeW(0.026),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          IconButton(
-            onPressed: onDelete,
-            tooltip: 'Remove',
-            icon: Icon(
-              Icons.delete_outline_rounded,
-              color: colorsList.red,
-              size: width * 0.055,
-            ),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
           ),
         ],
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(isTablet ? 16 : 14),
+        child: Row(
+          children: [
+            Container(
+              width: isTablet ? 48 : 42,
+              height: isTablet ? 48 : 42,
+              decoration: BoxDecoration(
+                color: const Color(0xFFEFF6FF),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(
+                Icons.person_outline_rounded,
+                color: colorsList.iconColor,
+                size: isTablet ? 24 : 22,
+              ),
+            ),
+            SizedBox(width: isTablet ? 14 : 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      color: const Color(0xFF0A2342),
+                      fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      if (isPrimary)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFEFF6FF),
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            'Primary',
+                            style: TextStyle(
+                              fontFamily: 'Roboto',
+                              color: colorsList.colorButton,
+                              fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                              fontWeight: FontWeight.normal,
+                            ),
+                          ),
+                        ),
+                      Text(
+                        'Assigned $assignedAt',
+                        style: TextStyle(
+                          fontFamily: 'Roboto',
+                          color: const Color(0xFF64748B),
+                          fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                          fontWeight: FontWeight.normal,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            IconButton(
+              onPressed: onDelete,
+              tooltip: 'Remove assignment',
+              icon: Icon(
+                Icons.delete_outline_rounded,
+                color: colorsList.red,
+                size: isTablet ? 22 : 20,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -302,8 +429,9 @@ class _AssignDriverSheetState extends State<AssignDriverSheet> {
       if (!(_formKey.currentState?.validate() ?? false)) return;
     } else if (_selectedDriverId == null) {
       AppSnackbar.error(
-          title: 'Select a driver',
-          message: 'Choose an existing driver to assign.');
+        title: 'Select a driver',
+        message: 'Choose an existing driver to assign.',
+      );
       return;
     }
 
@@ -320,17 +448,18 @@ class _AssignDriverSheetState extends State<AssignDriverSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final width = designWidth(context);
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
     final bottomInset =
         MediaQuery.of(context).viewInsets.bottom +
             MediaQuery.of(context).padding.bottom;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        width * 0.045,
-        width * 0.035,
-        width * 0.045,
-        width * 0.04 + bottomInset,
+        isTablet ? rs.s(24) : rs.s(18),
+        isTablet ? rs.s(20) : rs.s(16),
+        isTablet ? rs.s(24) : rs.s(18),
+        rs.s(18) + bottomInset,
       ),
       child: Form(
         key: _formKey,
@@ -339,15 +468,17 @@ class _AssignDriverSheetState extends State<AssignDriverSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // HEADER
               Row(
                 children: [
                   Expanded(
                     child: Text(
                       'Assign Driver',
                       style: TextStyle(
-                        color: colorsList.primaryText,
-                        fontSize: width.fontSizeW(0.042),
-                        fontWeight: FontWeight.normal,
+                        fontFamily: 'Roboto',
+                        color: const Color(0xFF0A2342),
+                        fontSize: isTablet ? rs.sp(16) : rs.sp(16),
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),
@@ -356,15 +487,18 @@ class _AssignDriverSheetState extends State<AssignDriverSheet> {
                     icon: Icon(
                       Icons.close_rounded,
                       color: colorsList.iconColor,
+                      size: isTablet ? 22 : 20,
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: width * 0.02),
+              SizedBox(height: isTablet ? 14 : 10),
+
+              // MODE TOGGLE
               Container(
-                padding: EdgeInsets.all(width * 0.01),
+                padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: colorsList.colorBoxDecoration,
+                  color: const Color(0xFFF1F5F9),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Row(
@@ -386,169 +520,159 @@ class _AssignDriverSheetState extends State<AssignDriverSheet> {
                   ],
                 ),
               ),
-              SizedBox(height: width * 0.035),
+              SizedBox(height: isTablet ? 16 : 12),
+
+              // FORM CARD
               Container(
                 width: double.infinity,
-                padding: EdgeInsets.all(width * 0.04),
+                padding: EdgeInsets.all(isTablet ? 20 : 16),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: colorsList.borderColor),
+                  border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
                 child: _createNew
                     ? Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text.rich(
-                      TextSpan(
-                        text: 'Driver Name',
-                        style: TextStyle(
-                          color: colorsList.secondaryText,
-                          fontSize: width.fontSizeW(0.03),
-                          fontWeight: FontWeight.normal,
-                        ),
-                        children: const [
-                          TextSpan(
-                            text: '*',
-                            style: TextStyle(color: Color(0xFFDC2626)),
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _FormLabel(text: 'Driver Name', required: true),
+                          const SizedBox(height: 6),
+                          TextFormField(
+                            controller: _nameController,
+                            textCapitalization: TextCapitalization.words,
+                            style: TextStyle(
+                              fontFamily: 'Roboto',
+                              fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                              color: const Color(0xFF0A2342),
+                            ),
+                            decoration: _customInputDecoration(
+                              context,
+                              hint: 'e.g. John Doe',
+                            ),
+                            validator: (value) {
+                              if (value == null || value.trim().isEmpty) {
+                                return 'Driver name is required';
+                              }
+                              return null;
+                            },
                           ),
                         ],
-                      ),
-                    ),
-                    SizedBox(height: width * 0.02),
-                    TextFormField(
-                      controller: _nameController,
-                      textCapitalization: TextCapitalization.words,
-                      decoration: InputDecoration(
-                        hintText: 'e.g. John Doe',
-                        hintStyle: TextStyle(
-                          color: colorsList.mutedTextColor,
-                        ),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10),
-                          borderSide: BorderSide(
-                            color: colorsList.borderColor,
-                          ),
-                        ),
-                        contentPadding: EdgeInsets.symmetric(
-                          horizontal: width * 0.035,
-                          vertical: width * 0.03,
-                        ),
-                      ),
-                      validator: (value) {
-                        if (value == null || value.trim().isEmpty) {
-                          return 'Driver name is required';
-                        }
-                        return null;
-                      },
-                    ),
-                  ],
-                )
+                      )
                     : Obx(() {
-                  final assignedIds = widget
-                      .controller
-                      .vehicle
-                      .value
-                      .vehicleDriverAssignments
-                      .map((a) => a.driverId)
-                      .whereType<int>()
-                      .toSet();
-                  final companyDrivers = widget.controller.drivers;
+                        final assignedIds = widget
+                            .controller
+                            .vehicle
+                            .value
+                            .vehicleDriverAssignments
+                            .map((a) => a.driverId)
+                            .whereType<int>()
+                            .toSet();
+                        final companyDrivers = widget.controller.drivers;
 
-                  if (widget.controller.isLoadingDrivers.value &&
-                      companyDrivers.isEmpty) {
-                    return const Padding(
-                      padding: EdgeInsets.all(24),
-                      child: Center(child: CircularProgressIndicator()),
-                    );
-                  }
+                        if (widget.controller.isLoadingDrivers.value &&
+                            companyDrivers.isEmpty) {
+                          return const Padding(
+                            padding: EdgeInsets.all(24),
+                            child: Center(child: CircularProgressIndicator()),
+                          );
+                        }
 
-                  if (companyDrivers.isEmpty) {
-                    return Text(
-                      'No drivers in the company yet. Create a new one.',
-                      style: TextStyle(
-                        color: colorsList.secondaryText,
-                        fontSize: width.fontSizeW(0.032),
-                      ),
-                    );
-                  }
+                        if (companyDrivers.isEmpty) {
+                          return Text(
+                            'No drivers in the company yet. Create a new one.',
+                            style: TextStyle(
+                              fontFamily: 'Roboto',
+                              color: const Color(0xFF64748B),
+                              fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                              fontWeight: FontWeight.normal,
+                            ),
+                          );
+                        }
 
-                  return DropdownButtonFormField<int>(
-                    initialValue:
-                    companyDrivers.any(
-                          (d) => d.id == _selectedDriverId,
-                    )
-                        ? _selectedDriverId
-                        : null,
-                    decoration: InputDecoration(
-                      labelText: 'Driver',
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(
-                          color: colorsList.borderColor,
-                        ),
-                      ),
-                    ),
-                    items: companyDrivers.map((d) {
-                      final alreadyOnVehicle = assignedIds.contains(d.id);
-                      return DropdownMenuItem<int>(
-                        value: d.id,
-                        enabled: !alreadyOnVehicle,
-                        child: Text(
-                          alreadyOnVehicle
-                              ? '${d.name} (already assigned)'
-                              : d.name,
-                        ),
-                      );
-                    }).toList(),
-                    onChanged: (value) {
-                      if (value != null && assignedIds.contains(value)) {
-                        return;
-                      }
-                      setState(() => _selectedDriverId = value);
-                    },
-                  );
-                }),
+                        return DropdownButtonFormField<int>(
+                          initialValue: companyDrivers.any(
+                            (d) => d.id == _selectedDriverId,
+                          )
+                              ? _selectedDriverId
+                              : null,
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                            color: const Color(0xFF0A2342),
+                          ),
+                          decoration: _customInputDecoration(context),
+                          items: companyDrivers.map((d) {
+                            final alreadyOnVehicle = assignedIds.contains(d.id);
+                            return DropdownMenuItem<int>(
+                              value: d.id,
+                              enabled: !alreadyOnVehicle,
+                              child: Text(
+                                alreadyOnVehicle
+                                    ? '${d.name} (already assigned)'
+                                    : d.name,
+                                style: TextStyle(
+                                  fontFamily: 'Roboto',
+                                  fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                          onChanged: (value) {
+                            if (value != null && assignedIds.contains(value)) {
+                              return;
+                            }
+                            setState(() => _selectedDriverId = value);
+                          },
+                        );
+                      }),
               ),
-              SizedBox(height: width * 0.025),
+              SizedBox(height: isTablet ? 12 : 8),
+
+              // PRIMARY TOGGLE
               SwitchListTile.adaptive(
                 contentPadding: EdgeInsets.zero,
                 title: Text(
                   'Primary driver',
                   style: TextStyle(
-                    color: colorsList.primaryText,
-                    fontSize: width.fontSizeW(0.033),
-                    fontWeight: FontWeight.normal,
+                    fontFamily: 'Roboto',
+                    color: const Color(0xFF0A2342),
+                    fontSize: isTablet ? rs.sp(13) : rs.sp(12.5),
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
                 value: _isPrimary,
                 activeThumbColor: colorsList.colorButton,
                 onChanged: (value) => setState(() => _isPrimary = value),
               ),
-              SizedBox(height: width * 0.03),
+              SizedBox(height: isTablet ? 18 : 14),
+
+              // ACTIONS
               Row(
                 children: [
                   Expanded(
                     child: OutlinedButton(
                       onPressed: _isSubmitting ? null : () => _close(),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: colorsList.primaryText,
-                        side: BorderSide(color: colorsList.borderColor),
-                        padding: EdgeInsets.symmetric(vertical: width * 0.035),
+                        foregroundColor: const Color(0xFF334155),
+                        side: const BorderSide(color: Color(0xFFCBD5E1)),
+                        padding: EdgeInsets.symmetric(
+                          vertical: isTablet ? 14 : 12,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      child: const Text('Cancel'),
+                      child: Text(
+                        'Cancel',
+                        style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                     ),
                   ),
-                  SizedBox(width: width * 0.03),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: ElevatedButton(
                       onPressed: _isSubmitting ? null : _submit,
@@ -556,25 +680,30 @@ class _AssignDriverSheetState extends State<AssignDriverSheet> {
                         backgroundColor: colorsList.colorButton,
                         foregroundColor: Colors.white,
                         elevation: 0,
-                        padding: EdgeInsets.symmetric(vertical: width * 0.035),
+                        padding: EdgeInsets.symmetric(
+                          vertical: isTablet ? 14 : 12,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
                       child: _isSubmitting
-                          ? SizedBox(
-                        width: width * 0.05,
-                        height: width * 0.05,
-                        child: const CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      )
-                          : const Text(
-                        'Assign Driver',
-                        style: TextStyle(
-                            fontWeight: FontWeight.normal),
-                      ),
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : Text(
+                              'Assign Driver',
+                              style: TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
                     ),
                   ),
                 ],
@@ -582,6 +711,74 @@ class _AssignDriverSheetState extends State<AssignDriverSheet> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  InputDecoration _customInputDecoration(BuildContext context, {String? hint}) {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: TextStyle(
+        fontFamily: 'Roboto',
+        color: const Color(0xFF94A3B8),
+        fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+        fontWeight: FontWeight.normal,
+      ),
+      isDense: true,
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: isTablet ? 14 : 12,
+        vertical: isTablet ? 14 : 12,
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: Color(0xFFCBD5E1)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.2),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: Color(0xFFDC2626)),
+      ),
+    );
+  }
+}
+
+class _FormLabel extends StatelessWidget {
+  const _FormLabel({required this.text, this.required = false});
+
+  final String text;
+  final bool required;
+
+  @override
+  Widget build(BuildContext context) {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
+    return Text.rich(
+      TextSpan(
+        text: text,
+        style: TextStyle(
+          fontFamily: 'Roboto',
+          color: const Color(0xFF334155),
+          fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+          fontWeight: FontWeight.w500,
+        ),
+        children: [
+          if (required)
+            const TextSpan(
+              text: ' *',
+              style: TextStyle(color: Color(0xFFDC2626)),
+            ),
+        ],
       ),
     );
   }
@@ -601,7 +798,8 @@ class ModeChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = designWidth(context);
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
 
     return Material(
       color: selected ? colorsList.colorButton : Colors.transparent,
@@ -610,13 +808,14 @@ class ModeChip extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(8),
         child: Padding(
-          padding: EdgeInsets.symmetric(vertical: width * 0.028),
+          padding: EdgeInsets.symmetric(vertical: isTablet ? 10 : 8),
           child: Text(
             label,
             textAlign: TextAlign.center,
             style: TextStyle(
+              fontFamily: 'Roboto',
               color: selected ? Colors.white : colorsList.colorButton,
-              fontSize: width.fontSizeW(0.03),
+              fontSize: isTablet ? rs.sp(12) : rs.sp(12),
               fontWeight: FontWeight.normal,
             ),
           ),
