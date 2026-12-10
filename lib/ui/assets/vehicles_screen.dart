@@ -213,21 +213,44 @@ class _VehiclesScreenState extends State<VehiclesScreen> {
   }
 
   void _openAddVehicleSheet(BuildContext context) {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
     showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
-      useSafeArea: false,
       backgroundColor: Colors.transparent,
-      builder: (_) => ResponsiveSheetBody(
-        padding: EdgeInsets.zero,
-        child: Container(
+      constraints: const BoxConstraints(maxWidth: double.infinity),
+      builder: (_) {
+        final sheetChild = Container(
           decoration: const BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
           ),
           child: _AddVehicleSheet(controller: controller),
-        ),
-      ),
+        );
+
+        if (isTablet) {
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: rs.isLandscape ? rs.width * 0.92 : rs.width * 0.95,
+              ),
+              child: Padding(
+                padding: EdgeInsets.zero,
+                child: sheetChild,
+              ),
+            ),
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
+        );
+      },
     );
   }
 }
@@ -695,20 +718,23 @@ class _AddVehicleSheetState extends State<_AddVehicleSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
     final bottomInset =
         MediaQuery.of(context).viewInsets.bottom +
         MediaQuery.of(context).padding.bottom;
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        20,
-        16,
-        20,
-        20 + bottomInset,
+        isTablet ? rs.s(24) : 20,
+        isTablet ? rs.s(20) : 16,
+        isTablet ? rs.s(24) : 20,
+        (isTablet ? rs.s(20) : 20) + bottomInset,
       ),
       child: Form(
         key: _formKey,
         child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,

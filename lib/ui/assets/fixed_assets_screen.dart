@@ -294,211 +294,241 @@ class _SearchAndFilterBar extends StatelessWidget {
   }
 
   void _openFilters(BuildContext context) {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.white,
+      backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      useSafeArea: false,
+      constraints: const BoxConstraints(maxWidth: double.infinity),
       builder: (context) {
         final bottomInset = MediaQuery.of(context).padding.bottom;
 
-        return ResponsiveSheetBody(
-          padding: EdgeInsets.zero,
-          child: Container(
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-            ),
-            padding: EdgeInsets.fromLTRB(
-              20,
-              16,
-              20,
-              20 + bottomInset,
-            ),
-            child: Obx(
-              () => SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Center(
-                      child: Container(
-                        width: 40,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFD7DDE5),
-                          borderRadius: BorderRadius.circular(10),
+        final sheetChild = Container(
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+          ),
+          padding: EdgeInsets.fromLTRB(
+            isTablet ? rs.s(24) : 20,
+            isTablet ? rs.s(20) : 16,
+            isTablet ? rs.s(24) : 20,
+            (isTablet ? rs.s(20) : 20) + bottomInset,
+          ),
+          child: Obx(
+            () => SingleChildScrollView(
+              physics: const BouncingScrollPhysics(),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFD7DDE5),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'Filters',
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      color: Color(0xFF0A2342),
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'Category',
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      color: Color(0xFF64748B),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  DropdownButtonFormField<int?>(
+                    key: ValueKey(
+                      'category_${controller.selectedCategoryId.value}',
+                    ),
+                    initialValue: controller.selectedCategoryId.value,
+                    isExpanded: true,
+                    decoration: _dropdownDecoration(),
+                    items: [
+                      const DropdownMenuItem<int?>(
+                        value: null,
+                        child: Text('All Categories',
+                            style:
+                                TextStyle(fontFamily: 'Roboto', fontSize: 12)),
+                      ),
+                      ...controller.categories.map(
+                        (category) => DropdownMenuItem<int?>(
+                          value: category.id,
+                          child: Text(
+                            category.name,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                fontFamily: 'Roboto', fontSize: 12),
+                          ),
                         ),
                       ),
+                    ],
+                    onChanged: controller.setCategoryFilter,
+                  ),
+                  const SizedBox(height: 14),
+                  const Text(
+                    'Status',
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      color: Color(0xFF64748B),
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
                     ),
-                    const SizedBox(height: 16),
-                    const Text(
-                      'Filters',
-                      style: TextStyle(
-                        fontFamily: 'Roboto',
-                        color: Color(0xFF0A2342),
-                        fontSize: 18,
-                        fontWeight: FontWeight.w500,
-                      ),
+                  ),
+                  const SizedBox(height: 6),
+                  DropdownButtonFormField<String?>(
+                    key: ValueKey(
+                      'status_${controller.selectedStatus.value}',
                     ),
-                    const SizedBox(height: 16),
-                    const Text(
-                      'Category',
-                      style: TextStyle(
-                        fontFamily: 'Roboto',
-                        color: Color(0xFF64748B),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
+                    initialValue: controller.selectedStatus.value,
+                    isExpanded: true,
+                    decoration: _dropdownDecoration(),
+                    items: [
+                      const DropdownMenuItem<String?>(
+                        value: null,
+                        child: Text('Filter by Status',
+                            style:
+                                TextStyle(fontFamily: 'Roboto', fontSize: 12)),
                       ),
-                    ),
-                    const SizedBox(height: 6),
-                    DropdownButtonFormField<int?>(
-                      key: ValueKey(
-                        'category_${controller.selectedCategoryId.value}',
-                      ),
-                      initialValue: controller.selectedCategoryId.value,
-                      isExpanded: true,
-                      decoration: _dropdownDecoration(),
-                      items: [
-                        const DropdownMenuItem<int?>(
-                          value: null,
-                          child: Text('All Categories', style: TextStyle(fontFamily: 'Roboto', fontSize: 12)),
-                        ),
-                        ...controller.categories.map(
-                          (category) => DropdownMenuItem<int?>(
-                            value: category.id,
-                            child: Text(
-                              category.name,
-                              overflow: TextOverflow.ellipsis,
+                      ...controller.availableStatuses.map(
+                        (status) => DropdownMenuItem<String?>(
+                          value: status,
+                          child: Text(status,
                               style: const TextStyle(
-                                  fontFamily: 'Roboto', fontSize: 12),
+                                  fontFamily: 'Roboto', fontSize: 12)),
+                        ),
+                      ),
+                    ],
+                    onChanged: controller.setStatusFilter,
+                  ),
+                  const SizedBox(height: 14),
+                  const Text(
+                    'Account',
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      color: Color(0xFF64748B),
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  DropdownButtonFormField<int?>(
+                    key: ValueKey(
+                      'account_${controller.selectedAccountId.value}',
+                    ),
+                    initialValue: controller.selectedAccountId.value,
+                    isExpanded: true,
+                    decoration: _dropdownDecoration(),
+                    items: [
+                      const DropdownMenuItem<int?>(
+                        value: null,
+                        child: Text('All Accounts',
+                            style:
+                                TextStyle(fontFamily: 'Roboto', fontSize: 12)),
+                      ),
+                      ...controller.accounts.map(
+                        (account) => DropdownMenuItem<int?>(
+                          value: account.id,
+                          child: Text(
+                            account.displayLabel,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                fontFamily: 'Roboto', fontSize: 12),
+                          ),
+                        ),
+                      ),
+                    ],
+                    onChanged: controller.setAccountFilter,
+                  ),
+                  const SizedBox(height: 20),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () {
+                            controller.clearFilters();
+                            Navigator.pop(context);
+                          },
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(0, 46),
+                            side: const BorderSide(
+                              color: colorsList.borderColor,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
                             ),
                           ),
+                          child: const Text('Clear',
+                              style: TextStyle(
+                                  fontFamily: 'Roboto',
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500)),
                         ),
-                      ],
-                      onChanged: controller.setCategoryFilter,
-                    ),
-                    const SizedBox(height: 14),
-                    const Text(
-                      'Status',
-                      style: TextStyle(
-                        fontFamily: 'Roboto',
-                        color: Color(0xFF64748B),
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
                       ),
-                    ),
-                    const SizedBox(height: 6),
-                    DropdownButtonFormField<String?>(
-                      key: ValueKey(
-                        'status_${controller.selectedStatus.value}',
-                      ),
-                      initialValue: controller.selectedStatus.value,
-                      isExpanded: true,
-                      decoration: _dropdownDecoration(),
-                      items: [
-                        const DropdownMenuItem<String?>(
-                          value: null,
-                          child: Text('Filter by Status', style: TextStyle(
-                              fontFamily: 'Roboto', fontSize: 12)),
-                        ),
-                        ...controller.availableStatuses.map(
-                          (status) => DropdownMenuItem<String?>(
-                            value: status,
-                            child: Text(status, style: const TextStyle(
-                                fontFamily: 'Roboto', fontSize: 12)),
-                          ),
-                        ),
-                      ],
-                      onChanged: controller.setStatusFilter,
-                    ),
-                    const SizedBox(height: 14),
-                    const Text(
-                      'Account',
-                      style: TextStyle(
-                        fontFamily: 'Roboto',
-                        color: Color(0xFF64748B),
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    DropdownButtonFormField<int?>(
-                      key: ValueKey(
-                        'account_${controller.selectedAccountId.value}',
-                      ),
-                      initialValue: controller.selectedAccountId.value,
-                      isExpanded: true,
-                      decoration: _dropdownDecoration(),
-                      items: [
-                        const DropdownMenuItem<int?>(
-                          value: null,
-                          child: Text('All Accounts', style: TextStyle(
-                              fontFamily: 'Roboto', fontSize: 12)),
-                        ),
-                        ...controller.accounts.map(
-                          (account) => DropdownMenuItem<int?>(
-                            value: account.id,
-                            child: Text(
-                              account.displayLabel,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                  fontFamily: 'Roboto', fontSize: 12),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () => Navigator.pop(context),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: colorsList.colorButton,
+                            foregroundColor: Colors.white,
+                            minimumSize: const Size(0, 46),
+                            elevation: 0,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
                             ),
                           ),
+                          child: const Text('Apply',
+                              style: TextStyle(
+                                  fontFamily: 'Roboto',
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500)),
                         ),
-                      ],
-                      onChanged: controller.setAccountFilter,
-                    ),
-                    const SizedBox(height: 20),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: OutlinedButton(
-                            onPressed: () {
-                              controller.clearFilters();
-                              Navigator.pop(context);
-                            },
-                            style: OutlinedButton.styleFrom(
-                              minimumSize: const Size(0, 46),
-                              side: const BorderSide(
-                                color: colorsList.borderColor,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                            ),
-                            child: const Text('Clear', style: TextStyle(
-                                fontFamily: 'Roboto',
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500)),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: ElevatedButton(
-                            onPressed: () => Navigator.pop(context),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: colorsList.colorButton,
-                              foregroundColor: Colors.white,
-                              minimumSize: const Size(0, 46),
-                              elevation: 0,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                            ),
-                            child: const Text('Apply', style: TextStyle(
-                                fontFamily: 'Roboto', fontSize: 12,
-                                fontWeight: FontWeight.w500)),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ),
+        );
+
+        if (isTablet) {
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: rs.isLandscape ? rs.width * 0.92 : rs.width * 0.95,
+              ),
+              child: Padding(
+                padding: EdgeInsets.zero,
+                child: sheetChild,
+              ),
+            ),
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
         );
       },
     );

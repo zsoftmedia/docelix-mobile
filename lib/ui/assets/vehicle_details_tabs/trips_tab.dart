@@ -84,7 +84,12 @@ class TripsTab extends StatelessWidget {
     );
 
     if (isTemporaryController && tempTag != null) {
-      Get.delete<VehicleDetailsController>(tag: tempTag);
+      final tagToDelete = tempTag;
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (Get.isRegistered<VehicleDetailsController>(tag: tagToDelete)) {
+          Get.delete<VehicleDetailsController>(tag: tagToDelete, force: true);
+        }
+      });
     }
 
     return result;

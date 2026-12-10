@@ -992,15 +992,38 @@ class _LedgerAccountField extends StatelessWidget {
   final CreateAssetController controller;
 
   Future<void> _openSheet(BuildContext context) async {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
     final selectedId = await showModalBottomSheet<int>(
       context: context,
       isScrollControlled: true,
-      useSafeArea: false,
       backgroundColor: Colors.transparent,
-      builder: (_) => _LedgerAccountSheet(
-        accounts: controller.accounts.toList(),
-        selectedId: controller.selectedAccountId.value,
-      ),
+      constraints: const BoxConstraints(maxWidth: double.infinity),
+      builder: (_) {
+        final sheetChild = _LedgerAccountSheet(
+          accounts: controller.accounts.toList(),
+          selectedId: controller.selectedAccountId.value,
+        );
+
+        if (isTablet) {
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: rs.isLandscape ? rs.width * 0.92 : rs.width * 0.95,
+              ),
+              child: Padding(
+                padding: EdgeInsets.zero,
+                child: sheetChild,
+              ),
+            ),
+          );
+        }
+
+        return sheetChild;
+      },
     );
 
     if (selectedId != null) {
@@ -1176,22 +1199,21 @@ class _LedgerAccountSheetState extends State<_LedgerAccountSheet> {
   @override
   Widget build(BuildContext context) {
     final rs = context.rs;
+    final isTablet = rs.isTablet;
     final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
     final accounts = _filtered;
 
-    return ResponsiveSheetBody(
-      padding: EdgeInsets.zero,
-      child: Container(
-        constraints: BoxConstraints(maxHeight: rs.height * 0.78),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-        ),
-        child: Padding(
-          padding: EdgeInsets.only(bottom: bottomInset),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
+    final sheetContent = Container(
+      constraints: BoxConstraints(maxHeight: rs.height * 0.78),
+      decoration: const BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      ),
+      child: Padding(
+        padding: EdgeInsets.only(bottom: bottomInset),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
               const SizedBox(height: 12),
               Container(
                 width: 40,
@@ -1410,7 +1432,15 @@ class _LedgerAccountSheetState extends State<_LedgerAccountSheet> {
             ],
           ),
         ),
-      ),
+      );
+
+    if (isTablet) {
+      return sheetContent;
+    }
+
+    return ResponsiveSheetBody(
+      padding: EdgeInsets.zero,
+      child: sheetContent,
     );
   }
 }

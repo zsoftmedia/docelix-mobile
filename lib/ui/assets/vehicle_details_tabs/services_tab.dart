@@ -13,53 +13,152 @@ class ServicesTab extends StatelessWidget {
   final VehicleDetailsController controller;
 
   Future<void> _openLogService(BuildContext context) async {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
     await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => ResponsiveSheetBody(
-        padding: EdgeInsets.zero,
-        child: Container(
-          decoration: BoxDecoration(
-            color: colorsList.colorWhite,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(18)),
+      constraints: const BoxConstraints(maxWidth: double.infinity),
+      builder: (_) {
+        final sheetChild = Container(
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
           ),
           child: LogServiceSheet(controller: controller),
-        ),
-      ),
+        );
+
+        if (isTablet) {
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: rs.isLandscape ? rs.width * 0.92 : rs.width * 0.95,
+              ),
+              child: Padding(
+                padding: EdgeInsets.zero,
+                child: sheetChild,
+              ),
+            ),
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
+        );
+      },
     );
   }
 
   Future<void> _confirmDeleteService(
-      BuildContext context,
-      VehicleServiceLog service,
-      ) async {
+    BuildContext context,
+    VehicleServiceLog service,
+  ) async {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
     final bool? confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => ResponsiveDialogBody(
-        child: AlertDialog(
+        child: Dialog(
+          backgroundColor: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          title: const Text('Delete Service Record'),
-          content: Text(
-            'Are you sure you want to delete this service record (${service.titleLabel} on ${controller.formatDate(service.date)})?',
+          child: Padding(
+            padding: EdgeInsets.all(isTablet ? 24 : 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Delete Service Record',
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: isTablet ? rs.sp(16) : rs.sp(16),
+                        fontWeight: FontWeight.w600,
+                        color: const Color(0xFF0A2342),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.of(ctx).pop(false),
+                      icon: const Icon(
+                        Icons.close_rounded,
+                        color: Color(0xFF64748B),
+                        size: 20,
+                      ),
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  'Are you sure you want to delete this service record (${service.titleLabel} on ${controller.formatDate(service.date)})?',
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                    fontWeight: FontWeight.normal,
+                    color: const Color(0xFF475569),
+                    height: 1.4,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    OutlinedButton(
+                      onPressed: () => Navigator.of(ctx).pop(false),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(90, 40),
+                        foregroundColor: const Color(0xFF334155),
+                        side: const BorderSide(color: Color(0xFFCBD5E1)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      child: Text(
+                        'Cancel',
+                        style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    ElevatedButton(
+                      onPressed: () => Navigator.of(ctx).pop(true),
+                      style: ElevatedButton.styleFrom(
+                        minimumSize: const Size(100, 40),
+                        backgroundColor: colorsList.red,
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      child: Text(
+                        'Delete',
+                        style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Cancel'),
-            ),
-            ElevatedButton(
-              onPressed: () => Navigator.of(ctx).pop(true),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: colorsList.red,
-                foregroundColor: Colors.white,
-                elevation: 0,
-              ),
-              child: const Text('Delete'),
-            ),
-          ],
         ),
       ),
     );
@@ -71,7 +170,8 @@ class ServicesTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = designWidth(context);
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
 
     return Obx(() {
       if (controller.isLoadingServices.value && controller.services.isEmpty) {
@@ -85,12 +185,13 @@ class ServicesTab extends StatelessWidget {
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: EdgeInsets.fromLTRB(
-            width * 0.04,
-            width * 0.035,
-            width * 0.04,
-            width * 0.08,
+            isTablet ? rs.s(20) : rs.s(16),
+            isTablet ? rs.s(16) : rs.s(12),
+            isTablet ? rs.s(20) : rs.s(16),
+            rs.s(32),
           ),
           children: [
+            // HEADER ROW
             Row(
               children: [
                 Expanded(
@@ -100,89 +201,219 @@ class ServicesTab extends StatelessWidget {
                       Text(
                         'Service & Maintenance',
                         style: TextStyle(
-                          color: colorsList.primaryText,
-                          fontSize: width.fontSizeW(0.036),
-                          fontWeight: FontWeight.normal,
+                          fontFamily: 'Roboto',
+                          color: const Color(0xFF0A2342),
+                          fontSize: isTablet ? rs.sp(15) : rs.sp(15),
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
-                      SizedBox(height: width * 0.008),
+                      const SizedBox(height: 2),
                       Text(
                         '${items.length} service${items.length == 1 ? '' : 's'}',
                         style: TextStyle(
-                          color: colorsList.secondaryText,
-                          fontSize: width.fontSizeW(0.028),
+                          fontFamily: 'Roboto',
+                          color: const Color(0xFF64748B),
+                          fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                          fontWeight: FontWeight.normal,
                         ),
                       ),
                     ],
                   ),
                 ),
-                TextButton.icon(
+                ElevatedButton.icon(
                   onPressed: () => _openLogService(context),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: colorsList.colorButton,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: isTablet ? 18 : 14,
+                      vertical: isTablet ? 12 : 10,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
                   icon: Icon(
                     Icons.build_rounded,
-                    size: width * 0.045,
-                    color: colorsList.colorButton,
+                    size: isTablet ? 20 : 18,
                   ),
                   label: Text(
                     'Log Service',
                     style: TextStyle(
-                      color: colorsList.colorButton,
-                      fontWeight: FontWeight.normal,
-                      fontSize: width.fontSizeW(0.03),
+                      fontFamily: 'Roboto',
+                      fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                 ),
               ],
             ),
-            SizedBox(height: width * 0.02),
+            SizedBox(height: isTablet ? 18 : 14),
+
             if (items.isEmpty)
               Padding(
-                padding: EdgeInsets.only(top: width * 0.12),
-                child: const EmptyState(
+                padding: EdgeInsets.only(top: isTablet ? 24 : 16),
+                child: EmptyState(
                   icon: Icons.build_outlined,
                   message: 'No service records',
                 ),
               )
-            else
-              ...items.map((service) {
-                return Padding(
-                  padding: EdgeInsets.only(bottom: width * 0.03),
-                  child: ListCard(
-                    title: service.titleLabel,
-                    subtitle: [
-                      controller.formatDate(service.date),
-                      controller.formatKm(service.odometerKm),
-                    ].join(' · '),
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          controller.formatMoney(service.cost),
-                          style: TextStyle(
-                            color: colorsList.primaryText,
-                            fontSize: width.fontSizeW(0.032),
-                            fontWeight: FontWeight.normal,
-                          ),
-                        ),
-                        const SizedBox(width: 4),
-                        IconButton(
-                          onPressed: () => _confirmDeleteService(context, service),
-                          tooltip: 'Delete service record',
-                          icon: Icon(
-                            Icons.delete_outline_rounded,
-                            color: colorsList.red,
-                            size: width * 0.05,
-                          ),
-                        ),
-                      ],
-                    ),
+            else ...[
+              if (isTablet)
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: rs.isLandscape ? 3 : 2,
+                    childAspectRatio: rs.isLandscape ? 2.8 : 2.5,
+                    crossAxisSpacing: 14,
+                    mainAxisSpacing: 14,
                   ),
-                );
-              }),
+                  itemCount: items.length,
+                  itemBuilder: (context, index) {
+                    final service = items[index];
+                    return ServiceCard(
+                      service: service,
+                      controller: controller,
+                      onDeleteTap: () =>
+                          _confirmDeleteService(context, service),
+                    );
+                  },
+                )
+              else
+                ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: items.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
+                  itemBuilder: (context, index) {
+                    final service = items[index];
+                    return ServiceCard(
+                      service: service,
+                      controller: controller,
+                      onDeleteTap: () =>
+                          _confirmDeleteService(context, service),
+                    );
+                  },
+                ),
+            ],
           ],
         ),
       );
     });
+  }
+}
+
+class ServiceCard extends StatelessWidget {
+  const ServiceCard({
+    super.key,
+    required this.service,
+    required this.controller,
+    required this.onDeleteTap,
+  });
+
+  final VehicleServiceLog service;
+  final VehicleDetailsController controller;
+  final VoidCallback onDeleteTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
+    final subtitle = [
+      controller.formatDate(service.date),
+      controller.formatKm(service.odometerKm),
+    ].join(' · ');
+
+    return Container(
+      padding: EdgeInsets.all(isTablet ? 16 : 14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: const Color(0xFFEFF6FF),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(
+              Icons.build_rounded,
+              size: isTablet ? 22 : 20,
+              color: colorsList.iconColor,
+            ),
+          ),
+          SizedBox(width: isTablet ? 12 : 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  service.titleLabel,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    color: const Color(0xFF0A2342),
+                    fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  subtitle,
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    color: const Color(0xFF64748B),
+                    fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                    fontWeight: FontWeight.normal,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                controller.formatMoney(service.cost),
+                style: TextStyle(
+                  fontFamily: 'Roboto',
+                  color: const Color(0xFF0A2342),
+                  fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              IconButton(
+                onPressed: onDeleteTap,
+                tooltip: 'Delete service record',
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(),
+                icon: Icon(
+                  Icons.delete_outline_rounded,
+                  color: colorsList.red,
+                  size: isTablet ? 20 : 18,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -266,24 +497,25 @@ class _LogServiceSheetState extends State<LogServiceSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final width = designWidth(context);
-    final bottomInset =
-        MediaQuery.of(context).viewInsets.bottom +
-            MediaQuery.of(context).padding.bottom;
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+    final bottomInset = MediaQuery.of(context).viewInsets.bottom +
+        MediaQuery.of(context).padding.bottom;
     final dateLabel =
         '${_date.day.toString().padLeft(2, '0')}/${_date.month.toString().padLeft(2, '0')}/${_date.year}';
     final currency = widget.controller.currencySymbol.trim();
 
     return Padding(
       padding: EdgeInsets.fromLTRB(
-        width * 0.045,
-        width * 0.035,
-        width * 0.045,
-        width * 0.04 + bottomInset,
+        isTablet ? rs.s(24) : rs.s(18),
+        isTablet ? rs.s(20) : rs.s(16),
+        isTablet ? rs.s(24) : rs.s(18),
+        rs.s(18) + bottomInset,
       ),
       child: Form(
         key: _formKey,
         child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -294,9 +526,10 @@ class _LogServiceSheetState extends State<LogServiceSheet> {
                     child: Text(
                       'Log Service / Maintenance',
                       style: TextStyle(
-                        color: colorsList.primaryText,
-                        fontSize: width.fontSizeW(0.042),
-                        fontWeight: FontWeight.normal,
+                        fontFamily: 'Roboto',
+                        color: const Color(0xFF0A2342),
+                        fontSize: isTablet ? rs.sp(16) : rs.sp(16),
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),
@@ -305,58 +538,65 @@ class _LogServiceSheetState extends State<LogServiceSheet> {
                     icon: Icon(
                       Icons.close_rounded,
                       color: colorsList.iconColor,
+                      size: isTablet ? 22 : 20,
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: width * 0.02),
+              const SizedBox(height: 12),
               Container(
                 width: double.infinity,
-                padding: EdgeInsets.all(width * 0.04),
+                padding: EdgeInsets.all(isTablet ? 18 : 16),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: colorsList.borderColor),
+                  border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const FieldLabel(text: 'Date', required: true),
-                    SizedBox(height: width * 0.015),
+                    const SizedBox(height: 6),
                     InkWell(
                       onTap: _pickDate,
                       borderRadius: BorderRadius.circular(10),
                       child: InputDecorator(
-                        decoration: sheetInputDecoration(width),
+                        decoration: _inputDecoration(context),
                         child: Row(
                           children: [
                             Expanded(
                               child: Text(
                                 dateLabel,
                                 style: TextStyle(
-                                  color: colorsList.primaryText,
-                                  fontSize: width.fontSizeW(0.033),
-                                  fontWeight: FontWeight.normal,
+                                  fontFamily: 'Roboto',
+                                  color: const Color(0xFF0A2342),
+                                  fontSize: isTablet ? rs.sp(12) : rs.sp(12),
                                 ),
                               ),
                             ),
-                            Icon(
+                            const Icon(
                               Icons.calendar_today_outlined,
-                              size: width * 0.045,
+                              size: 18,
                               color: colorsList.iconColor,
                             ),
                           ],
                         ),
                       ),
                     ),
-                    SizedBox(height: width * 0.03),
+                    const SizedBox(height: 12),
                     const FieldLabel(text: 'Description', required: true),
-                    SizedBox(height: width * 0.015),
+                    const SizedBox(height: 6),
                     TextFormField(
                       controller: _descriptionController,
                       maxLines: 3,
                       textCapitalization: TextCapitalization.sentences,
-                      decoration: sheetInputDecoration(width),
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                        color: const Color(0xFF0A2342),
+                      ),
+                      decoration: _inputDecoration(context,
+                          hint: 'Describe the service or repair...'),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
                           return 'Description is required';
@@ -364,15 +604,26 @@ class _LogServiceSheetState extends State<LogServiceSheet> {
                         return null;
                       },
                     ),
-                    SizedBox(height: width * 0.03),
-                    FieldLabel(text: 'Total Cost ($currency)', required: true),
-                    SizedBox(height: width * 0.015),
+                    const SizedBox(height: 12),
+                    FieldLabel(
+                      text: currency.isNotEmpty
+                          ? 'Total Cost ($currency)'
+                          : 'Total Cost',
+                      required: true,
+                    ),
+                    const SizedBox(height: 6),
                     TextFormField(
                       controller: _costController,
                       keyboardType: const TextInputType.numberWithOptions(
                         decimal: true,
                       ),
-                      decoration: sheetInputDecoration(width),
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                        color: const Color(0xFF0A2342),
+                      ),
+                      decoration:
+                          _inputDecoration(context, hint: 'e.g. 150.00'),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
                           return 'Cost is required';
@@ -383,15 +634,21 @@ class _LogServiceSheetState extends State<LogServiceSheet> {
                         return null;
                       },
                     ),
-                    SizedBox(height: width * 0.03),
+                    const SizedBox(height: 12),
                     const FieldLabel(text: 'Odometer (KM)', required: true),
-                    SizedBox(height: width * 0.015),
+                    const SizedBox(height: 6),
                     TextFormField(
                       controller: _odometerController,
                       keyboardType: const TextInputType.numberWithOptions(
                         decimal: true,
                       ),
-                      decoration: sheetInputDecoration(width),
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                        color: const Color(0xFF0A2342),
+                      ),
+                      decoration:
+                          _inputDecoration(context, hint: 'e.g. 12500'),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
                           return 'Odometer is required';
@@ -405,24 +662,33 @@ class _LogServiceSheetState extends State<LogServiceSheet> {
                   ],
                 ),
               ),
-              SizedBox(height: width * 0.035),
+              const SizedBox(height: 18),
               Row(
                 children: [
                   Expanded(
                     child: OutlinedButton(
                       onPressed: _isSubmitting ? null : () => _close(),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: colorsList.primaryText,
-                        side: BorderSide(color: colorsList.borderColor),
-                        padding: EdgeInsets.symmetric(vertical: width * 0.035),
+                        foregroundColor: const Color(0xFF334155),
+                        side: const BorderSide(color: Color(0xFFCBD5E1)),
+                        padding: EdgeInsets.symmetric(
+                          vertical: isTablet ? 14 : 12,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
-                      child: const Text('Cancel'),
+                      child: Text(
+                        'Cancel',
+                        style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
                     ),
                   ),
-                  SizedBox(width: width * 0.03),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: ElevatedButton(
                       onPressed: _isSubmitting ? null : _save,
@@ -430,25 +696,30 @@ class _LogServiceSheetState extends State<LogServiceSheet> {
                         backgroundColor: colorsList.colorButton,
                         foregroundColor: Colors.white,
                         elevation: 0,
-                        padding: EdgeInsets.symmetric(vertical: width * 0.035),
+                        padding: EdgeInsets.symmetric(
+                          vertical: isTablet ? 14 : 12,
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
                       child: _isSubmitting
-                          ? SizedBox(
-                        width: width * 0.05,
-                        height: width * 0.05,
-                        child: const CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      )
-                          : const Text(
-                        'Save',
-                        style: TextStyle(
-                            fontWeight: FontWeight.normal),
-                      ),
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : Text(
+                              'Save',
+                              style: TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
                     ),
                   ),
                 ],
@@ -456,6 +727,43 @@ class _LogServiceSheetState extends State<LogServiceSheet> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  InputDecoration _inputDecoration(
+    BuildContext context, {
+    String? hint,
+    Widget? suffixIcon,
+  }) {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: TextStyle(
+        fontFamily: 'Roboto',
+        color: colorsList.textHintColor,
+        fontSize: isTablet ? rs.sp(12) : rs.sp(12),
+        fontWeight: FontWeight.normal,
+      ),
+      suffixIcon: suffixIcon,
+      isDense: true,
+      contentPadding: EdgeInsets.symmetric(
+        horizontal: isTablet ? 14 : 12,
+        vertical: isTablet ? 12 : 10,
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: colorsList.borderColor),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: colorsList.borderColor),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: colorsList.colorButton, width: 1.2),
       ),
     );
   }

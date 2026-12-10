@@ -13,21 +13,44 @@ class DriversTab extends StatelessWidget {
   final VehicleDetailsController controller;
 
   Future<void> _openAssignDriver(BuildContext context) async {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
     await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => ResponsiveSheetBody(
-        padding: EdgeInsets.zero,
-        child: Container(
+      constraints: const BoxConstraints(maxWidth: double.infinity),
+      builder: (_) {
+        final sheetChild = Container(
           decoration: const BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.vertical(
-                top: Radius.circular(18)),
+            borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
           ),
           child: AssignDriverSheet(controller: controller),
-        ),
-      ),
+        );
+
+        if (isTablet) {
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: rs.isLandscape ? rs.width * 0.92 : rs.width * 0.95,
+              ),
+              child: Padding(
+                padding: EdgeInsets.zero,
+                child: sheetChild,
+              ),
+            ),
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
+        );
+      },
     );
   }
 

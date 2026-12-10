@@ -529,13 +529,23 @@ class AddItemScreen extends StatelessWidget {
     controller.unitSearchController.clear();
     controller.updateUnitSearchQuery('');
 
-    Get.bottomSheet(
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
+    showModalBottomSheet<void>(
+      context: context,
       backgroundColor: Colors.transparent,
-      ResponsiveSheetBody(
-        padding: EdgeInsets.zero,
-        child: Container(
-          height: context.rs.height * 0.75,
-          padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+      isScrollControlled: true,
+      constraints: const BoxConstraints(maxWidth: double.infinity),
+      builder: (_) {
+        final sheetChild = Container(
+          height: rs.height * 0.75,
+          padding: EdgeInsets.fromLTRB(
+            isTablet ? rs.s(24) : 18,
+            isTablet ? rs.s(20) : 16,
+            isTablet ? rs.s(24) : 18,
+            isTablet ? rs.s(20) : 16,
+          ),
           decoration: const BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.vertical(
@@ -558,19 +568,19 @@ class AddItemScreen extends StatelessWidget {
               ),
               Row(
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Text(
                       'Select Measurement Unit',
                       style: TextStyle(
                         fontFamily: 'Roboto',
-                        fontSize: 18,
+                        fontSize: isTablet ? rs.sp(16) : 18,
                         fontWeight: FontWeight.w500,
                         color: colorsList.textColor,
                       ),
                     ),
                   ),
                   IconButton(
-                    onPressed: Get.back,
+                    onPressed: () => Navigator.pop(context),
                     icon: const Icon(
                       Icons.close_rounded,
                       color: colorsList.iconColor,
@@ -605,6 +615,7 @@ class AddItemScreen extends StatelessWidget {
                   }
 
                   return ListView.separated(
+                    physics: const BouncingScrollPhysics(),
                     itemCount: list.length,
                     separatorBuilder: (context, index) => const Divider(
                       height: 1,
@@ -625,7 +636,7 @@ class AddItemScreen extends StatelessWidget {
                           unitLabel,
                           style: TextStyle(
                             fontFamily: 'Roboto',
-                            fontSize: 15,
+                            fontSize: isTablet ? rs.sp(13) : 15,
                             fontWeight: isSelected
                                 ? FontWeight.w500
                                 : FontWeight.normal,
@@ -643,7 +654,7 @@ class AddItemScreen extends StatelessWidget {
                             : null,
                         onTap: () {
                           controller.selectUnit(unitLabel);
-                          Get.back();
+                          Navigator.pop(context);
                         },
                       );
                     },
@@ -652,9 +663,29 @@ class AddItemScreen extends StatelessWidget {
               ),
             ],
           ),
-        ),
-      ),
-      isScrollControlled: true,
+        );
+
+        if (isTablet) {
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: rs.isLandscape ? rs.width * 0.92 : rs.width * 0.95,
+              ),
+              child: Padding(
+                padding: EdgeInsets.zero,
+                child: sheetChild,
+              ),
+            ),
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
+        );
+      },
     );
   }
 
