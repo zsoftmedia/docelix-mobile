@@ -1977,9 +1977,12 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (ctx) => ResponsiveSheetBody(
-        padding: EdgeInsets.zero,
-        child: Container(
+      constraints: const BoxConstraints(maxWidth: double.infinity),
+      builder: (ctx) {
+        final rs = ctx.rs;
+        final isTablet = rs.isTabletOrLarger;
+
+        final sheetChild = Container(
           decoration: const BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
@@ -2083,8 +2086,29 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
               }),
             ],
           ),
-        ),
-      ),
+        );
+
+        if (isTablet) {
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: rs.isLandscape ? rs.width * 0.92 : rs.width * 0.95,
+              ),
+              child: Padding(
+                padding: EdgeInsets.zero,
+                child: sheetChild,
+              ),
+            ),
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
+        );
+      },
     );
   }
 

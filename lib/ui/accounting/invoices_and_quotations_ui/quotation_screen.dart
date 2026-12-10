@@ -1,4 +1,4 @@
-import 'package:docelix_mobileapp/ui/invoices_screen.dart';
+import 'package:docelix_mobileapp/ui/accounting/invoices_and_quotations_ui/invoices_screen.dart';
 import 'package:flutter/material.dart';
 
 class QuotationScreen extends StatelessWidget {

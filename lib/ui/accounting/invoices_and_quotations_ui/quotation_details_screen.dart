@@ -1073,10 +1073,14 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
   void _showMoreMenuSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (ctx) => ResponsiveSheetBody(
-        padding: EdgeInsets.zero,
-        child: Container(
+      constraints: const BoxConstraints(maxWidth: double.infinity),
+      builder: (ctx) {
+        final rs = ctx.rs;
+        final isTablet = rs.isTabletOrLarger;
+
+        final sheetChild = Container(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
           decoration: const BoxDecoration(
             color: Colors.white,
@@ -1164,8 +1168,29 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
               ),
             ],
           ),
-        ),
-      ),
+        );
+
+        if (isTablet) {
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: rs.isLandscape ? rs.width * 0.92 : rs.width * 0.95,
+              ),
+              child: Padding(
+                padding: EdgeInsets.zero,
+                child: sheetChild,
+              ),
+            ),
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
+        );
+      },
     );
   }
 

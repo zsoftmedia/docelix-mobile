@@ -1,5 +1,6 @@
 import 'package:docelix_mobileapp/components/app_textfield.dart';
 import 'package:docelix_mobileapp/controllers/edit_quotation_controller.dart';
+import 'package:docelix_mobileapp/core/responsive/responsive.dart';
 import 'package:docelix_mobileapp/models/catalog_model.dart';
 import 'package:docelix_mobileapp/utils/colors_list.dart';
 import 'package:flutter/material.dart';
@@ -745,123 +746,153 @@ class _EditQuotationScreenState extends State<EditQuotationScreen> {
     final searchController = TextEditingController();
     controller.updateUnitSearchQuery('');
 
-    Get.bottomSheet(
-      Container(
-        height: MediaQuery.of(context).size.height * 0.75,
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                margin: const EdgeInsets.only(bottom: 16),
-                decoration: BoxDecoration(
-                  color: colorsList.borderColor,
-                  borderRadius: BorderRadius.circular(2),
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      constraints: const BoxConstraints(maxWidth: double.infinity),
+      builder: (ctx) {
+        final rs = ctx.rs;
+        final isTablet = rs.isTabletOrLarger;
+        final height = MediaQuery.of(ctx).size.height;
+
+        final sheetChild = Container(
+          height: height * 0.75,
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  margin: const EdgeInsets.only(bottom: 16),
+                  decoration: BoxDecoration(
+                    color: colorsList.borderColor,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
                 ),
               ),
-            ),
-            Row(
-              children: [
-                const Expanded(
-                  child: Text(
-                    'Select Unit',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: colorsList.textColor,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  onPressed: Get.back,
-                  icon: const Icon(
-                    Icons.close_rounded,
-                    color: colorsList.iconColor,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            AppTextField(
-              controller: searchController,
-              hintText: 'Search unit (e.g. hour, kg, pc)...',
-              prefixIcon: Icons.search_rounded,
-              onChanged: (val) {
-                controller.updateUnitSearchQuery(val);
-              },
-            ),
-            const SizedBox(height: 16),
-            Expanded(
-              child: Obx(() {
-                final list = controller.filteredUnits;
-
-                if (list.isEmpty) {
-                  return const Center(
+              Row(
+                children: [
+                  const Expanded(
                     child: Text(
-                      'No matching units found.',
+                      'Select Unit',
                       style: TextStyle(
-                        color: colorsList.textHintColor,
-                        fontSize: 14,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        color: colorsList.textColor,
                       ),
                     ),
-                  );
-                }
-
-                return ListView.separated(
-                  itemCount: list.length,
-                  separatorBuilder: (context, index) => const Divider(
-                    height: 1,
-                    thickness: 0.8,
-                    color: colorsList.borderColor,
                   ),
-                  itemBuilder: (context, index) {
-                    final unitLabel = list[index];
-                    final isSelected =
-                        unitLabel == controller.currentSelectedUnitLabel;
+                  IconButton(
+                    onPressed: Get.back,
+                    icon: const Icon(
+                      Icons.close_rounded,
+                      color: colorsList.iconColor,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              AppTextField(
+                controller: searchController,
+                hintText: 'Search unit (e.g. hour, kg, pc)...',
+                prefixIcon: Icons.search_rounded,
+                onChanged: (val) {
+                  controller.updateUnitSearchQuery(val);
+                },
+              ),
+              const SizedBox(height: 16),
+              Expanded(
+                child: Obx(() {
+                  final list = controller.filteredUnits;
 
-                    return ListTile(
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 2,
-                      ),
-                      title: Text(
-                        unitLabel,
+                  if (list.isEmpty) {
+                    return const Center(
+                      child: Text(
+                        'No matching units found.',
                         style: TextStyle(
-                          fontSize: 15,
-                          fontWeight:
-                              isSelected ? FontWeight.w700 : FontWeight.w500,
-                          color: isSelected
-                              ? colorsList.primaryColor
-                              : colorsList.textColor,
+                          color: colorsList.textHintColor,
+                          fontSize: 14,
                         ),
                       ),
-                      trailing: isSelected
-                          ? const Icon(
-                              Icons.check_circle_rounded,
-                              color: colorsList.primaryColor,
-                              size: 22,
-                            )
-                          : null,
-                      onTap: () {
-                        controller.selectUnit(unitLabel);
-                        Get.back();
-                      },
                     );
-                  },
-                );
-              }),
+                  }
+
+                  return ListView.separated(
+                    itemCount: list.length,
+                    separatorBuilder: (context, index) => const Divider(
+                      height: 1,
+                      thickness: 0.8,
+                      color: colorsList.borderColor,
+                    ),
+                    itemBuilder: (context, index) {
+                      final unitLabel = list[index];
+                      final isSelected =
+                          unitLabel == controller.currentSelectedUnitLabel;
+
+                      return ListTile(
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
+                        title: Text(
+                          unitLabel,
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight:
+                                isSelected ? FontWeight.w700 : FontWeight.w500,
+                            color: isSelected
+                                ? colorsList.primaryColor
+                                : colorsList.textColor,
+                          ),
+                        ),
+                        trailing: isSelected
+                            ? const Icon(
+                                Icons.check_circle_rounded,
+                                color: colorsList.primaryColor,
+                                size: 22,
+                              )
+                            : null,
+                        onTap: () {
+                          controller.selectUnit(unitLabel);
+                          Get.back();
+                        },
+                      );
+                    },
+                  );
+                }),
+              ),
+            ],
+          ),
+        );
+
+        if (isTablet) {
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: rs.isLandscape ? rs.width * 0.92 : rs.width * 0.95,
+              ),
+              child: Padding(
+                padding: EdgeInsets.zero,
+                child: sheetChild,
+              ),
             ),
-          ],
-        ),
-      ),
-      isScrollControlled: true,
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
+        );
+      },
     );
   }
 
@@ -869,158 +900,188 @@ class _EditQuotationScreenState extends State<EditQuotationScreen> {
     final searchController = TextEditingController();
     controller.updateClientSearchQuery('');
 
-    Get.bottomSheet(
-      Container(
-        height: MediaQuery.of(context).size.height * 0.75,
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                margin: const EdgeInsets.only(bottom: 16),
-                decoration: BoxDecoration(
-                  color: colorsList.borderColor,
-                  borderRadius: BorderRadius.circular(2),
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      constraints: const BoxConstraints(maxWidth: double.infinity),
+      builder: (ctx) {
+        final rs = ctx.rs;
+        final isTablet = rs.isTabletOrLarger;
+        final height = MediaQuery.of(ctx).size.height;
+
+        final sheetChild = Container(
+          height: height * 0.75,
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  margin: const EdgeInsets.only(bottom: 16),
+                  decoration: BoxDecoration(
+                    color: colorsList.borderColor,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
                 ),
               ),
-            ),
-            Row(
-              children: [
-                const Expanded(
-                  child: Text(
-                    'Select Client',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      color: colorsList.textColor,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  onPressed: Get.back,
-                  icon: const Icon(
-                    Icons.close_rounded,
-                    color: colorsList.iconColor,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            AppTextField(
-              controller: searchController,
-              hintText: 'Search client by name, email, city...',
-              prefixIcon: Icons.search_rounded,
-              onChanged: (val) {
-                controller.updateClientSearchQuery(val);
-              },
-            ),
-            const SizedBox(height: 16),
-            Expanded(
-              child: Obx(() {
-                final list = controller.filteredClients;
-
-                if (list.isEmpty) {
-                  return const Center(
+              Row(
+                children: [
+                  const Expanded(
                     child: Text(
-                      'No matching clients found.',
+                      'Select Client',
                       style: TextStyle(
-                        color: colorsList.textHintColor,
-                        fontSize: 14,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        color: colorsList.textColor,
                       ),
                     ),
-                  );
-                }
-
-                return ListView.separated(
-                  itemCount: list.length,
-                  separatorBuilder: (context, index) => const Divider(
-                    height: 1,
-                    thickness: 0.8,
-                    color: colorsList.borderColor,
                   ),
-                  itemBuilder: (context, index) {
-                    final client = list[index];
-                    final isSelected =
-                        client.id == controller.selectedClient.value?.id;
+                  IconButton(
+                    onPressed: Get.back,
+                    icon: const Icon(
+                      Icons.close_rounded,
+                      color: colorsList.iconColor,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              AppTextField(
+                controller: searchController,
+                hintText: 'Search client by name, email, city...',
+                prefixIcon: Icons.search_rounded,
+                onChanged: (val) {
+                  controller.updateClientSearchQuery(val);
+                },
+              ),
+              const SizedBox(height: 16),
+              Expanded(
+                child: Obx(() {
+                  final list = controller.filteredClients;
 
-                    final subtitleParts = <String>[];
-                    if (client.email != null &&
-                        client.email!.trim().isNotEmpty) {
-                      subtitleParts.add(client.email!.trim());
-                    }
-                    if (client.city != null && client.city!.trim().isNotEmpty) {
-                      subtitleParts.add(client.city!.trim());
-                    }
-
-                    return ListTile(
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      leading: Container(
-                        width: 38,
-                        height: 38,
-                        decoration: BoxDecoration(
-                          color: colorsList.colorBoxDecoration,
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.person_outline_rounded,
-                          color: colorsList.iconColor,
-                          size: 20,
-                        ),
-                      ),
-                      title: Text(
-                        client.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                  if (list.isEmpty) {
+                    return const Center(
+                      child: Text(
+                        'No matching clients found.',
                         style: TextStyle(
-                          fontSize: 15,
-                          fontWeight:
-                              isSelected ? FontWeight.w700 : FontWeight.w500,
-                          color: isSelected
-                              ? colorsList.primaryColor
-                              : colorsList.textColor,
+                          color: colorsList.textHintColor,
+                          fontSize: 14,
                         ),
                       ),
-                      subtitle: subtitleParts.isNotEmpty
-                          ? Text(
-                              subtitleParts.join(' • '),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 12,
-                                color: colorsList.textHintColor,
-                              ),
-                            )
-                          : null,
-                      trailing: isSelected
-                          ? const Icon(
-                              Icons.check_circle_rounded,
-                              color: colorsList.primaryColor,
-                              size: 22,
-                            )
-                          : null,
-                      onTap: () {
-                        controller.selectClientByModel(client);
-                        Get.back();
-                      },
                     );
-                  },
-                );
-              }),
+                  }
+
+                  return ListView.separated(
+                    itemCount: list.length,
+                    separatorBuilder: (context, index) => const Divider(
+                      height: 1,
+                      thickness: 0.8,
+                      color: colorsList.borderColor,
+                    ),
+                    itemBuilder: (context, index) {
+                      final client = list[index];
+                      final isSelected =
+                          client.id == controller.selectedClient.value?.id;
+
+                      final subtitleParts = <String>[];
+                      if (client.email != null &&
+                          client.email!.trim().isNotEmpty) {
+                        subtitleParts.add(client.email!.trim());
+                      }
+                      if (client.city != null && client.city!.trim().isNotEmpty) {
+                        subtitleParts.add(client.city!.trim());
+                      }
+
+                      return ListTile(
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        leading: Container(
+                          width: 38,
+                          height: 38,
+                          decoration: BoxDecoration(
+                            color: colorsList.colorBoxDecoration,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.person_outline_rounded,
+                            color: colorsList.iconColor,
+                            size: 20,
+                          ),
+                        ),
+                        title: Text(
+                          client.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 15,
+                            fontWeight:
+                                isSelected ? FontWeight.w700 : FontWeight.w500,
+                            color: isSelected
+                                ? colorsList.primaryColor
+                                : colorsList.textColor,
+                          ),
+                        ),
+                        subtitle: subtitleParts.isNotEmpty
+                            ? Text(
+                                subtitleParts.join(' • '),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: colorsList.textHintColor,
+                                ),
+                              )
+                            : null,
+                        trailing: isSelected
+                            ? const Icon(
+                                Icons.check_circle_rounded,
+                                color: colorsList.primaryColor,
+                                size: 22,
+                              )
+                            : null,
+                        onTap: () {
+                          controller.selectClientByModel(client);
+                          Get.back();
+                        },
+                      );
+                    },
+                  );
+                }),
+              ),
+            ],
+          ),
+        );
+
+        if (isTablet) {
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: rs.isLandscape ? rs.width * 0.92 : rs.width * 0.95,
+              ),
+              child: Padding(
+                padding: EdgeInsets.zero,
+                child: sheetChild,
+              ),
             ),
-          ],
-        ),
-      ),
-      isScrollControlled: true,
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
+        );
+      },
     );
   }
 
@@ -1048,133 +1109,164 @@ class _EditQuotationScreenState extends State<EditQuotationScreen> {
       );
     }
 
-    Get.bottomSheet(
-      Container(
-        height: Get.height * 0.75,
-        padding: const EdgeInsets.all(16),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                const Expanded(
-                  child: Text(
-                    'Select Catalog Item',
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w600,
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      constraints: const BoxConstraints(maxWidth: double.infinity),
+      builder: (ctx) {
+        final rs = ctx.rs;
+        final isTablet = rs.isTabletOrLarger;
+        final height = MediaQuery.of(ctx).size.height;
+
+        final sheetChild = Container(
+          height: height * 0.75,
+          padding: const EdgeInsets.all(16),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Expanded(
+                    child: Text(
+                      'Select Catalog Item',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
-                ),
-                IconButton(
-                  onPressed: Get.back,
-                  icon: const Icon(Icons.close, color: colorsList.iconColor),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: searchController,
-              onChanged: search,
-              autofocus: true,
-              decoration: InputDecoration(
-                hintText: 'Search item or enter manually',
-                prefixIcon: const Icon(
-                  Icons.search,
-                  color: colorsList.iconColor,
-                ),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
+                  IconButton(
+                    onPressed: Get.back,
+                    icon: const Icon(Icons.close, color: colorsList.iconColor),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: searchController,
+                onChanged: search,
+                autofocus: true,
+                decoration: InputDecoration(
+                  hintText: 'Search item or enter manually',
+                  prefixIcon: const Icon(
+                    Icons.search,
+                    color: colorsList.iconColor,
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 12),
-            Expanded(
-              child: Obx(() {
-                final query = searchText.value.trim();
+              const SizedBox(height: 12),
+              Expanded(
+                child: Obx(() {
+                  final query = searchText.value.trim();
 
-                return ListView(
-                  children: [
-                    if (query.isNotEmpty)
-                      ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        leading: const Icon(
-                          Icons.edit_outlined,
-                          color: colorsList.iconColor,
-                        ),
-                        title: Text(
-                          'Use "$query"',
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
+                  return ListView(
+                    children: [
+                      if (query.isNotEmpty)
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(
+                            Icons.edit_outlined,
+                            color: colorsList.iconColor,
                           ),
-                        ),
-                        subtitle: const Text(
-                          'Add this item manually',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: colorsList.textColor,
-                          ),
-                        ),
-                        onTap: () {
-                          controller.descriptionController.text = query;
-                          Get.back();
-                        },
-                      ),
-                    if (query.isNotEmpty) const Divider(height: 1),
-                    if (filteredItems.isEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 40),
-                        child: Center(
-                          child: Text(
-                            query.isEmpty
-                                ? 'No catalog items available.'
-                                : 'No catalog item found.',
+                          style: ListTileStyle.list,
+                          title: Text(
+                            'Use "$query"',
                             style: const TextStyle(
-                              color: colorsList.textHintColor,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
                             ),
                           ),
+                          subtitle: const Text(
+                            'Add this item manually',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: colorsList.textColor,
+                            ),
+                          ),
+                          onTap: () {
+                            controller.descriptionController.text = query;
+                            Get.back();
+                          },
                         ),
-                      )
-                    else
-                      ...filteredItems.map((item) {
-                        return Column(
-                          children: [
-                            ListTile(
-                              contentPadding: EdgeInsets.zero,
-                              title: Text(
-                                item.articleName ?? '',
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  color: colorsList.textColor,
-                                ),
+                      if (query.isNotEmpty) const Divider(height: 1),
+                      if (filteredItems.isEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 40),
+                          child: Center(
+                            child: Text(
+                              query.isEmpty
+                                  ? 'No catalog items available.'
+                                  : 'No catalog item found.',
+                              style: const TextStyle(
+                                color: colorsList.textHintColor,
                               ),
-                              subtitle: Text(_catalogSubtitle(item)),
-                              onTap: () {
-                                controller.selectCatalogItem(item.articleName);
-                                Get.back();
-                              },
                             ),
-                            const Divider(
-                              height: 1,
-                              color: colorsList.dividerColor,
-                            ),
-                          ],
-                        );
-                      }),
-                  ],
-                );
-              }),
+                          ),
+                        )
+                      else
+                        ...filteredItems.map((item) {
+                          return Column(
+                            children: [
+                              ListTile(
+                                contentPadding: EdgeInsets.zero,
+                                title: Text(
+                                  item.articleName ?? '',
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                    color: colorsList.textColor,
+                                  ),
+                                ),
+                                subtitle: Text(_catalogSubtitle(item)),
+                                onTap: () {
+                                  controller.selectCatalogItem(item.articleName);
+                                  Get.back();
+                                },
+                              ),
+                              const Divider(
+                                height: 1,
+                                color: colorsList.dividerColor,
+                              ),
+                            ],
+                          );
+                        }),
+                    ],
+                  );
+                }),
+              ),
+            ],
+          ),
+        );
+
+        if (isTablet) {
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: rs.isLandscape ? rs.width * 0.92 : rs.width * 0.95,
+              ),
+              child: Padding(
+                padding: EdgeInsets.zero,
+                child: sheetChild,
+              ),
             ),
-          ],
-        ),
-      ),
-      isScrollControlled: true,
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
+        );
+      },
     );
   }
 

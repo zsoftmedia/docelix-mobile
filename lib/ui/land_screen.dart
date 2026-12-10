@@ -3,7 +3,7 @@ import 'package:docelix_mobileapp/controllers/create_purchase_invoice_controller
 import 'package:docelix_mobileapp/controllers/profile_controller.dart';
 import 'package:docelix_mobileapp/core/responsive/responsive.dart';
 import 'package:docelix_mobileapp/ui/dashboard_screen.dart';
-import 'package:docelix_mobileapp/ui/invoices_screen.dart';
+import 'package:docelix_mobileapp/ui/accounting/invoices_and_quotations_ui/invoices_screen.dart';
 import 'package:docelix_mobileapp/ui/purchase_invoices_screen.dart';
 import 'package:docelix_mobileapp/ui/scan_qr_screen.dart';
 import 'package:docelix_mobileapp/utils/colors_list.dart';

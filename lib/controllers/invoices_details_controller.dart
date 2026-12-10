@@ -345,74 +345,107 @@ class InvoicesDetailsController extends GetxController {
   // SHOW STATUS SELECTION SHEET
   // ============================================================
 
-  void showStatusSelectionSheet() {
+  void showStatusSelectionSheet([BuildContext? context]) {
+    final ctx = context ?? Get.context;
+    if (ctx == null) return;
+
     final currentStatus =
         (invoice.value?.status ?? 'draft').toLowerCase().trim();
 
-    Get.bottomSheet(
-      Container(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 25),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(
-            top: Radius.circular(22),
+    showModalBottomSheet(
+      context: ctx,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      constraints: const BoxConstraints(maxWidth: double.infinity),
+      builder: (builderCtx) {
+        final rs = builderCtx.rs;
+        final isTablet = rs.isTabletOrLarger;
+
+        final sheetChild = Container(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 25),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(22),
+            ),
           ),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFD0D5DD),
-                  borderRadius: BorderRadius.circular(10),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFD0D5DD),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 18),
-            const Text(
-              'Change Invoice Status',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.normal,
-                color: Color(0xFF0A2342),
+              const SizedBox(height: 18),
+              const Text(
+                'Change Invoice Status',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.normal,
+                  color: Color(0xFF0A2342),
+                ),
+              ),
+              const SizedBox(height: 14),
+              _statusOptionTile(
+                title: 'Sent',
+                statusKey: 'sent',
+                icon: Icons.send_rounded,
+                color: const Color(0xFF2563EB),
+                isCurrent: currentStatus == 'sent',
+              ),
+              _statusOptionTile(
+                title: 'Paid',
+                statusKey: 'paid',
+                icon: Icons.check_circle_outline_rounded,
+                color: const Color(0xFF16A34A),
+                isCurrent: currentStatus == 'paid',
+              ),
+              _statusOptionTile(
+                title: 'Overdue',
+                statusKey: 'overdue',
+                icon: Icons.priority_high_rounded,
+                color: const Color(0xFFDC2626),
+                isCurrent: currentStatus == 'overdue',
+              ),
+              _statusOptionTile(
+                title: 'Cancelled',
+                statusKey: 'cancelled',
+                icon: Icons.cancel_outlined,
+                color: const Color(0xFF64748B),
+                isCurrent: currentStatus == 'cancelled',
+              ),
+            ],
+          ),
+        );
+
+        if (isTablet) {
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: rs.isLandscape ? rs.width * 0.92 : rs.width * 0.95,
+              ),
+              child: Padding(
+                padding: EdgeInsets.zero,
+                child: sheetChild,
               ),
             ),
-            const SizedBox(height: 14),
-            _statusOptionTile(
-              title: 'Sent',
-              statusKey: 'sent',
-              icon: Icons.send_rounded,
-              color: const Color(0xFF2563EB),
-              isCurrent: currentStatus == 'sent',
-            ),
-            _statusOptionTile(
-              title: 'Paid',
-              statusKey: 'paid',
-              icon: Icons.check_circle_outline_rounded,
-              color: const Color(0xFF16A34A),
-              isCurrent: currentStatus == 'paid',
-            ),
-            _statusOptionTile(
-              title: 'Overdue',
-              statusKey: 'overdue',
-              icon: Icons.priority_high_rounded,
-              color: const Color(0xFFDC2626),
-              isCurrent: currentStatus == 'overdue',
-            ),
-            _statusOptionTile(
-              title: 'Cancelled',
-              statusKey: 'cancelled',
-              icon: Icons.cancel_outlined,
-              color: const Color(0xFF64748B),
-              isCurrent: currentStatus == 'cancelled',
-            ),
-          ],
-        ),
-      ),
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
+        );
+      },
     );
   }
 

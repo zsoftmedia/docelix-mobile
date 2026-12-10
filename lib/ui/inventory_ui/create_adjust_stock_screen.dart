@@ -30,165 +30,186 @@ class _CreateAdjustStockScreenState extends State<CreateAdjustStockScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
+      constraints: const BoxConstraints(maxWidth: double.infinity),
       builder: (ctx) {
+        final rs = ctx.rs;
+        final isTablet = rs.isTabletOrLarger;
         final height = MediaQuery.of(ctx).size.height;
         final bottomInset = MediaQuery.of(ctx).viewInsets.bottom;
 
-        return ResponsiveSheetBody(
-          padding: EdgeInsets.zero,
-          child: Container(
-            height: height * 0.75,
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-            ),
-            child: Column(
-              children: [
-                // SHEET HANDLE & HEADER
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text(
-                        'Select Product',
-                        style: TextStyle(
-                          fontFamily: 'Roboto',
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF0A2342),
-                        ),
+        final sheetChild = Container(
+          height: height * 0.75,
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          ),
+          child: Column(
+            children: [
+              // SHEET HANDLE & HEADER
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Select Product',
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF0A2342),
                       ),
-                      IconButton(
-                        onPressed: () => Navigator.of(ctx).pop(),
-                        icon: const Icon(Icons.close_rounded, color: Color(0xFF64748B)),
-                      ),
-                    ],
-                  ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.of(ctx).pop(),
+                      icon: const Icon(Icons.close_rounded, color: Color(0xFF64748B)),
+                    ),
+                  ],
                 ),
+              ),
 
-                // REAL-TIME SEARCH BAR
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: TextField(
-                    controller: searchInputController,
-                    autofocus: true,
-                    onChanged: (val) => controller.productSearchQuery.value = val,
-                    style: const TextStyle(
+              // REAL-TIME SEARCH BAR
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: TextField(
+                  controller: searchInputController,
+                  autofocus: true,
+                  onChanged: (val) => controller.productSearchQuery.value = val,
+                  style: const TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 13,
+                    fontWeight: FontWeight.normal,
+                    color: Color(0xFF0A2342),
+                  ),
+                  decoration: InputDecoration(
+                    hintText: 'Search product name or SKU...',
+                    hintStyle: const TextStyle(
                       fontFamily: 'Roboto',
                       fontSize: 13,
                       fontWeight: FontWeight.normal,
-                      color: Color(0xFF0A2342),
+                      color: Color(0xFF94A3B8),
                     ),
-                    decoration: InputDecoration(
-                      hintText: 'Search product name or SKU...',
-                      hintStyle: const TextStyle(
-                        fontFamily: 'Roboto',
-                        fontSize: 13,
-                        fontWeight: FontWeight.normal,
-                        color: Color(0xFF94A3B8),
-                      ),
-                      prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF94A3B8)),
-                      suffixIcon: ValueListenableBuilder<TextEditingValue>(
-                        valueListenable: searchInputController,
-                        builder: (context, value, _) {
-                          if (value.text.isEmpty) return const SizedBox.shrink();
-                          return IconButton(
-                            icon: const Icon(Icons.clear_rounded, size: 18, color: Color(0xFF94A3B8)),
-                            onPressed: () {
-                              searchInputController.clear();
-                              controller.productSearchQuery.value = '';
-                            },
-                          );
-                        },
-                      ),
-                      isDense: true,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.2),
-                      ),
-                    ),
-                  ),
-                ),
-
-                const SizedBox(height: 12),
-                const Divider(height: 1, color: Color(0xFFF1F5F9)),
-
-                // PRODUCT LIST
-                Expanded(
-                  child: Obx(() {
-                    if (controller.isLoadingItems.value) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
-
-                    final list = controller.filteredItems;
-
-                    if (list.isEmpty) {
-                      return const Center(
-                        child: Text(
-                          'No products found.',
-                          style: TextStyle(
-                            fontFamily: 'Roboto',
-                            color: Color(0xFF94A3B8),
-                            fontSize: 14,
-                            fontWeight: FontWeight.normal,
-                          ),
-                        ),
-                      );
-                    }
-
-                    return ListView.separated(
-                      padding: EdgeInsets.fromLTRB(16, 8, 16, 16 + bottomInset),
-                      itemCount: list.length,
-                      separatorBuilder: (context, index) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                      itemBuilder: (context, index) {
-                        final item = list[index];
-                        final isSelected = controller.selectedItemId.value == item.id;
-
-                        return ListTile(
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                          title: Text(
-                            item.articleName,
-                            style: TextStyle(
-                              fontFamily: 'Roboto',
-                              fontSize: 14,
-                              fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
-                              color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
-                            ),
-                          ),
-                          subtitle: Text(
-                            'SKU: ${item.skuLabel} · Stock: ${item.stockLabel}',
-                            style: const TextStyle(
-                              fontFamily: 'Roboto',
-                              fontSize: 12,
-                              fontWeight: FontWeight.normal,
-                              color: Color(0xFF64748B),
-                            ),
-                          ),
-                          trailing: isSelected
-                              ? const Icon(Icons.check_circle_rounded, color: Color(0xFF2563EB), size: 20)
-                              : null,
-                          onTap: () {
-                            controller.selectItem(item);
-                            Navigator.of(ctx).pop();
+                    prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF94A3B8)),
+                    suffixIcon: ValueListenableBuilder<TextEditingValue>(
+                      valueListenable: searchInputController,
+                      builder: (context, value, _) {
+                        if (value.text.isEmpty) return const SizedBox.shrink();
+                        return IconButton(
+                          icon: const Icon(Icons.clear_rounded, size: 18, color: Color(0xFF94A3B8)),
+                          onPressed: () {
+                            searchInputController.clear();
+                            controller.productSearchQuery.value = '';
                           },
                         );
                       },
-                    );
-                  }),
+                    ),
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.2),
+                    ),
+                  ),
                 ),
-              ],
-            ),
+              ),
+
+              const SizedBox(height: 12),
+              const Divider(height: 1, color: Color(0xFFF1F5F9)),
+
+              // PRODUCT LIST
+              Expanded(
+                child: Obx(() {
+                  if (controller.isLoadingItems.value) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+
+                  final list = controller.filteredItems;
+
+                  if (list.isEmpty) {
+                    return const Center(
+                      child: Text(
+                        'No products found.',
+                        style: TextStyle(
+                          fontFamily: 'Roboto',
+                          color: Color(0xFF94A3B8),
+                          fontSize: 14,
+                          fontWeight: FontWeight.normal,
+                        ),
+                      ),
+                    );
+                  }
+
+                  return ListView.separated(
+                    padding: EdgeInsets.fromLTRB(16, 8, 16, 16 + bottomInset),
+                    itemCount: list.length,
+                    separatorBuilder: (context, index) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                    itemBuilder: (context, index) {
+                      final item = list[index];
+                      final isSelected = controller.selectedItemId.value == item.id;
+
+                      return ListTile(
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        title: Text(
+                          item.articleName,
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 14,
+                            fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
+                            color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
+                          ),
+                        ),
+                        subtitle: Text(
+                          'SKU: ${item.skuLabel} · Stock: ${item.stockLabel}',
+                          style: const TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 12,
+                            fontWeight: FontWeight.normal,
+                            color: Color(0xFF64748B),
+                          ),
+                        ),
+                        trailing: isSelected
+                            ? const Icon(Icons.check_circle_rounded, color: Color(0xFF2563EB), size: 20)
+                            : null,
+                        onTap: () {
+                          controller.selectItem(item);
+                          Navigator.of(ctx).pop();
+                        },
+                      );
+                    },
+                  );
+                }),
+              ),
+            ],
           ),
+        );
+
+        if (isTablet) {
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: rs.isLandscape ? rs.width * 0.92 : rs.width * 0.95,
+              ),
+              child: Padding(
+                padding: EdgeInsets.zero,
+                child: sheetChild,
+              ),
+            ),
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
         );
       },
     );
