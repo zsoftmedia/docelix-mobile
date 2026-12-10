@@ -1251,7 +1251,9 @@ class _PurchaseInvoicesScreenState extends State<PurchaseInvoicesScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 ListTile(
-                  leading: const Icon(Icons.visibility_outlined, color: Color(0xFF2563EB)),
+                  leading: const Icon(
+                      Icons.visibility_outlined,
+                      color: colorsList.iconColor),
                   title: const Text(
                     'View Supplier Details',
                     style: TextStyle(
