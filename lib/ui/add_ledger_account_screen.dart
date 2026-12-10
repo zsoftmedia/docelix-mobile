@@ -14,155 +14,191 @@ class AddLedgerAccountScreen extends StatefulWidget {
 class _AddLedgerAccountScreenState extends State<AddLedgerAccountScreen> {
   final AddLedgerAccountController controller = Get.put(AddLedgerAccountController());
 
-  static const Color _navyText = Color(0xFF0A2342);
-
   void _showAccountTypeSheet(BuildContext context) {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: colorsList.colorWhite,
+      backgroundColor: Colors.transparent,
+      constraints: const BoxConstraints(maxWidth: double.infinity),
       builder: (ctx) {
-        return ResponsiveSheetBody(
-          padding: EdgeInsets.zero,
-          child: Container(
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-            ),
-            child: SafeArea(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Account type',
-                          style: TextStyle(
-                            fontFamily: 'Roboto',
-                            fontSize: 18,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFF0A2342),
-                          ),
+        final sheetChild = Container(
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          ),
+          child: SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Account type',
+                        style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF0A2342),
                         ),
-                        IconButton(
-                          onPressed: () => Navigator.of(ctx).pop(),
-                          icon: const Icon(Icons.close_rounded, color: Color(0xFF64748B)),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                  ...AddLedgerAccountController.accountTypeOptions.map((opt) {
-                    final isSelected = controller.selectedAccountType.value == opt;
-
-                    return Container(
-                      color: isSelected ? const Color(0xFFEFF6FF) : Colors.transparent,
-                      child: ListTile(
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
-                        title: Text(
-                          opt,
-                          style: TextStyle(
-                            fontFamily: 'Roboto',
-                            fontSize: 14,
-                            fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-                            color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
-                          ),
-                        ),
-                        trailing: isSelected
-                            ? const Icon(Icons.check_rounded, color: Color(0xFF2563EB), size: 20)
-                            : null,
-                        onTap: () {
-                          controller.selectAccountType(opt);
-                          Navigator.of(ctx).pop();
-                        },
                       ),
-                    );
-                  }),
-                  const SizedBox(height: 16),
-                ],
-              ),
+                      IconButton(
+                        onPressed: () => Navigator.of(ctx).pop(),
+                        icon: const Icon(Icons.close_rounded, color: Color(0xFF64748B)),
+                      ),
+                    ],
+                  ),
+                ),
+                const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                ...AddLedgerAccountController.accountTypeOptions.map((opt) {
+                  final isSelected = controller.selectedAccountType.value == opt;
+
+                  return Container(
+                    color: isSelected ? const Color(0xFFEFF6FF) : Colors.transparent,
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+                      title: Text(
+                        opt,
+                        style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 14,
+                          fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                          color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
+                        ),
+                      ),
+                      trailing: isSelected
+                          ? const Icon(Icons.check_rounded, color: Color(0xFF2563EB), size: 20)
+                          : null,
+                      onTap: () {
+                        controller.selectAccountType(opt);
+                        Navigator.of(ctx).pop();
+                      },
+                    ),
+                  );
+                }),
+                const SizedBox(height: 16),
+              ],
             ),
           ),
+        );
+
+        if (isTablet) {
+          final double horizontalMargin = rs.isLandscape ? 24.0 : 20.0;
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: horizontalMargin),
+              child: sheetChild,
+            ),
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
         );
       },
     );
   }
 
   void _showNormalSideSheet(BuildContext context) {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
+      constraints: const BoxConstraints(maxWidth: double.infinity),
       builder: (ctx) {
-        return ResponsiveSheetBody(
-          padding: EdgeInsets.zero,
-          child: Container(
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-            ),
-            child: SafeArea(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Normal side',
-                          style: TextStyle(
-                            fontFamily: 'Roboto',
-                            fontSize: 18,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFF0A2342),
-                          ),
+        final sheetChild = Container(
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          ),
+          child: SafeArea(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Normal side',
+                        style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF0A2342),
                         ),
-                        IconButton(
-                          onPressed: () => Navigator.of(ctx).pop(),
-                          icon: const Icon(Icons.close_rounded, color: Color(0xFF64748B)),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                  ...AddLedgerAccountController.normalSideOptions.map((opt) {
-                    final isSelected = controller.selectedNormalSide.value == opt;
-
-                    return Container(
-                      color: isSelected ? const Color(0xFFEFF6FF) : Colors.transparent,
-                      child: ListTile(
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
-                        title: Text(
-                          opt,
-                          style: TextStyle(
-                            fontFamily: 'Roboto',
-                            fontSize: 14,
-                            fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-                            color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
-                          ),
-                        ),
-                        trailing: isSelected
-                            ? const Icon(Icons.check_rounded, color: Color(0xFF2563EB), size: 20)
-                            : null,
-                        onTap: () {
-                          controller.selectNormalSide(opt);
-                          Navigator.of(ctx).pop();
-                        },
                       ),
-                    );
-                  }),
-                  const SizedBox(height: 16),
-                ],
-              ),
+                      IconButton(
+                        onPressed: () => Navigator.of(ctx).pop(),
+                        icon: const Icon(Icons.close_rounded, color: Color(0xFF64748B)),
+                      ),
+                    ],
+                  ),
+                ),
+                const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                ...AddLedgerAccountController.normalSideOptions.map((opt) {
+                  final isSelected = controller.selectedNormalSide.value == opt;
+
+                  return Container(
+                    color: isSelected ? const Color(0xFFEFF6FF) : Colors.transparent,
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+                      title: Text(
+                        opt,
+                        style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: 14,
+                          fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+                          color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
+                        ),
+                      ),
+                      trailing: isSelected
+                          ? const Icon(Icons.check_rounded, color: Color(0xFF2563EB), size: 20)
+                          : null,
+                      onTap: () {
+                        controller.selectNormalSide(opt);
+                        Navigator.of(ctx).pop();
+                      },
+                    ),
+                  );
+                }),
+                const SizedBox(height: 16),
+              ],
             ),
           ),
+        );
+
+        if (isTablet) {
+          final double horizontalMargin = rs.isLandscape ? 24.0 : 20.0;
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: horizontalMargin),
+              child: sheetChild,
+            ),
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
         );
       },
     );
