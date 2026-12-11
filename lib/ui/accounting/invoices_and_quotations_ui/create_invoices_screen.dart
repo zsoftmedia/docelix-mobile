@@ -465,24 +465,168 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
   void _showCurrencySheet(BuildContext context) {
     controllerCreateInvoice.currencySearchQuery.value = '';
     final searchInputController = TextEditingController();
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
 
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
+      constraints: const BoxConstraints(maxWidth: double.infinity),
       builder: (ctx) {
         final height = MediaQuery.of(ctx).size.height;
         final bottomInset = MediaQuery.of(ctx).viewInsets.bottom;
 
+        final sheetChild = Container(
+          width: double.infinity,
+          height: height * 0.65,
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          ),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Select Currency',
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 18,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF0A2342),
+                      ),
+                    ),
+                    IconButton(
+                      onPressed: () => Navigator.of(ctx).pop(),
+                      icon: const Icon(Icons.close_rounded, color: Color(0xFF64748B)),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: TextField(
+                  controller: searchInputController,
+                  autofocus: true,
+                  onChanged: (val) => controllerCreateInvoice.currencySearchQuery.value = val,
+                  style: const TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 14,
+                    fontWeight: FontWeight.normal,
+                  ),
+                  decoration: InputDecoration(
+                    hintText: 'Search currency code...',
+                    hintStyle: const TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13, color: Color(0xFF94A3B8)),
+                    prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF94A3B8)),
+                    suffixIcon: ValueListenableBuilder<TextEditingValue>(
+                      valueListenable: searchInputController,
+                      builder: (context, value, _) {
+                        if (value.text.isEmpty) return const SizedBox.shrink();
+                        return IconButton(
+                          icon: const Icon(Icons.clear_rounded, size: 18, color: Color(0xFF94A3B8)),
+                          onPressed: () {
+                            searchInputController.clear();
+                            controllerCreateInvoice.currencySearchQuery.value = '';
+                          },
+                        );
+                      },
+                    ),
+                    isDense: true,
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                      borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              const Divider(height: 1, color: Color(0xFFF1F5F9)),
+              Expanded(
+                child: Obx(() {
+                  final list = controllerCreateInvoice.filteredCurrencies;
+                  final selected = controllerCreateInvoice.selectedCurrency.value;
+
+                  return ListView.separated(
+                    padding: EdgeInsets.fromLTRB(16, 8, 16, 16 + bottomInset),
+                    itemCount: list.length,
+                    separatorBuilder: (context, index) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
+                    itemBuilder: (context, index) {
+                      final currency = list[index];
+                      final isSelected = selected == currency;
+
+                      return ListTile(
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                        title: Text(
+                          currency,
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 15,
+                            fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
+                            color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
+                          ),
+                        ),
+                        trailing: isSelected
+                            ? const Icon(Icons.check_rounded, color: Color(0xFF2563EB), size: 20)
+                            : null,
+                        onTap: () {
+                          controllerCreateInvoice.selectCurrency(currency);
+                          Navigator.of(ctx).pop();
+                        },
+                      );
+                    },
+                  );
+                }),
+              ),
+            ],
+          ),
+        );
+
+        if (isTablet) {
+          final double horizontalMargin = rs.isLandscape ? 24.0 : 20.0;
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: horizontalMargin),
+              child: sheetChild,
+            ),
+          );
+        }
+
         return ResponsiveSheetBody(
           padding: EdgeInsets.zero,
-          child: Container(
-            height: height * 0.65,
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-            ),
+          child: sheetChild,
+        );
+      },
+    );
+  }
+
+  void _showVatTreatmentSheet(BuildContext context) {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      constraints: const BoxConstraints(maxWidth: double.infinity),
+      builder: (ctx) {
+        final sheetChild = Container(
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          ),
+          child: SafeArea(
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
@@ -490,7 +634,7 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text(
-                        'Select Currency',
+                        'VAT Treatment',
                         style: TextStyle(
                           fontFamily: 'Roboto',
                           fontSize: 18,
@@ -505,158 +649,51 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
                     ],
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: TextField(
-                    controller: searchInputController,
-                    autofocus: true,
-                    onChanged: (val) => controllerCreateInvoice.currencySearchQuery.value = val,
-                    style: const TextStyle(
-                      fontFamily: 'Roboto',
-                      fontSize: 14,
-                      fontWeight: FontWeight.normal,
-                    ),
-                    decoration: InputDecoration(
-                      hintText: 'Search currency code...',
-                      hintStyle: const TextStyle(
-                          fontFamily: 'Roboto',
-                          fontSize: 13, color: Color(0xFF94A3B8)),
-                      prefixIcon: const Icon(Icons.search_rounded, size: 20, color: Color(0xFF94A3B8)),
-                      suffixIcon: ValueListenableBuilder<TextEditingValue>(
-                        valueListenable: searchInputController,
-                        builder: (context, value, _) {
-                          if (value.text.isEmpty) return const SizedBox.shrink();
-                          return IconButton(
-                            icon: const Icon(Icons.clear_rounded, size: 18, color: Color(0xFF94A3B8)),
-                            onPressed: () {
-                              searchInputController.clear();
-                              controllerCreateInvoice.currencySearchQuery.value = '';
-                            },
-                          );
-                        },
-                      ),
-                      isDense: true,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
                 const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                Expanded(
-                  child: Obx(() {
-                    final list = controllerCreateInvoice.filteredCurrencies;
-                    final selected = controllerCreateInvoice.selectedCurrency.value;
+                ...CreateInvoiceController.vatTreatmentOptions.map((opt) {
+                  final isSelected = controllerCreateInvoice.selectedVatTreatment.value == opt;
 
-                    return ListView.separated(
-                      padding: EdgeInsets.fromLTRB(16, 8, 16, 16 + bottomInset),
-                      itemCount: list.length,
-                      separatorBuilder: (context, index) => const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                      itemBuilder: (context, index) {
-                        final currency = list[index];
-                        final isSelected = selected == currency;
-
-                        return ListTile(
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                          title: Text(
-                            currency,
-                            style: TextStyle(
-                              fontFamily: 'Roboto',
-                              fontSize: 15,
-                              fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
-                              color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
-                            ),
-                          ),
-                          trailing: isSelected
-                              ? const Icon(Icons.check_rounded, color: Color(0xFF2563EB), size: 20)
-                              : null,
-                          onTap: () {
-                            controllerCreateInvoice.selectCurrency(currency);
-                            Navigator.of(ctx).pop();
-                          },
-                        );
-                      },
-                    );
-                  }),
-                ),
+                  return ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                    title: Text(
+                      opt,
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 14,
+                        fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
+                        color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
+                      ),
+                    ),
+                    trailing: isSelected
+                        ? const Icon(Icons.check_rounded, color: Color(0xFF2563EB), size: 20)
+                        : null,
+                    onTap: () {
+                      controllerCreateInvoice.selectVatTreatment(opt);
+                      Navigator.of(ctx).pop();
+                    },
+                  );
+                }),
+                const SizedBox(height: 16),
               ],
             ),
           ),
         );
-      },
-    );
-  }
 
-  void _showVatTreatmentSheet(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) {
+        if (isTablet) {
+          final double horizontalMargin = rs.isLandscape ? 24.0 : 20.0;
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: horizontalMargin),
+              child: sheetChild,
+            ),
+          );
+        }
+
         return ResponsiveSheetBody(
           padding: EdgeInsets.zero,
-          child: Container(
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-            ),
-            child: SafeArea(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 12, 12, 8),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'VAT Treatment',
-                          style: TextStyle(
-                            fontFamily: 'Roboto',
-                            fontSize: 18,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xFF0A2342),
-                          ),
-                        ),
-                        IconButton(
-                          onPressed: () => Navigator.of(ctx).pop(),
-                          icon: const Icon(Icons.close_rounded, color: Color(0xFF64748B)),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Divider(height: 1, color: Color(0xFFF1F5F9)),
-                  ...CreateInvoiceController.vatTreatmentOptions.map((opt) {
-                    final isSelected = controllerCreateInvoice.selectedVatTreatment.value == opt;
-
-                    return ListTile(
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
-                      title: Text(
-                        opt,
-                        style: TextStyle(
-                          fontFamily: 'Roboto',
-                          fontSize: 14,
-                          fontWeight: isSelected ? FontWeight.w500 : FontWeight.normal,
-                          color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF0A2342),
-                        ),
-                      ),
-                      trailing: isSelected
-                          ? const Icon(Icons.check_rounded, color: Color(0xFF2563EB), size: 20)
-                          : null,
-                      onTap: () {
-                        controllerCreateInvoice.selectVatTreatment(opt);
-                        Navigator.of(ctx).pop();
-                      },
-                    );
-                  }),
-                  const SizedBox(height: 16),
-                ],
-              ),
-            ),
-          ),
+          child: sheetChild,
         );
       },
     );
@@ -2113,13 +2150,17 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
   }
 
   void _showCatalogSearch() {
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (ctx) => ResponsiveSheetBody(
-        padding: EdgeInsets.zero,
-        child: Container(
+      constraints: const BoxConstraints(maxWidth: double.infinity),
+      builder: (ctx) {
+        final sheetChild = Container(
+          width: double.infinity,
           decoration: const BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
@@ -2201,21 +2242,41 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
               }),
             ],
           ),
-        ),
-      ),
+        );
+
+        if (isTablet) {
+          final double horizontalMargin = rs.isLandscape ? 24.0 : 20.0;
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: horizontalMargin),
+              child: sheetChild,
+            ),
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
+        );
+      },
     );
   }
 
   void _showUnitSearch() {
     controllerCreateInvoice.unitSearchQuery.value = '';
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
 
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (ctx) => ResponsiveSheetBody(
-        padding: EdgeInsets.zero,
-        child: Container(
+      constraints: const BoxConstraints(maxWidth: double.infinity),
+      builder: (ctx) {
+        final sheetChild = Container(
+          width: double.infinity,
           decoration: const BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
@@ -2306,8 +2367,25 @@ class _CreateInvoiceScreenState extends State<CreateInvoiceScreen> {
               }),
             ],
           ),
-        ),
-      ),
+        );
+
+        if (isTablet) {
+          final double horizontalMargin = rs.isLandscape ? 24.0 : 20.0;
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: horizontalMargin),
+              child: sheetChild,
+            ),
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: sheetChild,
+        );
+      },
     );
   }
 
