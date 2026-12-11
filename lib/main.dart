@@ -41,6 +41,8 @@ import 'package:docelix_mobileapp/ui/purchase_invoices_screen.dart';
 import 'package:docelix_mobileapp/ui/accounting/invoices_and_quotations_ui/invoices_details_screen.dart';
 import 'package:docelix_mobileapp/ui/accounting/invoices_and_quotations_ui/invoices_screen.dart';
 import 'package:docelix_mobileapp/ui/land_screen.dart';
+import 'package:docelix_mobileapp/ui/companies_screen.dart';
+import 'package:docelix_mobileapp/ui/company_profile_screen.dart';
 import 'package:docelix_mobileapp/ui/notification_screen.dart';
 import 'package:docelix_mobileapp/ui/profile_screen.dart';
 import 'package:docelix_mobileapp/ui/accounting/invoices_and_quotations_ui/quotation_details_screen.dart';
@@ -120,6 +122,8 @@ class MyApp extends StatelessWidget {
         GetPage(name: '/CatalogsScreen', page: () => CatalogsScreen()),
         GetPage(name: '/scanQrScreen', page: () => ScanQrScreen()),
         GetPage(name: '/ProfileScreen', page: () => ProfileScreen()),
+        GetPage(name: '/CompanyProfileScreen', page: () => const CompanyProfileScreen()),
+        GetPage(name: '/CompaniesScreen', page: () => const CompaniesScreen()),
         GetPage(name: '/NotificationScreen', page: () => NotificationScreen()),
         GetPage(name: '/AddItemScreen', page: () => AddItemScreen()),
         GetPage(name: '/TransactionScreen', page: () => TransationScreen()),
@@ -157,6 +161,7 @@ class MyApp extends StatelessWidget {
         GetPage(name: '/AddLedgerAccountScreen', page: () => const AddLedgerAccountScreen(),),
         GetPage(name: '/CreatePurchaseInvoiceManualScreen', page: () => const CreatePurchaseInvoiceManualScreen(),),
         GetPage(name: '/ReviewPurchaseInvoiceScreen', page: () => const ReviewPurchaseInvoiceScreen(),),
+
       ],
     );
   }

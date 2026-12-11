@@ -762,182 +762,268 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
   // ================================================================
 
   void _showCategorizeBottomSheet(BuildContext context, BankTransactionItem transaction) {
+    controller.memoController.clear();
     if (controller.ledgerAccounts.isEmpty) {
       controller.fetchLedgerAccounts();
+    } else if (controller.selectedCounterAccount.value == null) {
+      controller.selectedCounterAccount.value = controller.ledgerAccounts.first;
     }
+
+    final rs = context.rs;
+    final isTablet = rs.isTablet;
 
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
+      constraints: const BoxConstraints(maxWidth: double.infinity),
       builder: (ctx) {
         final bottomInset = MediaQuery.of(ctx).viewInsets.bottom;
+        final maxHeight = MediaQuery.of(ctx).size.height * 0.85;
 
-        return ResponsiveSheetBody(
-          padding: EdgeInsets.zero,
-          child: Container(
-            padding: EdgeInsets.fromLTRB(20.0, 16.0, 20.0, 24.0 + bottomInset),
-            decoration: const BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(20.0)),
-            ),
-            child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // DRAG HANDLE
-                  Center(
-                    child: Container(
-                      width: 38.0,
-                      height: 4.0,
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFE2E8F0),
-                        borderRadius: BorderRadius.circular(10.0),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16.0),
-
-                  // TITLE ROW
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text(
-                        'Reconcile Transaction',
-                        style: TextStyle(
-                          fontFamily: 'Roboto',
-                          fontSize: 17.0,
-                          fontWeight: FontWeight.w500,
-                          color: Color(0xFF0A2342),
+        final sheetChild = Container(
+          width: double.infinity,
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(20.0)),
+          ),
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(20.0, 16.0, 20.0, 16.0 + bottomInset),
+              child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // DRAG HANDLE
+                    Center(
+                      child: Container(
+                        width: 38.0,
+                        height: 4.0,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFE2E8F0),
+                          borderRadius: BorderRadius.circular(10.0),
                         ),
                       ),
-                      Text(
-                        'Transaction #${transaction.id}',
-                        style: const TextStyle(
-                          fontFamily: 'Roboto',
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.normal,
-                          color: Color(0xFF64748B),
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 14.0),
-
-                  // TRANSACTION DETAILS CARD
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.all(12.0),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF8FAFC),
-                      borderRadius: BorderRadius.circular(12.0),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    const SizedBox(height: 16.0),
+
+                    // TITLE ROW
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          children: [
-                            const Text(
-                              'Date: ',
-                              style: TextStyle(
-                                  fontFamily: 'Roboto',
-                                  fontSize: 12.5,
-                                  color: Color(0xFF64748B),
-                                  fontWeight: FontWeight.w500),
-                            ),
-                            Text(
-                              transaction.bookingDate,
-                              style: const TextStyle(
-                                  fontFamily: 'Roboto',
-                                  fontSize: 12.5,
-                                  color: Color(0xFF0A2342),
-                                  fontWeight: FontWeight.w500),
-                            ),
-                          ],
+                        const Text(
+                          'Reconcile Transaction',
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 17.0,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF0A2342),
+                          ),
                         ),
-                        const SizedBox(height: 4.0),
-                        Row(
-                          children: [
-                            const Text(
-                              'Amount: ',
-                              style: TextStyle(
-                                  fontFamily: 'Roboto',
-                                  fontSize: 12.5,
-                                  color: Color(0xFF64748B),
-                                  fontWeight: FontWeight.w500),
-                            ),
-                            Text(
-                              controller.formatCurrency(transaction.amount, transaction.currency),
-                              style: TextStyle(
-                                fontFamily: 'Roboto',
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
-                                color: transaction.isPositive ? const Color(0xFF059669) : const Color(0xFFDC2626),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 4.0),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text(
-                              'Text: ',
-                              style: TextStyle(
-                                  fontFamily: 'Roboto',
-                                  fontSize: 12,
-                                  color: Color(0xFF64748B),
-                                  fontWeight: FontWeight.w500),
-                            ),
-                            Expanded(
-                              child: Text(
-                                transaction.bookingText,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                    fontFamily: 'Roboto',
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.normal,
-                                    color: Color(0xFF0A2342)),
-                              ),
-                            ),
-                          ],
+                        Text(
+                          'Transaction #${transaction.id}',
+                          style: const TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.normal,
+                            color: Color(0xFF64748B),
+                          ),
                         ),
                       ],
                     ),
-                  ),
 
-                  const SizedBox(height: 16.0),
+                    const SizedBox(height: 14.0),
 
-                  const Text(
-                    'Counter account',
-                    style: TextStyle(
-                      fontFamily: 'Roboto',
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF334155),
+                    // TRANSACTION DETAILS CARD
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(12.0),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF8FAFC),
+                        borderRadius: BorderRadius.circular(12.0),
+                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              const Text(
+                                'Date: ',
+                                style: TextStyle(
+                                    fontFamily: 'Roboto',
+                                    fontSize: 12.5,
+                                    color: Color(0xFF64748B),
+                                    fontWeight: FontWeight.w500),
+                              ),
+                              Text(
+                                transaction.bookingDate,
+                                style: const TextStyle(
+                                    fontFamily: 'Roboto',
+                                    fontSize: 12.5,
+                                    color: Color(0xFF0A2342),
+                                    fontWeight: FontWeight.w500),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 4.0),
+                          Row(
+                            children: [
+                              const Text(
+                                'Amount: ',
+                                style: TextStyle(
+                                    fontFamily: 'Roboto',
+                                    fontSize: 12.5,
+                                    color: Color(0xFF64748B),
+                                    fontWeight: FontWeight.w500),
+                              ),
+                              Text(
+                                controller.formatCurrency(transaction.amount, transaction.currency),
+                                style: TextStyle(
+                                  fontFamily: 'Roboto',
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                  color: transaction.isPositive ? const Color(0xFF059669) : const Color(0xFFDC2626),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 4.0),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Text(
+                                'Text: ',
+                                style: TextStyle(
+                                    fontFamily: 'Roboto',
+                                    fontSize: 12,
+                                    color: Color(0xFF64748B),
+                                    fontWeight: FontWeight.w500),
+                              ),
+                              Expanded(
+                                child: Text(
+                                  transaction.bookingText,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                      fontFamily: 'Roboto',
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.normal,
+                                      color: Color(0xFF0A2342)),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 6.0),
 
-                  Obx(() {
-                    if (controller.isLoadingAccounts.value && controller.ledgerAccounts.isEmpty) {
-                      return const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 12.0),
-                        child: Center(child: CircularProgressIndicator()),
+                    const SizedBox(height: 16.0),
+
+                    const Text(
+                      'Counter account',
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF334155),
+                      ),
+                    ),
+                    const SizedBox(height: 6.0),
+
+                    Obx(() {
+                      if (controller.isLoadingAccounts.value && controller.ledgerAccounts.isEmpty) {
+                        return const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12.0),
+                          child: Center(child: CircularProgressIndicator()),
+                        );
+                      }
+
+                      final accounts = controller.ledgerAccounts;
+
+                      LedgerAccount? selectedAcc;
+                      final currentVal = controller.selectedCounterAccount.value;
+                      if (currentVal != null && accounts.isNotEmpty) {
+                        for (final acc in accounts) {
+                          if (acc.id == currentVal.id) {
+                            selectedAcc = acc;
+                            break;
+                          }
+                        }
+                      }
+                      if (selectedAcc == null && accounts.isNotEmpty) {
+                        selectedAcc = accounts.first;
+                      }
+
+                      return DropdownButtonFormField<LedgerAccount>(
+                        initialValue: selectedAcc,
+                        isExpanded: true,
+                        decoration: InputDecoration(
+                          isDense: true,
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 12.0),
+                          filled: true,
+                          fillColor: Colors.white,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10.0),
+                            borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10.0),
+                            borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10.0),
+                            borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.2),
+                          ),
+                        ),
+                        items: accounts.map((acc) {
+                          return DropdownMenuItem<LedgerAccount>(
+                            value: acc,
+                            child: Text(
+                              acc.displayLabel,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                  fontFamily: 'Roboto',
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.normal,
+                                  color: Color(0xFF0A2342)),
+                            ),
+                          );
+                        }).toList(),
+                        onChanged: (val) {
+                          if (val != null) {
+                            controller.selectedCounterAccount.value = val;
+                          }
+                        },
                       );
-                    }
+                    }),
 
-                    final accounts = controller.ledgerAccounts;
+                    const SizedBox(height: 14.0),
 
-                    return DropdownButtonFormField<LedgerAccount>(
-                      initialValue: controller.selectedCounterAccount.value,
-                      isExpanded: true,
+                    const Text(
+                      'Note (optional)',
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF334155),
+                      ),
+                    ),
+                    const SizedBox(height: 6.0),
+                    TextField(
+                      controller: controller.memoController,
+                      style: const TextStyle(fontFamily: 'Roboto', fontSize: 13.0, fontWeight: FontWeight.normal, color: Color(0xFF0A2342)),
                       decoration: InputDecoration(
+                        hintText: 'Memo for audit trail',
+                        hintStyle: const TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: 12,
+                            fontWeight: FontWeight.normal,
+                            color: Color(0xFF94A3B8)),
                         isDense: true,
                         contentPadding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 12.0),
                         filled: true,
@@ -955,176 +1041,138 @@ class _BankTransactionsScreenState extends State<BankTransactionsScreen> {
                           borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.2),
                         ),
                       ),
-                      items: accounts.map((acc) {
-                        return DropdownMenuItem<LedgerAccount>(
-                          value: acc,
-                          child: Text(
-                            acc.displayLabel,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                    ),
+
+                    const SizedBox(height: 16.0),
+
+                    // POSTING PREVIEW BOX
+                    Obx(() {
+                      final acc = controller.selectedCounterAccount.value;
+                      final accLabel = acc != null ? acc.displayLabel : '0110 · Software and technology licences';
+                      final isPos = transaction.isPositive;
+
+                      final previewText = isPos
+                          ? 'Debit 1000 Cash at bank / Credit $accLabel'
+                          : 'Debit $accLabel / Credit 1000 Cash at bank';
+
+                      return Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(12.0),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEFF6FF),
+                          borderRadius: BorderRadius.circular(10.0),
+                          border: Border.all(color: const Color(0xFFBFDBFE)),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Posting preview:',
+                              style: TextStyle(
                                 fontFamily: 'Roboto',
-                                fontSize: 13,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                                color: Color(0xFF1E40AF),
+                              ),
+                            ),
+                            const SizedBox(height: 4.0),
+                            Text(
+                              previewText,
+                              style: const TextStyle(
+                                fontFamily: 'Roboto',
+                                fontSize: 12,
                                 fontWeight: FontWeight.normal,
-                                color: Color(0xFF0A2342)),
-                          ),
-                        );
-                      }).toList(),
-                      onChanged: (val) {
-                        if (val != null) {
-                          controller.selectedCounterAccount.value = val;
-                        }
-                      },
-                    );
-                  }),
-
-                  const SizedBox(height: 14.0),
-
-                  const Text(
-                    'Note (optional)',
-                    style: TextStyle(
-                      fontFamily: 'Roboto',
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                      color: Color(0xFF334155),
-                    ),
-                  ),
-                  const SizedBox(height: 6.0),
-                  TextField(
-                    controller: controller.memoController,
-                    style: const TextStyle(fontFamily: 'Roboto', fontSize: 13.0, fontWeight: FontWeight.normal, color: Color(0xFF0A2342)),
-                    decoration: InputDecoration(
-                      hintText: 'Memo for audit trail',
-                      hintStyle: const TextStyle(
-                          fontFamily: 'Roboto',
-                          fontSize: 12,
-                          fontWeight: FontWeight.normal,
-                          color: Color(0xFF94A3B8)),
-                      isDense: true,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 12.0),
-                      filled: true,
-                      fillColor: Colors.white,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10.0),
-                        borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10.0),
-                        borderSide: const BorderSide(color: Color(0xFFE2E8F0)),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10.0),
-                        borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.2),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 16.0),
-
-                  // POSTING PREVIEW BOX
-                  Obx(() {
-                    final acc = controller.selectedCounterAccount.value;
-                    final accLabel = acc != null ? acc.displayLabel : '0110 · Software and technology licences';
-                    final isPos = transaction.isPositive;
-
-                    final previewText = isPos
-                        ? 'Debit 1000 Cash at bank / Credit $accLabel'
-                        : 'Debit $accLabel / Credit 1000 Cash at bank';
-
-                    return Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(12.0),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
-                        borderRadius: BorderRadius.circular(10.0),
-                        border: Border.all(color: const Color(0xFFBFDBFE)),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'Posting preview:',
-                            style: TextStyle(
-                              fontFamily: 'Roboto',
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: Color(0xFF1E40AF),
+                                color: Color(0xFF1E3A8A),
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 4.0),
-                          Text(
-                            previewText,
-                            style: const TextStyle(
-                              fontFamily: 'Roboto',
-                              fontSize: 12,
-                              fontWeight: FontWeight.normal,
-                              color: Color(0xFF1E3A8A),
+                          ],
+                        ),
+                      );
+                    }),
+
+                    const SizedBox(height: 20.0),
+
+                    // ACTION BUTTONS
+                    Row(
+                      children: [
+                        Obx(() {
+                          final isSubmitting = controller.isSubmittingReconcile.value;
+
+                          return ElevatedButton.icon(
+                            onPressed: isSubmitting
+                                ? null
+                                : () => controller.postAndMatchTransaction(transaction, context),
+                            icon: isSubmitting
+                                ? const SizedBox(
+                                    width: 16.0,
+                                    height: 16.0,
+                                    child: CircularProgressIndicator(strokeWidth: 2.0, color: Colors.white),
+                                  )
+                                : const Icon(Icons.check_rounded, size: 18.0),
+                            label: Text(
+                              isSubmitting ? 'Posting...' : 'Post and match',
+                              style: const TextStyle(
+                                  fontFamily: 'Roboto',
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500),
                             ),
-                          ),
-                        ],
-                      ),
-                    );
-                  }),
-
-                  const SizedBox(height: 20.0),
-
-                  // ACTION BUTTONS
-                  Row(
-                    children: [
-                      Obx(() {
-                        final isSubmitting = controller.isSubmittingReconcile.value;
-
-                        return ElevatedButton.icon(
-                          onPressed: isSubmitting
-                              ? null
-                              : () => controller.postAndMatchTransaction(transaction, context),
-                          icon: isSubmitting
-                              ? const SizedBox(
-                                  width: 16.0,
-                                  height: 16.0,
-                                  child: CircularProgressIndicator(strokeWidth: 2.0, color: Colors.white),
-                                )
-                              : const Icon(Icons.check_rounded, size: 18.0),
-                          label: Text(
-                            isSubmitting ? 'Posting...' : 'Post and match',
-                            style: const TextStyle(
-                                fontFamily: 'Roboto',
-                                fontSize: 13,
-                                fontWeight: FontWeight.w500),
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF16A34A),
-                            foregroundColor: Colors.white,
-                            elevation: 0,
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFF16A34A),
+                              foregroundColor: Colors.white,
+                              elevation: 0,
+                              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10.0),
+                              ),
+                            ),
+                          );
+                        }),
+                        const SizedBox(width: 12.0),
+                        OutlinedButton(
+                          onPressed: controller.clearReconcileForm,
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: const Color(0xFF64748B),
+                            side: const BorderSide(color: Color(0xFFCBD5E1)),
                             padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10.0),
                             ),
                           ),
-                        );
-                      }),
-                      const SizedBox(width: 12.0),
-                      OutlinedButton(
-                        onPressed: controller.clearReconcileForm,
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: const Color(0xFF64748B),
-                          side: const BorderSide(color: Color(0xFFCBD5E1)),
-                          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10.0),
-                          ),
+                          child: const Text('Clear',
+                              style: TextStyle(
+                              fontFamily: 'Roboto',
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w500)),
                         ),
-                        child: const Text('Clear',
-                            style: TextStyle(
-                            fontFamily: 'Roboto',
-                                fontSize: 13,
-                                fontWeight: FontWeight.w500)),
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
+          ),
+        );
+
+        if (isTablet) {
+          final double horizontalMargin = rs.isLandscape ? 24.0 : 20.0;
+          return Align(
+            alignment: Alignment.bottomCenter,
+            heightFactor: 1.0,
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: horizontalMargin),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: maxHeight),
+                child: sheetChild,
+              ),
+            ),
+          );
+        }
+
+        return ResponsiveSheetBody(
+          padding: EdgeInsets.zero,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: maxHeight),
+            child: sheetChild,
           ),
         );
       },

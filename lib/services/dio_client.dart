@@ -882,6 +882,27 @@ class DioClient {
   }
 
   // ==============================
+  // UPDATE COMPANY
+  // ==============================
+  Future<Response> updateCompany({
+    required String accessToken,
+    required int companyId,
+    required Map<String, dynamic> data,
+  }) async {
+    return await _dio.patch(
+      '${ApiConstants.baseUrl}/companies/$companyId',
+      data: data,
+      options: Options(
+        headers: {
+          'Authorization': 'Bearer $accessToken',
+          'Content-Type': 'application/json',
+          'x-company-id': companyId.toString(),
+        },
+      ),
+    );
+  }
+
+  // ==============================
   // GET UNITS
   // ==============================
   Future<Response> getUnits({

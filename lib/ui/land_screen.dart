@@ -290,7 +290,7 @@ class _LandScreenState extends State<LandScreen> {
                                       isTop: true,
                                       onTap: () {
                                         Navigator.pop(context);
-                                        Get.toNamed('/ProfileScreen');
+                                        Get.toNamed('/CompaniesScreen');
                                       },
                                     ),
                                   ],
@@ -773,7 +773,7 @@ class _LandScreenState extends State<LandScreen> {
           items: [
             _TabletSubItem('Company Profile', Icons.business_outlined, () {
               Navigator.pop(context);
-              Get.toNamed('/ProfileScreen');
+              Get.toNamed('/CompaniesScreen');
             }),
             _TabletSubItem('Notifications', Icons.notifications_none_rounded, () {
               Navigator.pop(context);
@@ -789,7 +789,7 @@ class _LandScreenState extends State<LandScreen> {
           items: [
             _TabletSubItem('Company Profile', Icons.business_outlined, () {
               Navigator.pop(context);
-              Get.toNamed('/ProfileScreen');
+              Get.toNamed('/CompaniesScreen');
             }),
             _TabletSubItem('Notification Settings', Icons.notifications_none_rounded, () {
               Navigator.pop(context);
