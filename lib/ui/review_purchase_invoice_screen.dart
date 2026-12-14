@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'package:docelix_mobileapp/config/api_constants.dart';
+import 'package:docelix_mobileapp/controllers/create_purchase_invoice_controller.dart';
 import 'package:docelix_mobileapp/controllers/review_purchase_invoice_controller.dart';
 import 'package:docelix_mobileapp/core/responsive/responsive.dart';
 import 'package:docelix_mobileapp/utils/colors_list.dart';
@@ -775,65 +778,245 @@ class _ReviewPurchaseInvoiceScreenState
     return missing;
   }
 
+  String get _resolvedAttachmentUrl {
+    final data = controller.scanData;
+
+    // 1. Check if CreatePurchaseInvoiceController is registered and has active local file path
+    if (Get.isRegistered<CreatePurchaseInvoiceController>()) {
+      final createCtrl = Get.find<CreatePurchaseInvoiceController>();
+      final localPath = createCtrl.filePath.value.trim();
+      if (localPath.isNotEmpty && File(localPath).existsSync()) {
+        return localPath;
+      }
+    }
+
+    // 2. Check all possible URL/path keys in scanData dictionary
+    final candidates = [
+      data['attachment_url'],
+      data['preview_url'],
+      data['file_url'],
+      data['public_url'],
+      data['signed_url'],
+      data['image_url'],
+      data['attachment_path'],
+      data['local_file_path'],
+      data['file_path'],
+      data['attachment'],
+      controller.attachmentPath.value,
+      if (data['ai_extraction'] is Map) ...[
+        data['ai_extraction']['attachment_url'],
+        data['ai_extraction']['preview_url'],
+        data['ai_extraction']['file_url'],
+        data['ai_extraction']['attachment_path'],
+      ],
+    ];
+
+    for (final candidate in candidates) {
+      if (candidate != null) {
+        final str = candidate.toString().trim();
+        if (str.isNotEmpty) {
+          if (str.startsWith('http://') || str.startsWith('https://') || File(str).existsSync()) {
+            return str;
+          }
+          if (!str.startsWith('/') && !str.contains(':\\')) {
+            if (str.contains('.jpg') || str.contains('.png') || str.contains('.jpeg') || str.contains('.webp') || str.contains('.pdf') || str.contains('-')) {
+              return '${ApiConstants.supabaseUrl}/storage/v1/object/public/company-purchases/$str';
+            }
+          }
+          return str;
+        }
+      }
+    }
+
+    return '';
+  }
+
   void _showAttachmentPreview(BuildContext context) {
+    final rawUrl = _resolvedAttachmentUrl;
     final name = controller.attachmentName.value.isNotEmpty
         ? controller.attachmentName.value
-        : 'Uploaded Document';
-    final path = controller.attachmentPath.value;
+        : (rawUrl.isNotEmpty
+            ? rawUrl.split('/').last.split('?').first
+            : 'Invoice Document');
 
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0A2342))),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (path.isNotEmpty && (path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png')))
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.network(
-                    path,
-                    errorBuilder: (context, error, stackTrace) => const Padding(
-                      padding: EdgeInsets.all(20),
-                      child: Icon(Icons.description_outlined, size: 48, color: Color(0xFF64748B)),
-                    ),
-                  ),
-                )
-              else
-                Container(
-                  padding: const EdgeInsets.all(24),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF8FAFC),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFE2E8F0)),
-                  ),
-                  child: Column(
-                    children: [
-                      const Icon(Icons.insert_drive_file_outlined, size: 48, color: Color(0xFF0284C7)),
-                      const SizedBox(height: 10),
-                      Text(
-                        name,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
-                      ),
-                      const SizedBox(height: 4),
-                      const Text(
-                        'Uploaded invoice document attachment.',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 11.5, color: Color(0xFF64748B)),
-                      ),
-                    ],
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        contentPadding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            // FILENAME HEADER
+            Text(
+              name,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontFamily: 'Roboto',
+                fontSize: 14.5,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF0A2342),
+              ),
+            ),
+            const SizedBox(height: 16),
+
+            // IMAGE / DOCUMENT PREVIEW CONTAINER
+            Container(
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.of(context).size.height * 0.45,
+                maxWidth: double.infinity,
+              ),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF8FAFC),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: const Color(0xFFE2E8F0)),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: _buildAttachmentContent(rawUrl),
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // CLOSE BUTTON
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text(
+                  'Close',
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    color: Color(0xFF2563EB),
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
-            ],
-          ),
+              ),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Close', style: TextStyle(color: Color(0xFF063C70), fontWeight: FontWeight.bold)),
+      ),
+    );
+  }
+
+  Widget _buildAttachmentContent(String url) {
+    final rawUrl = url.trim();
+
+    if (rawUrl.isEmpty) {
+      if (Get.isRegistered<CreatePurchaseInvoiceController>()) {
+        final createCtrl = Get.find<CreatePurchaseInvoiceController>();
+        final localPath = createCtrl.filePath.value.trim();
+        if (localPath.isNotEmpty && File(localPath).existsSync()) {
+          return InteractiveViewer(
+            maxScale: 4.0,
+            minScale: 1.0,
+            child: Center(
+              child: Image.file(
+                File(localPath),
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) => _fallbackFileIcon(''),
+              ),
+            ),
+          );
+        }
+      }
+      return _fallbackFileIcon('');
+    }
+
+    final isLocal = !rawUrl.startsWith('http://') && !rawUrl.startsWith('https://');
+
+    if (isLocal) {
+      final file = File(rawUrl);
+      if (file.existsSync()) {
+        return InteractiveViewer(
+          maxScale: 4.0,
+          minScale: 1.0,
+          child: Center(
+            child: Image.file(
+              file,
+              fit: BoxFit.contain,
+              errorBuilder: (context, error, stackTrace) {
+                debugPrint('Image.file Error: $error');
+                return _fallbackFileIcon(rawUrl);
+              },
+            ),
+          ),
+        );
+      }
+    }
+
+    return InteractiveViewer(
+      maxScale: 4.0,
+      minScale: 1.0,
+      child: Center(
+        child: Image.network(
+          rawUrl,
+          fit: BoxFit.contain,
+          loadingBuilder: (context, child, loadingProgress) {
+            if (loadingProgress == null) return child;
+            final total = loadingProgress.expectedTotalBytes;
+            final loaded = loadingProgress.cumulativeBytesLoaded;
+            final double? progress = (total != null && total > 0) ? loaded / total : null;
+
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(40),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    CircularProgressIndicator(
+                      value: progress,
+                      color: const Color(0xFF2563EB),
+                    ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Loading invoice image...',
+                      style: TextStyle(
+                        fontFamily: 'Roboto',
+                        fontSize: 12,
+                        color: Color(0xFF64748B),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+          errorBuilder: (context, error, stackTrace) {
+            debugPrint('Image.network Error: $error');
+            return _fallbackFileIcon(rawUrl);
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _fallbackFileIcon(String url) {
+    final isPdf = url.toLowerCase().contains('.pdf');
+
+    return Padding(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            isPdf ? Icons.picture_as_pdf_rounded : Icons.insert_drive_file_outlined,
+            size: 54,
+            color: isPdf ? const Color(0xFFDC2626) : const Color(0xFF64748B),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            isPdf ? 'PDF Invoice Document' : 'Invoice Attachment',
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF0A2342),
+            ),
           ),
         ],
       ),
