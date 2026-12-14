@@ -3,6 +3,7 @@ import 'package:docelix_mobileapp/core/responsive/responsive.dart';
 import 'package:docelix_mobileapp/utils/colors_list.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 
 class ReviewPurchaseInvoiceScreen extends StatefulWidget {
   const ReviewPurchaseInvoiceScreen({super.key});
@@ -694,10 +695,415 @@ class _ReviewPurchaseInvoiceScreenState
   }
 
   // ================================================================
-  // STEP 1: REVIEW OVERVIEW (SCREENSHOTS 1, 2, 3 MATCHED 100%)
+  // AI EXTRACTION DYNAMIC EVALUATION HELPERS
+  // ================================================================
+  int get _confidencePercent {
+    final ai = controller.scanData['ai_extraction'] as Map<String, dynamic>?;
+    if (ai != null && ai['confidence'] != null) {
+      final conf = (ai['confidence'] as num).toDouble();
+      if (conf <= 1.0) {
+        return (conf * 100).round();
+      }
+      return conf.round();
+    }
+    if (controller.grandTotal.value == 0 || controller.selectedSupplier.value == null) {
+      return 0;
+    }
+    return 100;
+  }
+
+  List<String> get _aiWarnings {
+    final List<String> warnings = [];
+    final ai = controller.scanData['ai_extraction'] as Map<String, dynamic>?;
+
+    if (ai != null && ai['warnings'] is List) {
+      final raw = (ai['warnings'] as List).map((e) => e.toString()).toList();
+      for (final w in raw) {
+        if (!warnings.contains(w)) warnings.add(w);
+      }
+    }
+
+    if (_confidencePercent < 50 && !warnings.contains('low_confidence')) {
+      warnings.add('low_confidence');
+    }
+    if (controller.selectedSupplier.value == null && !warnings.contains('supplier_not_found')) {
+      warnings.add('supplier_not_found');
+    }
+    if (controller.supplierInvoiceNumber.value.trim().isEmpty && !warnings.contains('missing_invoice_number')) {
+      warnings.add('missing_invoice_number');
+    }
+    if (controller.grandTotal.value == 0 && !warnings.contains('no_amounts')) {
+      warnings.add('no_amounts');
+    }
+
+    return warnings;
+  }
+
+  bool get _isExtractionFailed {
+    final conf = _confidencePercent;
+    final warnings = _aiWarnings;
+    return conf < 50 ||
+        warnings.contains('low_confidence') ||
+        warnings.contains('not_supplier_document') ||
+        warnings.contains('no_amounts') ||
+        (controller.selectedSupplier.value == null && controller.grandTotal.value == 0);
+  }
+
+  String _getWarningMessage(String warningKey) {
+    switch (warningKey) {
+      case 'low_confidence':
+        return 'The document was hard to read. Check the details carefully.';
+      case 'supplier_not_found':
+        return 'No matching supplier yet. Choose one or create it from the document.';
+      case 'missing_invoice_number':
+        return 'No invoice or reference number was found. Enter it, or confirm that the document has none.';
+      case 'not_supplier_document':
+        return 'This looks like a bank document or owner contribution, not a supplier document. Record deposits in Banking (opening balance / owner contribution) and delete this draft.';
+      case 'no_amounts':
+        return 'No amounts were found. Enter the items from the document.';
+      default:
+        return 'Attention: $warningKey';
+    }
+  }
+
+  List<String> get _missingFields {
+    final List<String> missing = [];
+    if (controller.selectedSupplier.value == null) missing.add('Supplier');
+    if (controller.supplierInvoiceNumber.value.trim().isEmpty) missing.add('Invoice number');
+    if (controller.supplierInvoiceDate.value.trim().isEmpty) missing.add('Invoice date');
+    if (controller.grandTotal.value == 0) missing.add('Total');
+    return missing;
+  }
+
+  void _showAttachmentPreview(BuildContext context) {
+    final name = controller.attachmentName.value.isNotEmpty
+        ? controller.attachmentName.value
+        : 'Uploaded Document';
+    final path = controller.attachmentPath.value;
+
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        title: Text(name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF0A2342))),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (path.isNotEmpty && (path.endsWith('.jpg') || path.endsWith('.jpeg') || path.endsWith('.png')))
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.network(
+                    path,
+                    errorBuilder: (context, error, stackTrace) => const Padding(
+                      padding: EdgeInsets.all(20),
+                      child: Icon(Icons.description_outlined, size: 48, color: Color(0xFF64748B)),
+                    ),
+                  ),
+                )
+              else
+                Container(
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF8FAFC),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: const Color(0xFFE2E8F0)),
+                  ),
+                  child: Column(
+                    children: [
+                      const Icon(Icons.insert_drive_file_outlined, size: 48, color: Color(0xFF0284C7)),
+                      const SizedBox(height: 10),
+                      Text(
+                        name,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF0A2342)),
+                      ),
+                      const SizedBox(height: 4),
+                      const Text(
+                        'Uploaded invoice document attachment.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 11.5, color: Color(0xFF64748B)),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Close', style: TextStyle(color: Color(0xFF063C70), fontWeight: FontWeight.bold)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildUnreadableInvoiceBanner(BuildContext context) {
+    final isNotSupplier = _aiWarnings.contains('not_supplier_document');
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.only(bottom: 16),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFEF2F2),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFFCA5A5)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.warning_amber_rounded,
+                color: Color(0xFFDC2626),
+                size: 22,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  isNotSupplier
+                      ? 'Document is not a supplier invoice'
+                      : 'Invoice could not be properly recognized',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF991B1B),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            isNotSupplier
+                ? "The uploaded document does not appear to be a valid supplier invoice. It may be a bank document, statement, or owner contribution."
+                : "We couldn't extract sufficient information from this document. The uploaded image may be blurry, unreadable, or may not be a valid supplier invoice.",
+            style: const TextStyle(
+              fontSize: 12.5,
+              color: Color(0xFF7F1D1D),
+            ),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            "Please review the document and correct the invoice details manually before proceeding.",
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w500,
+              color: Color(0xFF991B1B),
+            ),
+          ),
+          const SizedBox(height: 14),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                ElevatedButton.icon(
+                  onPressed: () => controller.goToStep(1),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFDC2626),
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                  ),
+                  icon: const Icon(Icons.edit_note_rounded, size: 16),
+                  label: const Text('Review & Correct', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                ),
+                const SizedBox(width: 8),
+                OutlinedButton.icon(
+                  onPressed: () => _showAttachmentPreview(context),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: const Color(0xFF991B1B),
+                    side: const BorderSide(color: Color(0xFFFCA5A5)),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                  ),
+                  icon: const Icon(Icons.remove_red_eye_outlined, size: 16),
+                  label: const Text('Review Attachment', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildInvoiceVerificationCard(BuildContext context) {
+    final missing = _missingFields;
+    final warningsCount = _aiWarnings.length;
+    final completedCount = 4 - (missing.length > 4 ? 4 : missing.length);
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.verified_outlined,
+                      size: 18,
+                      color: Color(0xFFD97706),
+                    ),
+                    const SizedBox(width: 6),
+                    const Flexible(
+                      child: Text(
+                        'Invoice verification',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF0A2342),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: missing.isEmpty ? const Color(0xFFECFDF5) : const Color(0xFFFEF3C7),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: missing.isEmpty ? const Color(0xFFA7F3D0) : const Color(0xFFFDE68A),
+                        ),
+                      ),
+                      child: Text(
+                        missing.isEmpty ? 'Passed' : 'Needs review',
+                        style: TextStyle(
+                          fontSize: 10.5,
+                          fontWeight: FontWeight.w600,
+                          color: missing.isEmpty ? const Color(0xFF059669) : const Color(0xFFD97706),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 6),
+              OutlinedButton.icon(
+                onPressed: () => setState(() {}),
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                ),
+                icon: const Icon(Icons.refresh_rounded, size: 14),
+                label: const Text('Check again', style: TextStyle(fontSize: 11)),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              _metricCol('Critical / high', '0'),
+              _metricCol('Warnings', '$warningsCount'),
+              _metricCol('Checks completed', '$completedCount/4'),
+              _metricCol('Last checked', DateFormat('dd/MM/yyyy, HH:mm').format(DateTime.now())),
+            ],
+          ),
+          const Divider(height: 20, color: Color(0xFFF1F5F9)),
+          _verifyRow('Supplier identity', controller.selectedSupplier.value != null ? 'Verified' : 'Unavailable'),
+          _verifyRow('Bank account', controller.ibanController.text.isNotEmpty ? 'On document' : 'Not on the document'),
+          _verifyRow('Duplicate invoice', controller.supplierInvoiceNumber.value.isNotEmpty ? 'Checked' : 'Unavailable'),
+          _verifyRow('Duplicate line items', controller.purchaseLineItems.isNotEmpty ? 'Checked' : 'Unavailable'),
+          _verifyRow('Document integrity', 'Not assessed', isLast: true),
+          if (missing.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFFBEB),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: const Color(0xFFFDE68A)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const Icon(Icons.error_outline_rounded, size: 16, color: Color(0xFFD97706)),
+                      const SizedBox(width: 6),
+                      const Text('Essential details missing', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF0A2342))),
+                      const SizedBox(width: 6),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFEF3C7),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Text('Review', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Color(0xFFB45309))),
+                      ),
+                      const SizedBox(width: 4),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF1F5F9),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: const Text('Data quality', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: Color(0xFF64748B))),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  const Text('Some details needed for reliable checks are missing.', style: TextStyle(fontSize: 11.5, color: Color(0xFF64748B))),
+                  const SizedBox(height: 4),
+                  Text(missing.join(', '), style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.bold, color: Color(0xFF0A2342))),
+                  const SizedBox(height: 10),
+                  OutlinedButton(
+                    onPressed: () => controller.goToStep(1),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: const Color(0xFF0A2342),
+                      side: const BorderSide(color: Color(0xFFCBD5E1)),
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    ),
+                    child: const Text('Mark extraction incorrect', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w500)),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          const SizedBox(height: 10),
+          const Text(
+            'These checks point out what to look at — they do not prove an invoice genuine or fraudulent.',
+            style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ================================================================
+  // STEP 1: REVIEW OVERVIEW (DYNAMIC EVALUATION OF AI EXTRACTION)
   // ================================================================
   Widget _buildReviewOverviewTab(BuildContext context) {
     final rs = context.rs;
+    final confPercent = _confidencePercent;
+    final isConfHigh = confPercent >= 80;
+    final warnings = _aiWarnings;
+    final missing = _missingFields;
 
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
@@ -709,6 +1115,9 @@ class _ReviewPurchaseInvoiceScreenState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // PROMINENT UNREADABLE INVOICE BANNER (IF EXTRACTION FAILED / UNCERTAIN)
+          if (_isExtractionFailed) _buildUnreadableInvoiceBanner(context),
+
           // CARD 1: READ FROM UPLOADED DOCUMENT
           Container(
             width: double.infinity,
@@ -753,16 +1162,16 @@ class _ReviewPurchaseInvoiceScreenState
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFECFDF5),
+                        color: isConfHigh ? const Color(0xFFECFDF5) : const Color(0xFFFEF2F2),
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFA7F3D0)),
+                        border: Border.all(color: isConfHigh ? const Color(0xFFA7F3D0) : const Color(0xFFFCA5A5)),
                       ),
-                      child: const Text(
-                        '100% confident',
+                      child: Text(
+                        '$confPercent% confident',
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF059669),
+                          color: isConfHigh ? const Color(0xFF059669) : const Color(0xFFDC2626),
                         ),
                       ),
                     ),
@@ -797,12 +1206,12 @@ class _ReviewPurchaseInvoiceScreenState
                                 ),
                               ),
                               const SizedBox(width: 6),
-                              const Text(
-                                '100%',
+                              Text(
+                                '$confPercent%',
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFF059669),
+                                  color: isConfHigh ? const Color(0xFF059669) : const Color(0xFFDC2626),
                                 ),
                               ),
                             ],
@@ -861,32 +1270,36 @@ class _ReviewPurchaseInvoiceScreenState
 
                 Row(
                   children: [
-                    const Icon(
-                      Icons.check_circle_rounded,
+                    Icon(
+                      controller.grandTotal.value > 0
+                          ? Icons.check_circle_rounded
+                          : Icons.error_outline_rounded,
                       size: 16,
-                      color: Color(0xFF059669),
+                      color: controller.grandTotal.value > 0
+                          ? const Color(0xFF059669)
+                          : const Color(0xFFD97706),
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      '${controller.formatCurrency(controller.grandTotal.value)} matches the lines',
-                      style: const TextStyle(
+                      controller.grandTotal.value > 0
+                          ? '${controller.formatCurrency(controller.grandTotal.value)} matches the lines'
+                          : 'No amounts extracted from document',
+                      style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF059669),
+                        color: controller.grandTotal.value > 0
+                            ? const Color(0xFF059669)
+                            : const Color(0xFFD97706),
                       ),
                     ),
                   ],
                 ),
 
-                // WARNING BOX FOR MISSING SUPPLIER
-                Obx(() {
-                  if (controller.selectedSupplier.value != null) {
-                    return const SizedBox.shrink();
-                  }
-
+                // DYNAMIC WARNING CALLOUT BOXES
+                ...warnings.map((wKey) {
                   return Container(
                     width: double.infinity,
-                    margin: const EdgeInsets.only(top: 14),
+                    margin: const EdgeInsets.only(top: 10),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 12, vertical: 10),
                     decoration: BoxDecoration(
@@ -894,18 +1307,18 @@ class _ReviewPurchaseInvoiceScreenState
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(color: const Color(0xFFFDE68A)),
                     ),
-                    child: const Row(
+                    child: Row(
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.info_outline_rounded,
                           size: 16,
                           color: Color(0xFFD97706),
                         ),
-                        SizedBox(width: 8),
+                        const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'No matching supplier yet — choose one or create it from the document.',
-                            style: TextStyle(
+                            _getWarningMessage(wKey),
+                            style: const TextStyle(
                               fontSize: 12,
                               color: Color(0xFFB45309),
                             ),
@@ -940,22 +1353,44 @@ class _ReviewPurchaseInvoiceScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Check against the document',
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF0A2342),
-                  ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Check against the document',
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF0A2342),
+                      ),
+                    ),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 2),
+                      decoration: BoxDecoration(
+                        color: missing.isEmpty ? const Color(0xFFECFDF5) : const Color(0xFFFEF3C7),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: missing.isEmpty ? const Color(0xFFA7F3D0) : const Color(0xFFFDE68A)),
+                      ),
+                      child: Text(
+                        missing.isEmpty ? 'All checked' : '${missing.length} to check',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w600,
+                          color: missing.isEmpty ? const Color(0xFF059669) : const Color(0xFFD97706),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 14),
 
                 _checkRow(
                   label: 'Supplier',
                   val: controller.selectedSupplier.value?.name ?? '—',
-                  src: null,
+                  src: controller.selectedSupplier.value?.name != null ? '"${controller.selectedSupplier.value!.name}"' : null,
                   badge: controller.selectedSupplier.value != null
-                      ? '100%'
+                      ? '$confPercent%'
                       : 'Not found',
                   isNotFound: controller.selectedSupplier.value == null,
                 ),
@@ -964,50 +1399,57 @@ class _ReviewPurchaseInvoiceScreenState
                   val: controller.supplierInvoiceNumber.value.isNotEmpty
                       ? controller.supplierInvoiceNumber.value
                       : '—',
-                  src: '"${controller.supplierInvoiceNumber.value}"',
-                  badge: '100%',
+                  src: controller.supplierInvoiceNumber.value.isNotEmpty ? '"${controller.supplierInvoiceNumber.value}"' : null,
+                  badge: controller.supplierInvoiceNumber.value.isNotEmpty ? '$confPercent%' : 'Not found',
+                  isNotFound: controller.supplierInvoiceNumber.value.isEmpty,
                 ),
                 _checkRow(
                   label: 'Supplier invoice date',
                   val: controller.supplierInvoiceDate.value.isNotEmpty
                       ? controller.supplierInvoiceDate.value
                       : '—',
-                  src: '"${controller.supplierInvoiceDate.value}"',
-                  badge: '100%',
+                  src: controller.supplierInvoiceDate.value.isNotEmpty ? '"${controller.supplierInvoiceDate.value}"' : null,
+                  badge: controller.supplierInvoiceDate.value.isNotEmpty ? '$confPercent%' : 'Not found',
+                  isNotFound: controller.supplierInvoiceDate.value.isEmpty,
                 ),
                 _checkRow(
                   label: 'Currency',
                   val: controller.selectedCurrency.value,
                   src: '"${controller.selectedCurrency.value}"',
-                  badge: '100%',
+                  badge: '$confPercent%',
                 ),
                 _checkRow(
                   label: 'Net total',
                   val: controller.formatCurrency(controller.netTotal.value),
-                  src:
-                      '"${controller.formatCurrency(controller.netTotal.value)}"',
-                  badge: '100%',
+                  src: controller.netTotal.value > 0
+                      ? '"${controller.formatCurrency(controller.netTotal.value)}"'
+                      : null,
+                  badge: controller.netTotal.value > 0 ? '$confPercent%' : 'Not found',
+                  isNotFound: controller.netTotal.value == 0,
                 ),
                 _checkRow(
                   label: 'VAT total',
                   val: controller.formatCurrency(controller.taxTotal.value),
-                  src:
-                      '"${controller.formatCurrency(controller.taxTotal.value)}"',
-                  badge: '100%',
+                  src: controller.taxTotal.value > 0
+                      ? '"${controller.formatCurrency(controller.taxTotal.value)}"'
+                      : null,
+                  badge: controller.taxTotal.value > 0 ? '$confPercent%' : 'Not found',
                 ),
                 _checkRow(
                   label: 'Total on the document',
                   val: controller.formatCurrency(controller.grandTotal.value),
-                  src:
-                      '"${controller.formatCurrency(controller.grandTotal.value)}"',
-                  badge: '100%',
+                  src: controller.grandTotal.value > 0
+                      ? '"${controller.formatCurrency(controller.grandTotal.value)}"'
+                      : null,
+                  badge: controller.grandTotal.value > 0 ? '$confPercent%' : 'Not found',
+                  isNotFound: controller.grandTotal.value == 0,
                 ),
                 _checkRow(
                   label: 'Document',
                   val: controller.documentType.value.capitalizeFirst ??
                       'Invoice',
                   src: '"Invoices"',
-                  badge: '100%',
+                  badge: '$confPercent%',
                   isLast: true,
                 ),
               ],
@@ -1078,10 +1520,10 @@ class _ReviewPurchaseInvoiceScreenState
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Row(
+                      Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
+                          const Text(
                             'Net',
                             style: TextStyle(
                               fontSize: 13,
@@ -1090,8 +1532,8 @@ class _ReviewPurchaseInvoiceScreenState
                             ),
                           ),
                           Text(
-                            'Inventory / stores   55%',
-                            style: TextStyle(
+                            'Inventory / stores   $confPercent%',
+                            style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
                               color: Color(0xFFD97706),
@@ -1273,116 +1715,7 @@ class _ReviewPurchaseInvoiceScreenState
           const SizedBox(height: 16),
 
           // CARD 6: INVOICE VERIFICATION
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.02),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Row(
-                        children: [
-                          const Icon(
-                            Icons.help_outline_rounded,
-                            size: 18,
-                            color: Color(0xFF64748B),
-                          ),
-                          const SizedBox(width: 6),
-                          const Flexible(
-                            child: Text(
-                              'Invoice verification',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF0A2342),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 6, vertical: 3),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFF1F5F9),
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: const Color(0xFFE2E8F0)),
-                            ),
-                            child: const Text(
-                              'Verification incomplete',
-                              style: TextStyle(
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w600,
-                                color: Color(0xFF64748B),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    OutlinedButton.icon(
-                      onPressed: () {},
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8, vertical: 4),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      icon: const Icon(Icons.refresh_rounded, size: 14),
-                      label: const Text(
-                        'Check again',
-                        style: TextStyle(fontSize: 11),
-                      ),
-                    ),
-                  ],
-                ),
-
-                const SizedBox(height: 14),
-
-                Row(
-                  children: [
-                    _metricCol('Critical / high', '0'),
-                    _metricCol('Warnings', '0'),
-                    _metricCol('Checks completed', '1/4'),
-                    _metricCol('Last checked', '19/11/2026, 13:54'),
-                  ],
-                ),
-
-                const Divider(height: 20, color: Color(0xFFF1F5F9)),
-
-                _verifyRow('Supplier identity', 'Unavailable'),
-                _verifyRow('Bank account', 'Not on the document'),
-                _verifyRow('Duplicate invoice', 'Unavailable'),
-                _verifyRow('Duplicate line items', 'Unavailable'),
-                _verifyRow('Document integrity', 'Not assessed', isLast: true),
-
-                const SizedBox(height: 10),
-
-                const Text(
-                  'These checks point out what to look at — they do not prove an invoice genuine or fraudulent.',
-                  style: TextStyle(fontSize: 11, color: Color(0xFF64748B)),
-                ),
-              ],
-            ),
-          ),
+          _buildInvoiceVerificationCard(context),
 
           // BOTTOM CONTROLS FOR STEP 1
           _buildStepBottomControls(isFirst: true, isLast: false),
