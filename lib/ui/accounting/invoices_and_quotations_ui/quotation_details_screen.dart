@@ -1,4 +1,3 @@
-import 'package:docelix_mobileapp/components/app_snackbar.dart';
 import 'package:docelix_mobileapp/controllers/quotation_details_controller.dart';
 import 'package:docelix_mobileapp/core/responsive/responsive.dart';
 import 'package:docelix_mobileapp/models/quotation_model.dart';
@@ -186,6 +185,59 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                             fontFamily: 'Roboto',
                             fontSize: 12,
                             fontWeight: FontWeight.normal,
+                            color: _secondaryText,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+
+            // DOWNLOADING OVERLAY
+            if (controller.isDownloading.value)
+              Container(
+                color: Colors.black.withValues(alpha: 0.45),
+                child: Center(
+                  child: Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: rs.s(28.0),
+                      vertical: rs.s(24.0),
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16.0),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.15),
+                          blurRadius: 16.0,
+                          offset: const Offset(0.0, 4.0),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const CircularProgressIndicator(
+                          color: Color(0xFF063C70),
+                          strokeWidth: 3.0,
+                        ),
+                        SizedBox(height: rs.s(16.0)),
+                        Text(
+                          'Downloading quotation PDF...',
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: rs.isTablet ? 16.0 : rs.sp(15.0),
+                            fontWeight: FontWeight.bold,
+                            color: _navyText,
+                          ),
+                        ),
+                        SizedBox(height: rs.s(4.0)),
+                        Text(
+                          'Please wait a moment',
+                          style: TextStyle(
+                            fontFamily: 'Roboto',
+                            fontSize: rs.isTablet ? 13.0 : rs.sp(12.0),
                             color: _secondaryText,
                           ),
                         ),
@@ -984,10 +1036,7 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
               flex: 4,
               child: OutlinedButton.icon(
                 onPressed: () {
-                  AppSnackbar.info(
-                    title: 'Send Quotation',
-                    message: 'Send quotation feature is being prepared.',
-                  );
+                  controller.showSendQuotationDialog();
                 },
                 style: OutlinedButton.styleFrom(
                   foregroundColor: colorsList.primaryBlue,
@@ -1128,6 +1177,17 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
                 ],
               ),
               const SizedBox(height: 12),
+              _moreOptionTile(
+                title: 'Send quotation',
+                subtitle: 'Send quotation via email to recipient',
+                icon: Icons.send_outlined,
+                iconColor: colorsList.primaryBlue,
+                onTap: () {
+                  Navigator.pop(ctx);
+                  controller.showSendQuotationDialog();
+                },
+              ),
+              const SizedBox(height: 8),
               _moreOptionTile(
                 title: 'Download document',
                 subtitle: 'View or print quotation document',

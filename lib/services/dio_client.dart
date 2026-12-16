@@ -1216,6 +1216,33 @@ class DioClient {
   }
 
   // ==============================
+  // POST OFFER / QUOTATION PDF
+  // ==============================
+
+  Future<Response> downloadOfferPdf({
+    required int offerId,
+    required String accessToken,
+    int? companyId,
+    String locale = 'en',
+  }) async {
+    final compId = companyId ?? SessionManager.accessCompanyid;
+    final Map<String, String> headers = {
+      'Authorization': 'Bearer $accessToken',
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    };
+    if (compId != null && compId > 0) {
+      headers['x-company-id'] = compId.toString();
+    }
+
+    return await _dio.post(
+      '${ApiConstants.baseUrl}/offers/$offerId/pdf',
+      data: {'locale': locale},
+      options: Options(headers: headers),
+    );
+  }
+
+  // ==============================
   // DOWNLOAD FILE BYTES FROM URL
   // ==============================
 
@@ -1293,6 +1320,60 @@ class DioClient {
           'Accept': 'application/json',
           'Content-Type': 'application/json',
         },
+      ),
+    );
+  }
+
+  // ==============================
+  // SEND OFFER / QUOTATION
+  // ==============================
+
+  Future<Response> sendOffer({
+    required int offerId,
+    required String to,
+    required String subject,
+    required String text,
+    required bool includeLink,
+    List<int>? pdfBytes,
+    required String accessToken,
+    int? companyId,
+  }) async {
+    final Map<String, dynamic> map = {
+      'to': to,
+      'subject': subject,
+      'text': text,
+      'include_link': includeLink,
+    };
+
+    if (companyId != null && companyId > 0) {
+      map['company_id'] = companyId;
+    }
+
+    if (pdfBytes != null && pdfBytes.isNotEmpty) {
+      map['file'] = MultipartFile.fromBytes(
+        pdfBytes,
+        filename: 'offer_$offerId.pdf',
+      );
+    } else {
+      map['file'] = '';
+    }
+
+    final formData = FormData.fromMap(map);
+
+    final Map<String, String> headers = {
+      'Authorization': 'Bearer $accessToken',
+      'Accept': 'application/json',
+    };
+
+    if (companyId != null && companyId > 0) {
+      headers['x-company-id'] = companyId.toString();
+    }
+
+    return await _dio.post(
+      '${ApiConstants.baseUrl}/offers/$offerId/send',
+      data: formData,
+      options: Options(
+        headers: headers,
       ),
     );
   }
