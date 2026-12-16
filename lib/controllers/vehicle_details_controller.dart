@@ -665,10 +665,10 @@ class VehicleDetailsController extends GetxController {
         'destination_place_id': destinationPlaceDetails.value?.placeId,
         'destination_latitude': destinationPlaceDetails.value?.latitude,
         'destination_longitude': destinationPlaceDetails.value?.longitude,
-        'odometer_start_km': startOdo,
-        'odometer_end_km': endOdo,
+        'odometer_start_km': hasOdometer ? startOdo : null,
+        'odometer_end_km': hasOdometer ? endOdo : null,
         'distance_km': recordedDistance,
-        'distance_source': hasOdometer ? 'route' : 'automatic',
+        'distance_source': hasOdometer ? 'odometer' : 'automatic',
         'route_distance_km': calculatedDistance.value?.distanceKm ?? distance.distanceKm,
         'duration_minutes': distance.durationMinutes > 0 ? distance.durationMinutes : 15,
         'notes': tripNotesController.text.trim().isNotEmpty
@@ -1433,6 +1433,9 @@ class VehicleDetailsController extends GetxController {
               .whereType<Map>()
               .map((e) => VehicleDriver.fromJson(Map<String, dynamic>.from(e))),
         );
+      if (selectedTripDriverId.value == null && drivers.isNotEmpty) {
+        selectedTripDriverId.value = drivers.first.id;
+      }
       drivers.refresh();
     } on DioException catch (e) {
       debugPrint('[VehicleDetailsController] loadDrivers DioError: ${e.message}');
@@ -1643,6 +1646,26 @@ class VehicleDetailsController extends GetxController {
 
   String _responseMessage(dynamic data, String fallback) {
     if (data is Map) {
+      if (data['errors'] is Map) {
+        final errorsMap = data['errors'] as Map;
+        final errorMessages = <String>[];
+        errorsMap.forEach((key, val) {
+          if (val is List && val.isNotEmpty) {
+            errorMessages.add(val.first.toString());
+          } else if (val is String && val.isNotEmpty) {
+            errorMessages.add(val);
+          }
+        });
+        if (errorMessages.isNotEmpty) {
+          return errorMessages.join('\n');
+        }
+      } else if (data['errors'] is List) {
+        final errorsList = data['errors'] as List;
+        if (errorsList.isNotEmpty) {
+          return errorsList.map((e) => e.toString()).join('\n');
+        }
+      }
+
       final message = data['message'] ?? data['error'];
       if (message != null && message.toString().trim().isNotEmpty) {
         final str = message.toString();

@@ -89,6 +89,14 @@ class _AddTripScreenState extends State<AddTripScreen> {
   void _validateAndNext() {
     FocusManager.instance.primaryFocus?.unfocus();
 
+    if (_currentStep == 0) {
+      if (widget.controller.selectedTripDriverId.value == null &&
+          widget.controller.drivers.isNotEmpty) {
+        widget.controller.selectedTripDriverId.value =
+            widget.controller.drivers.first.id;
+      }
+    }
+
     if (_currentStep == 1) {
       if (widget.controller.tripPurposeController.text.trim().isEmpty) {
         widget.controller.tripPurposeController.text =
@@ -112,6 +120,22 @@ class _AddTripScreenState extends State<AddTripScreen> {
       }
     }
 
+    if (_currentStep == 3) {
+      final startStr =
+          widget.controller.tripStartOdometerController.text.trim();
+      final endStr = widget.controller.tripEndOdometerController.text.trim();
+      final startOdo = double.tryParse(startStr);
+      final endOdo = double.tryParse(endStr);
+
+      if (startOdo != null && endOdo != null && endOdo <= startOdo) {
+        AppSnackbar.error(
+          title: 'Validation Error',
+          message: 'Ending odometer must be greater than starting odometer.',
+        );
+        return;
+      }
+    }
+
     if (_currentStep < 4) {
       setState(() {
         _currentStep++;
@@ -122,6 +146,24 @@ class _AddTripScreenState extends State<AddTripScreen> {
   Future<void> _save() async {
     FocusManager.instance.primaryFocus?.unfocus();
 
+    if (widget.controller.tripFromController.text.trim().isEmpty) {
+      setState(() => _currentStep = 2);
+      AppSnackbar.error(
+        title: 'Validation Error',
+        message: 'Please enter starting address.',
+      );
+      return;
+    }
+
+    if (widget.controller.tripToController.text.trim().isEmpty) {
+      setState(() => _currentStep = 2);
+      AppSnackbar.error(
+        title: 'Validation Error',
+        message: 'Please enter destination address.',
+      );
+      return;
+    }
+
     if (widget.controller.tripPurposeController.text.trim().isEmpty) {
       widget.controller.tripPurposeController.text =
           widget.controller.tripType.value == 'Private'
@@ -129,22 +171,25 @@ class _AddTripScreenState extends State<AddTripScreen> {
               : 'Business Trip';
     }
 
-    if (!(_formKey.currentState?.validate() ?? false)) {
+    final startStr =
+        widget.controller.tripStartOdometerController.text.trim();
+    final endStr = widget.controller.tripEndOdometerController.text.trim();
+    final startOdo = double.tryParse(startStr);
+    final endOdo = double.tryParse(endStr);
+
+    if (startOdo != null && endOdo != null && endOdo <= startOdo) {
+      setState(() => _currentStep = 3);
       AppSnackbar.error(
         title: 'Validation Error',
-        message: 'Please enter starting and destination addresses.',
+        message: 'Ending odometer must be greater than starting odometer.',
       );
       return;
     }
 
-    final startOdo = double.tryParse(
-            widget.controller.tripStartOdometerController.text.trim()) ??
-        0;
-    final endOdo = double.tryParse(
-            widget.controller.tripEndOdometerController.text.trim()) ??
-        0;
     final calculatedOdoDistance =
-        (endOdo > startOdo) ? (endOdo - startOdo) : 0.0;
+        (startOdo != null && endOdo != null && endOdo > startOdo)
+            ? (endOdo - startOdo)
+            : 0.0;
 
     final distanceResult = widget.controller.calculatedDistance.value ??
         VehicleDistanceResult(
