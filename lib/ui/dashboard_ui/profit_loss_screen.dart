@@ -178,10 +178,10 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
                   // ======================================================
                   // 7. EXPENSE BREAKDOWN CARD
                   // ======================================================
-                  Padding(
+                  /*Padding(
                     padding: EdgeInsets.symmetric(horizontal: rs.pagePaddingH),
                     child: _buildExpenseBreakdownCard(context),
-                  ),
+                  ),*/
                 ],
               ),
             );

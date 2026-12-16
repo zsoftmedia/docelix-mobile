@@ -152,7 +152,7 @@ class ListCard extends StatelessWidget {
     final width = designWidth(context);
 
     return Material(
-      color: Colors.transparent,
+      color: Colors.white,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(14),
