@@ -56,104 +56,166 @@ class InvoicesDetailsScreen extends StatelessWidget {
           ),
         ),
       ),
-      body: Obx(() {
-        if (controller.isLoading.value && controller.invoice.value == null) {
-          return const Center(child: CircularProgressIndicator(strokeWidth: 2));
-        }
+      body: Stack(
+        children: [
+          Obx(() {
+            if (controller.isLoading.value && controller.invoice.value == null) {
+              return const Center(child: CircularProgressIndicator(strokeWidth: 2));
+            }
 
-        if (controller.invoice.value == null) {
-          return Center(
-            child: Text(
-              'Invoice not found.',
-              style: TextStyle(
-                fontFamily: 'Roboto',
-                fontSize: rs.sp(14),
-                fontWeight: FontWeight.normal,
-                color: _secondaryText,
-              ),
-            ),
-          );
-        }
-
-        final invoice = controller.invoice.value!;
-        final client = controller.client.value;
-
-        return RefreshIndicator(
-          onRefresh: controller.refreshInvoice,
-          child: ResponsivePage(
-            maxWidth: rs.isPhone ? null : double.infinity,
-            padding: EdgeInsets.fromLTRB(
-              rs.isPhone ? rs.pagePaddingH : 16.0,
-              rs.s(8),
-              rs.isPhone ? rs.pagePaddingH : 16.0,
-              rs.s(32),
-            ),
-            child: SingleChildScrollView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // ==================================================
-                  // 1. TOTAL INVOICE SUMMARY CARD (TOP CARD)
-                  // ==================================================
-                  _buildTotalInvoiceCard(context, invoice),
-
-                  const SizedBox(height: 16),
-
-                  // ==================================================
-                  // 2. CUSTOMER & INVOICE INFORMATION CARDS
-                  // ==================================================
-                  LayoutBuilder(
-                    builder: (context, constraints) {
-                      final isWide = constraints.maxWidth > 580;
-
-                      if (isWide) {
-                        return Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(child: _buildCustomerCard(context, client, invoice)),
-                            const SizedBox(width: 16),
-                            Expanded(child: _buildInvoiceInfoCard(context, invoice)),
-                          ],
-                        );
-                      }
-
-                      return Column(
-                        children: [
-                          _buildCustomerCard(context, client, invoice),
-                          const SizedBox(height: 16),
-                          _buildInvoiceInfoCard(context, invoice),
-                        ],
-                      );
-                    },
+            if (controller.invoice.value == null) {
+              return Center(
+                child: Text(
+                  'Invoice not found.',
+                  style: TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: rs.sp(14),
+                    fontWeight: FontWeight.normal,
+                    color: _secondaryText,
                   ),
+                ),
+              );
+            }
 
-                  const SizedBox(height: 16),
+            final invoice = controller.invoice.value!;
+            final client = controller.client.value;
 
-                  // ==================================================
-                  // 3. ITEMS CARD
-                  // ==================================================
-                  _buildItemsCard(context, invoice),
+            return RefreshIndicator(
+              onRefresh: controller.refreshInvoice,
+              child: ResponsivePage(
+                maxWidth: rs.isPhone ? null : double.infinity,
+                padding: EdgeInsets.fromLTRB(
+                  rs.isPhone ? rs.pagePaddingH : 16.0,
+                  rs.s(8),
+                  rs.isPhone ? rs.pagePaddingH : 16.0,
+                  rs.s(32),
+                ),
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // ==================================================
+                      // 1. TOTAL INVOICE SUMMARY CARD (TOP CARD)
+                      // ==================================================
+                      _buildTotalInvoiceCard(context, invoice),
 
-                  const SizedBox(height: 16),
+                      const SizedBox(height: 16),
 
-                  // ==================================================
-                  // 4. PAYMENT RECORD CARD
-                  // ==================================================
-                  _buildPaymentRecordCard(context, invoice),
+                      // ==================================================
+                      // 2. CUSTOMER & INVOICE INFORMATION CARDS
+                      // ==================================================
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final isWide = constraints.maxWidth > 580;
 
-                  if ((invoice.notes ?? '').trim().isNotEmpty) ...[
-                    const SizedBox(height: 16),
-                    _buildNotesCard(context, invoice.notes!),
-                  ],
+                          if (isWide) {
+                            return Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(child: _buildCustomerCard(context, client, invoice)),
+                                const SizedBox(width: 16),
+                                Expanded(child: _buildInvoiceInfoCard(context, invoice)),
+                              ],
+                            );
+                          }
 
-                  const SizedBox(height: 80),
-                ],
+                          return Column(
+                            children: [
+                              _buildCustomerCard(context, client, invoice),
+                              const SizedBox(height: 16),
+                              _buildInvoiceInfoCard(context, invoice),
+                            ],
+                          );
+                        },
+                      ),
+
+                      const SizedBox(height: 16),
+
+                      // ==================================================
+                      // 3. ITEMS CARD
+                      // ==================================================
+                      _buildItemsCard(context, invoice),
+
+                      const SizedBox(height: 16),
+
+                      // ==================================================
+                      // 4. PAYMENT RECORD CARD
+                      // ==================================================
+                      _buildPaymentRecordCard(context, invoice),
+
+                      if ((invoice.notes ?? '').trim().isNotEmpty) ...[
+                        const SizedBox(height: 16),
+                        _buildNotesCard(context, invoice.notes!),
+                      ],
+
+                      const SizedBox(height: 80),
+                    ],
+                  ),
+                ),
               ),
-            ),
-          ),
-        );
-      }),
+            );
+          }),
+
+          // DOWNLOAD PROGRESS OVERLAY
+          Obx(() {
+            if (!controller.isDownloadingPdf.value) {
+              return const SizedBox.shrink();
+            }
+
+            return Container(
+              color: Colors.black.withValues(alpha: 0.45),
+              child: Center(
+                child: Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: rs.s(28.0),
+                    vertical: rs.s(24.0),
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16.0),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.15),
+                        blurRadius: 16.0,
+                        offset: const Offset(0.0, 4.0),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const CircularProgressIndicator(
+                        color: Color(0xFF063C70),
+                        strokeWidth: 3.0,
+                      ),
+                      SizedBox(height: rs.s(16.0)),
+                      Text(
+                        controller.downloadProgressMessage.value,
+                        style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: rs.isTablet ? 16.0 : rs.sp(15.0),
+                          fontWeight: FontWeight.bold,
+                          color: _navyText,
+                        ),
+                      ),
+                      SizedBox(height: rs.s(4.0)),
+                      Text(
+                        'Please wait a moment',
+                        style: TextStyle(
+                          fontFamily: 'Roboto',
+                          fontSize: rs.isTablet ? 13.0 : rs.sp(12.0),
+                          color: _secondaryText,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          }),
+        ],
+      ),
 
       // ======================================================
       // STICKY BOTTOM ACTION BAR (MATCHING SCREENSHOT)

@@ -1195,16 +1195,23 @@ class DioClient {
   Future<Response> downloadInvoicePdf({
     required int invoiceId,
     required String accessToken,
+    int? companyId,
+    String locale = 'en',
   }) async {
+    final compId = companyId ?? SessionManager.accessCompanyid;
+    final Map<String, String> headers = {
+      'Authorization': 'Bearer $accessToken',
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    };
+    if (compId != null && compId > 0) {
+      headers['x-company-id'] = compId.toString();
+    }
+
     return await _dio.post(
       '${ApiConstants.baseUrl}/invoices/$invoiceId/pdf',
-      options: Options(
-        headers: {
-          'Authorization': 'Bearer $accessToken',
-          'Content-Type': 'application/json',
-          'Accept': 'application/json',
-        },
-      ),
+      data: {'locale': locale},
+      options: Options(headers: headers),
     );
   }
 
@@ -1213,7 +1220,7 @@ class DioClient {
   // ==============================
 
   Future<Response<List<int>>> downloadFileBytes(String url) async {
-    return await _dio.get<List<int>>(
+    return await Dio().get<List<int>>(
       url,
       options: Options(
         responseType: ResponseType.bytes,

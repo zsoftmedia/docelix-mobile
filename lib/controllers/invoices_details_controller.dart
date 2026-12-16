@@ -25,6 +25,8 @@ class InvoicesDetailsController extends GetxController {
 
   final RxBool isLoading = false.obs;
   final RxBool isSendingEmail = false.obs;
+  final RxBool isDownloadingPdf = false.obs;
+  final RxString downloadProgressMessage = 'Downloading PDF...'.obs;
 
   /// Selected invoice
   final Rxn<InvoicesModel> invoice = Rxn<InvoicesModel>();
@@ -928,30 +930,45 @@ class InvoicesDetailsController extends GetxController {
     }
 
     try {
+      isDownloadingPdf.value = true;
+      downloadProgressMessage.value = 'Downloading PDF file...';
       isLoading.value = true;
 
       final invoiceId = selectedInvoice.id;
 
-      debugPrint('Downloading PDF & checking fiscal receipts for invoice ID: $invoiceId');
+      debugPrint('Downloading PDF for invoice ID: $invoiceId');
 
       Uint8List? pdfBytes;
 
       try {
+        final companyId = selectedInvoice.companyId > 0
+            ? selectedInvoice.companyId
+            : SessionManager.accessCompanyid;
+
         final response = await dioClient.downloadInvoicePdf(
           invoiceId: invoiceId,
           accessToken: accessToken,
+          companyId: companyId,
         );
 
         debugPrint('PDF Response Status: ${response.statusCode}');
+        debugPrint('PDF Response Data: ${response.data}');
 
         if (response.statusCode == 200 || response.statusCode == 201) {
           Map<String, dynamic>? jsonMap;
 
           if (response.data is Map) {
             jsonMap = Map<String, dynamic>.from(response.data as Map);
+          } else if (response.data is String) {
+            final String strData = (response.data as String).trim();
+            if (strData.startsWith('{')) {
+              jsonMap = Map<String, dynamic>.from(json.decode(strData) as Map);
+            } else if (strData.startsWith('%PDF')) {
+              pdfBytes = Uint8List.fromList(utf8.encode(strData));
+            }
           } else if (response.data is List) {
             final List<int> bytesList = List<int>.from(response.data as List);
-            final String decodedStr = utf8.decode(bytesList);
+            final String decodedStr = utf8.decode(bytesList, allowMalformed: true);
 
             if (decodedStr.trim().startsWith('{')) {
               jsonMap = Map<String, dynamic>.from(json.decode(decodedStr) as Map);
@@ -960,17 +977,30 @@ class InvoicesDetailsController extends GetxController {
             }
           }
 
-          if (jsonMap != null && jsonMap['pdf_url'] != null) {
+          if (jsonMap != null) {
+            final String pdfUrl = (jsonMap['download_url'] ?? jsonMap['pdf_url'] ?? '').toString().trim();
 
-            final String pdfUrl = jsonMap['pdf_url'].toString();
-            debugPrint('Downloading PDF bytes from pdf_url: $pdfUrl');
+            if (pdfUrl.isNotEmpty) {
+              debugPrint('Downloading PDF bytes from URL: $pdfUrl');
 
-            final pdfFileResponse = await dioClient.downloadFileBytes(pdfUrl);
-            if (pdfFileResponse.statusCode == 200 && pdfFileResponse.data != null) {
-              pdfBytes = Uint8List.fromList(pdfFileResponse.data!);
+              final pdfFileResponse = await dioClient.downloadFileBytes(pdfUrl);
+              if (pdfFileResponse.statusCode == 200 && pdfFileResponse.data != null) {
+                pdfBytes = Uint8List.fromList(pdfFileResponse.data!);
+              } else {
+                final freshDio = Dio();
+                final fallbackResponse = await freshDio.get<List<int>>(
+                  pdfUrl,
+                  options: Options(responseType: ResponseType.bytes),
+                );
+                if (fallbackResponse.statusCode == 200 && fallbackResponse.data != null) {
+                  pdfBytes = Uint8List.fromList(fallbackResponse.data!);
+                }
+              }
             }
           }
         }
+      } on DioException catch (e) {
+        debugPrint('Server /invoices/$invoiceId/pdf DioException [${e.response?.statusCode}]: ${e.response?.data}');
       } catch (e) {
         debugPrint('Server /invoices/$invoiceId/pdf error: $e');
       }
@@ -992,6 +1022,7 @@ class InvoicesDetailsController extends GetxController {
       );
     } finally {
       isLoading.value = false;
+      isDownloadingPdf.value = false;
     }
   }
 
@@ -1021,6 +1052,8 @@ class InvoicesDetailsController extends GetxController {
     }
 
     try {
+      isDownloadingPdf.value = true;
+      downloadProgressMessage.value = 'Downloading e-Invoice...';
       isLoading.value = true;
 
       final invoiceId = selectedInvoice.id;
@@ -1066,6 +1099,7 @@ class InvoicesDetailsController extends GetxController {
       );
     } finally {
       isLoading.value = false;
+      isDownloadingPdf.value = false;
     }
   }
 
