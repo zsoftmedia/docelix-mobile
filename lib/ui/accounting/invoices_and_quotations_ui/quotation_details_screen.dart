@@ -1123,7 +1123,7 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor: Colors.white,
       constraints: const BoxConstraints(maxWidth: double.infinity),
       builder: (ctx) {
         final rs = ctx.rs;
@@ -1268,7 +1268,7 @@ class _QuotationDetailsScreenState extends State<QuotationDetailsScreen> {
         border: Border.all(color: const Color(0xFFE2E8F0)),
       ),
       child: Material(
-        color: Colors.transparent,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         child: InkWell(
           onTap: onTap,

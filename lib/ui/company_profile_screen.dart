@@ -173,7 +173,7 @@ class _CompanyProfileScreenState extends State<CompanyProfileScreen> {
                             SizedBox(height: rs.s(24.0)),
 
                             // SAVE BUTTON
-                            Obx(
+                           /* Obx(
                               () => AppButton(
                                 text: 'Save changes',
                                 isLoading: controller.isSaving.value,
@@ -188,7 +188,7 @@ class _CompanyProfileScreenState extends State<CompanyProfileScreen> {
                                 fontSize: isTab ? 15.0 : rs.sp(14.0),
                                 fontWeight: FontWeight.bold,
                               ),
-                            ),
+                            ),*/
 
                             SizedBox(height: rs.s(32.0)),
                           ],

@@ -515,30 +515,35 @@ class _CompaniesScreenState extends State<CompaniesScreen> {
               ],
 
               // 3. BOTTOM BADGES & PROFILE ACTION BUTTON
-              const Spacer(),
+              if (asGridTile) const Spacer() else const SizedBox(height: 12.0),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      if (company.myRole?.isNotEmpty == true) ...[
-                        _badge(
-                          text: company.myRole!.capitalizeFirst!,
-                          bg: const Color(0xFFEFF6FF),
-                          textCol: const Color(0xFF2563EB),
-                        ),
-                        const SizedBox(width: 6.0),
-                      ],
-                      if (company.currencyCode?.isNotEmpty == true)
-                        _badge(
-                          text: company.currencyCode!.toUpperCase(),
-                          bg: const Color(0xFFF1F5F9),
-                          textCol: _secondaryText,
-                        ),
-                    ],
+                  Expanded(
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          if (company.myRole?.isNotEmpty == true) ...[
+                            _badge(
+                              text: company.myRole!.capitalizeFirst!,
+                              bg: const Color(0xFFEFF6FF),
+                              textCol: const Color(0xFF2563EB),
+                            ),
+                            const SizedBox(width: 6.0),
+                          ],
+                          if (company.currencyCode?.isNotEmpty == true)
+                            _badge(
+                              text: company.currencyCode!.toUpperCase(),
+                              bg: const Color(0xFFF1F5F9),
+                              textCol: _secondaryText,
+                            ),
+                        ],
+                      ),
+                    ),
                   ),
-
+                  const SizedBox(width: 8.0),
                   OutlinedButton.icon(
                     onPressed: () => controller.openCompanyProfile(company),
                     icon: const Icon(Icons.arrow_forward_rounded, size: 14.0),

@@ -299,7 +299,7 @@ class _SearchAndFilterBar extends StatelessWidget {
 
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.transparent,
+      backgroundColor: Colors.white,
       isScrollControlled: true,
       constraints: const BoxConstraints(maxWidth: double.infinity),
       builder: (context) {
